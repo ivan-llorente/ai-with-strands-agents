@@ -12,6 +12,9 @@ Learn to distinguish observations, interpretations and unsupported claims when e
 - Use record identifiers to support a claim.
 - Recognize when the available evidence cannot establish a cause.
 
+> [!TIP]
+> In this section we’ll read a handover the way an engineer reviews a change. For each claim, ask “Which record supports that?” Keep a list of claims you cannot verify. We’ll use that list to decide what our assistant should look up.
+
 ## Exercise outcome
 
 Write a two-sentence handover for the incoming engineer. Cite the incident records and identify one question the team still needs to answer.
@@ -30,7 +33,7 @@ You are the engineer taking over from the morning shift at a fictional online st
 **First exercise.** Write two sentences for the next shift. Include a measurement, one uncertainty and a next step. Keep your draft for lesson 03. If working in pairs, swap drafts and ask for the source of each claim.
 
 <details>
-<summary>Compare with an example</summary>
+<summary>Working solution · an evidence-based handover</summary>
 
 Checkout reported 42 failures in 1,000 requests (M1), above the investigation threshold (R1). The deployment came first (D1), but the cause is unknown, so compare failures by version before recommending a rollback.
 
@@ -45,6 +48,15 @@ A conventional program can apply a formula to the counts. Generative AI can draf
 When the application sends instructions and evidence to a model, that input forms a **prompt**. During **inference**, the model generates a response one small unit of text, or **token**, at a time. A fluent sentence can include a plausible detail that no record supports. Engineers call this a hallucination.
 
 Try spotting one here. “The release broke checkout, but payments is operating normally.” Which two claims would you remove? Check D1 and the payments dashboard.
+
+<details>
+<summary>Working solution · review the two claims</summary>
+
+D1 tells us when the release happened. It cannot tell us why requests failed. The payments feed is missing, so we also have no evidence of normal operation. A defensible rewrite is “Checkout errors followed the deployment. Payments health is unknown.”
+
+</details>
+
+Read [Amazon Bedrock’s key terminology](https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html). Find *inference* and *prompt*, then identify which part of this exercise you would send to a model and which part you would check afterward.
 
 ## How the project grows
 

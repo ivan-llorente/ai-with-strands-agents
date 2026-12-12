@@ -8,6 +8,18 @@ For engineers moving into application development with generative AI. No previou
 
 **Course promise.** Given a service incident, build an assistant that can look up evidence, explain uncertainty and propose a next step. Demonstrate what it did, what it cost and which actions it could take. Defend the decision to ship or hold it.
 
+## Teaching prompts for the foundations
+
+Use the opening question before showing the solution. Give learners time to write down a prediction. In a recording, invite them to pause before the reveal.
+
+| Lesson | Ask aloud | Listen for | Follow up |
+|---|---|---|---|
+| [00](../00-welcome/README.md) | “Which record proves errors are rising?” | A learner cites the one available sample. | “What earlier sample would make that comparison possible?” |
+| [01](../01-first-program/README.md) | “What changes if we keep the error count and double the traffic?” | Someone expects the same rate. | “Which variable changed? Predict the result before you run it.” |
+| [02](../02-evidence/README.md) | “What happens if the program treats every missing value as zero?” | A blank dashboard becomes a healthy service. | “Which two records would now look identical?” |
+| [03](../03-agent-loop/lab.md) | “Here is our first agent. Who asks for D1, and who can refuse?” | Someone equates a request with an execution. | “Point to the last result in the limited trace. Which component stopped the run?” |
+| [04](../04-architecture/README.md) | “Where does the loop run after deployment?” | Learners place the loop inside the model. | “If the model stays the same, which code moved off the laptop?” |
+
 ## The story we will teach
 
 > It’s 09:15. A colleague asks, “Is checkout down? Should we roll back?” Yesterday’s runbook says to roll back after a failed deployment. This morning’s dashboard shows errors. Can you tell whether the two are related?

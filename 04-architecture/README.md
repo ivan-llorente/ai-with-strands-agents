@@ -12,6 +12,9 @@ Learn to separate application logic, model inference, hosting and access control
 - Follow a measurement from a tool back to the model.
 - Identify where permissions apply.
 
+> [!TIP]
+> In this section we’ll move the application from a laptop to AWS. Start with the three traces you saved. Circle the part that chose a tool and underline the part that ran it. Keep those responsibilities visible as you draw the new architecture.
+
 ## Exercise outcome
 
 Draw the same incident assistant on a laptop and on AWS. Label the path of a measurement and the point where access is checked.
@@ -41,6 +44,8 @@ flowchart TD
 
 Follow M1 back to the application. The metrics service calculates the rate. The Strands application sends that observation to the model on the next turn.
 
+Read the [AgentCore Runtime hosting guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) and locate the part of your drawing that you would deploy. In the [AgentCore service overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html), compare Runtime and Harness. Which option keeps your own loop in charge?
+
 ## Workshop · A second team joins
 
 Draw the diagram twice. In the first version run the application on a laptop. In the second, move it to Runtime. Keep the same model and measurements. Add the following requirements one at a time.
@@ -51,11 +56,30 @@ Draw the diagram twice. In the first version run the application on a laptop. In
 | A viewer can read metrics but cannot approve changes. | Use Identity for credentials and Policy for calls through Gateway. Check permissions on any direct path too. |
 | An engineer needs to investigate a wrong answer. | Use Observability to trace the lookup and Evaluations to check that the response cites M1. |
 
-**Failure drill.** Draw a direct connection from the application to a tool that bypasses Gateway. Which rule still protects it? A policy applied only at Gateway cannot control that path. Remove the direct permission or enforce an equivalent check in the service.
+**Failure drill.** Draw a direct connection from the application to a tool that bypasses Gateway. Which rule still protects it?
 
 **Exit check.** Explain why moving the application to Runtime does not change the calculation of 4.2%. Then identify what would change if AWS managed the loop as well.
 
-[Strands documentation](https://strandsagents.com/) · [AgentCore service guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
+Consult [AgentCore Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) and find the point at which a tool request is evaluated. Mark that point on your drawing.
+
+<details>
+<summary>Working solution · compare the two deployments and the bypass</summary>
+
+```mermaid
+flowchart TB
+    L["Laptop · Strands loop"] -->|Inference| B["Bedrock model"]
+    L -->|Local call| T["Local metrics function"]
+    R["Runtime · Strands loop"] -->|Inference| B
+    R -->|Tool request| G["Gateway · Policy check"]
+    G -->|Allowed| S["Metrics service"]
+    R -.->|Direct path to review| S
+```
+
+On the laptop, the function returns M1 to the local loop. On AWS, the metrics service returns M1 through Gateway to the hosted loop. The formula stays the same. In both cases the loop supplies the observation to the model on the next turn.
+
+The dotted path skips Gateway. Remove direct access or enforce equivalent authorization at the service. In a managed Harness design, AWS coordinates the loop. The team still defines the tools, evidence requirements and access rules.
+
+</details>
 
 ## Completion checklist
 

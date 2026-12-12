@@ -30,6 +30,64 @@ Run with both flags. Explain why the host now stops the run. Restore the origina
 
 Write two sentences for the incident lead. Include observed facts, remaining uncertainty and one useful follow-up. Exchange reports and underline any unsupported claim.
 
-[Check your results](instructor.md) after the exercise.
+## Working solution
+
+<details>
+<summary>Compare the original runs and your handover</summary>
+
+| Original run | Requests | Tool executions | Why it stopped |
+|---|---:|---:|---|
+| Normal | 2 | 2 | The chooser returned a recommendation. |
+| Missing reading | 1 | 1 | The chooser reported unknown health. |
+| One call allowed | 2 | 1 | The host refused the second call. |
+
+**Example handover for the normal run.** “Checkout recorded 4.2% errors (M1) after the 08:55 UTC deployment (D1). The cause is unknown, so compare errors across versions before deciding on a rollback.”
+
+</details>
+
+<details>
+<summary>Working solution · change the chooser in Python or TypeScript</summary>
+
+Replace only the original `choose` function. Keep the host unchanged.
+
+```python
+def choose(history):
+    if "metrics" not in history:
+        return "metrics"
+    if history["metrics"] == "unknown":
+        if "deployments" not in history:
+            return "deployments"
+        return "Health unknown. Restore the metrics feed."
+    if "deployments" not in history:
+        return "deployments"
+    return "Investigate. Cause unknown. No rollback authorized."
+```
+
+```typescript
+function choose(history: Map<string, string>): string {
+  if (!history.has("metrics")) return "metrics"
+  if (history.get("metrics") === "unknown") {
+    if (!history.has("deployments")) return "deployments"
+    return "Health unknown. Restore the metrics feed."
+  }
+  if (!history.has("deployments")) return "deployments"
+  return "Investigate. Cause unknown. No rollback authorized."
+}
+```
+
+Run `python loop.py --missing` or `node loop.ts --missing`. The new branch requests D1 once. On the next turn the deployments key is present, so the chooser reports unknown health.
+
+Now run `python loop.py --missing --limit` or `node loop.ts --missing --limit`. Both tracks should print the following trace.
+
+```text
+REQUEST metrics
+RESULT unknown
+REQUEST deployments
+STOP tool budget reached
+```
+
+The host checks its budget after receiving the request and before invoking the tool. There is no second result. Restore the original [Python](loop.py) or [TypeScript](loop.ts) function after the exercise.
+
+</details>
 
 [Next · Put the pieces together](../04-architecture/README.md)

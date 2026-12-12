@@ -12,6 +12,9 @@
 - [Decision the learner will justify.]
 - [Failure or limitation the learner will recognize.]
 
+> [!TIP]
+> In this section we’ll [introduce a concept]. Recall [a prior result]. Before continuing, predict [one observable behavior].
+
 ## Exercise outcome
 
 [Name the deliverable and show where it fits in the incident project.]
@@ -20,9 +23,18 @@
 
 [Start from the previous result. Define new terms before using them. Include a Mermaid diagram when the flow or relationships matter.]
 
+[Link directly to the relevant official documentation. Tell learners which section to find and how to apply it to the example.]
+
 ## Workshop
 
 [Give a prediction task, reproducible steps, a changed input and a self-check. For programming exercises, provide equivalent Python and TypeScript paths. Include solo and group instructions.]
+
+<details>
+<summary>Working solution · [exercise name]</summary>
+
+[Show a worked example or tested code for each track. Include the expected result, the reasoning behind it and one common mistake. Explain how to restore the starter when applicable.]
+
+</details>
 
 ## Completion checklist
 

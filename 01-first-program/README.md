@@ -12,6 +12,9 @@ Learn to read, modify and run a small program independently. Use the relationshi
 - Identify the input variables, explain the formula and predict the printed output after an edit.
 - Recognize when a calculation cannot produce a meaningful result.
 
+> [!TIP]
+> In this section we’ll run our first program. Before typing any commands, point to the two numbers in M1. Which number belongs below the division sign? Keep that prediction beside you as you read the script.
+
 ## Exercise outcome
 
 Run the supplied script to produce a one-line checkout report. Use the rate to decide whether the next shift should investigate under rule R1. You can complete this exercise without AWS credentials or a model. Later, the assistant will use a tool to retrieve this measurement.
@@ -41,6 +44,8 @@ Run the commands below from this top-level folder. Choose one track.
 
 Install [Python 3.12](https://www.python.org/downloads/) with pip and virtual environment support. Reopen the terminal after installation. A virtual environment gives the course its own interpreter path and installed packages.
 
+Use the [Python virtual environment tutorial](https://docs.python.org/3.12/tutorial/venv.html) to find what the creation command puts in `.venv`. The commands below run the interpreter inside that folder directly, so you can skip activation.
+
 Windows PowerShell
 
 ```powershell
@@ -59,6 +64,8 @@ python3.12 -m venv .venv
 
 Open [report.py](report.py). A variable gives a value a name. The expression inside braces computes a percentage. The format specifier `.1f` displays one decimal place.
 
+In the [Python tutorial on numbers](https://docs.python.org/3.12/tutorial/introduction.html), find the division operator. Predict the result of `42 / 1000` before multiplying by 100.
+
 ### Option B · TypeScript
 
 Install [Node.js 24 LTS](https://nodejs.org/en/download) with npm and reopen the terminal. Node runs these examples by stripping type annotations. It does not check the types during execution.
@@ -70,6 +77,8 @@ node 01-first-program/report.ts
 ```
 
 Open [report.ts](report.ts). The word `const` gives a value a name that cannot be reassigned. The annotation `: number` tells a type checker what belongs there. The method `toFixed(1)` displays one decimal place.
+
+Compare [TypeScript’s everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) with [Node.js 24 type stripping](https://nodejs.org/docs/latest-v24.x/api/typescript.html). Identify the annotation that Node removes and the arithmetic that it actually executes.
 
 ## Workshop · Make a decision from the output
 
@@ -89,12 +98,16 @@ Open the file for your track in your editor. For each row, predict the result, e
 | No traffic | 0 | 0 |
 
 <details>
-<summary>Check your predictions</summary>
+<summary>Working solution · compare all four runs</summary>
 
 - **4.2%** exceeds 2%. Investigate. The number alone cannot establish the cause.
 - **2.0%** equals the threshold. R1 applies only above it.
 - **0.0%** means the sample contained 1,000 requests and no failures.
 - **Zero requests** gives Python a `ZeroDivisionError`. Node.js prints `NaN`, meaning “not a number”. The team needs an unknown status because there was no traffic to measure.
+
+**Example recommendation.** “Investigate checkout because 42 of 1,000 requests failed (4.2%, M1), exceeding the 2% threshold in R1.”
+
+If you got 0.042, you calculated the fraction. Multiply by 100 to express it as a percentage. Compare the original [Python](report.py) or [TypeScript](report.ts) script with your edited copy.
 
 </details>
 

@@ -12,6 +12,9 @@ Learn to distinguish decisions made by a model from actions controlled by the ap
 - Trace a tool request from the model through the host to the result.
 - Recognize the difference between a final answer and a forced stop.
 
+> [!TIP]
+> In this section we’ll introduce an **agent** for the first time. Think back to the missing deployment time. Who should decide to look it up? We’ll trace that choice on paper, meet the Strands `Agent` class, then use a scripted simulation to see exactly what the host does.
+
 ## Exercise outcome
 
 Annotate three simulated runs. Mark each tool request, each execution and the reason the run ended.
@@ -33,6 +36,8 @@ At 09:15 someone asks, “Checkout errors are up. Should we roll back?” You ha
 For this course, an agent is a system in which a model can choose the next step toward a goal using the evidence available so far. Persistent memory is optional. A single turn can finish without a tool call.
 
 ## Read the trace
+
+Open the official [Strands agent loop guide](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/). Locate the transition from a tool result back to the model. In the diagram below, find the arrow that carries M1 across that boundary.
 
 ```mermaid
 sequenceDiagram
@@ -89,9 +94,18 @@ agent("What is the capital of France?")
 
 A limit on tool calls alone cannot bound the duration of a slow request. In a deployed service, also set timeouts and handle cancellation.
 
+**Find the real API.** Open the [Python quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/) or [TypeScript quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/). Identify the line that creates an agent and the line that sends a request. Read only for now. The local lab uses neither credentials nor paid inference.
+
 ## Try it
 
 [Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
+
+<details>
+<summary>Working solution · trace a missing reading</summary>
+
+In the original simulation, the metrics tool runs once and returns unknown. The chooser ends the turn without requesting deployment history. A real model could choose another path. Compare the [lab solution](lab.md#working-solution) after trying the extension.
+
+</details>
 
 ## Completion checklist
 
