@@ -12,7 +12,7 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 4. [Strands and AgentCore](04-architecture/README.md) — map the application to cloud services.
 5. [Bedrock Converse](05-bedrock/README.md) — validate the contents of a model response against the supplied facts.
 6. [Strands tools](06-tools/README.md) — register two tools and verify their execution.
-7. [Streaming and cancellation](07-streaming/README.md) — handle delayed, missing and cancelled reads.
+7. [Streaming and cancellation](07-streaming/README.md) — show the incident lead when work starts, then handle slow or cancelled reads without claiming success.
 
 [Setup for 05–07](SETUP.md) includes free local exercises and an optional billed path for 05–06.
 

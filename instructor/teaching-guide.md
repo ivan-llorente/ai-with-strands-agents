@@ -153,9 +153,13 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 
 [Lab 07](../07-streaming/README.md) · [Slides](../07-streaming/slides.md)
 
-Ask “Which output would you show an incident lead?” Listen for reliance on STOP alone. Run the two-timeout case and trace the variable that controls VERIFIED. Ask whether cancellation and a timeout should both cause another attempt. The starter deliberately reports false success, so label it as faulty before showing it.
+**Open with the screen, before showing any terminology.** Run the solution with `--final-only`. Ask someone to play the incident lead and say when they know a check has started. Repeat without the flag. Ask which version completed more work. Both run the same lookup. Only the visibility changed.
 
-**Theory.** Explain asynchronous I/O, streaming events and cancellation. Distinguish progress messages from validated conclusions.
+**35 min · Show progress.** Have pairs add the missing draft handler. If learners confuse yielding a value with displaying it, use the [two-message exercise](../extras/async-iteration/README.md). Ask them to move the wait and predict the result.
+
+**20 min · Challenge the status.** Ask “Which output would you show an incident lead?” Listen for reliance on STOP alone. Run the two-timeout case and trace the variable that controls VERIFIED. Ask whether cancellation and a timeout should both cause another attempt. The starter deliberately reports false success, so label it as faulty before showing it.
+
+**35 min · Recover or stop.** Contrast a second attempt after a deadline with a second attempt after cancellation. End by asking for the exact sentence the incident lead should hear. Accept a clear unknown status. Reject any inference that the service is down solely because the lookup failed.
 
 **Workshop.** Stream progress to a terminal. Delay the metrics response, then simulate a timeout. Add a bounded retry for reads and a clear failure message.
 

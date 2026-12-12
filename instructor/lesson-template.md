@@ -2,6 +2,8 @@
 
 [Previous lesson] · [Estimated time] · [Prerequisites, accounts and costs]
 
+[Open with a concrete moment from the preceding exercise. Show what the user sees, why that creates a problem and which decision is blocked. Let learners predict the outcome before introducing technical terms.]
+
 ## Learning goal
 
 [Name the transferable skill learners should retain and why it matters. The goal should still make sense if the exercise uses a different dataset.]

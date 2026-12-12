@@ -237,6 +237,8 @@ Python ends with `end_turn` and TypeScript with `endTurn`. With `--unknown` both
 - [ ] I can show evidence that a request did or did not execute.
 - [ ] I can explain why a one-turn limit does not guarantee a one-tool limit.
 
-Keep a trace. If a tool takes several seconds, what should a user see while waiting?
+Keep your normal trace. Cover everything after `REQUEST metrics`. Imagine the metrics service takes 30 seconds to respond. Would you send the request again, wait or cancel? Your debug log tells you what the model asked for. The person waiting still needs to know whether the check has actually started.
+
+In lesson 07 we’ll turn those internal events into feedback the incident lead can use. Then we’ll make the lookup fail and see which messages are still safe to show.
 
 [Next · Stream progress and handle timeouts](../07-streaming/README.md)

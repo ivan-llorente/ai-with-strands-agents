@@ -40,7 +40,12 @@ def test(path, language, code):
             ).strip()
 
         lesson = path.parent.name[:2]
-        if path.parent.name == "runtime-validation":
+        if path.parent.name == "async-iteration":
+            require(run().splitlines() == ["Checking", "Reading received"], file)
+            short = code.replace('yield "Reading received"', '')
+            file.write_text(short, encoding="utf-8")
+            require(run() == "Checking", file)
+        elif path.parent.name == "runtime-validation":
             extra = "extra" if language == "python" else "object"
             expected = ["FOUND", "INVALID minutes", "INVALID minutes",
                         "INVALID " + extra, "UNKNOWN"]
@@ -91,6 +96,7 @@ def test(path, language, code):
             require("RESULT metrics" in limited and "RESULT deployments" not in limited
                     and "STOP limit" in limited, limited)
         elif lesson == "07":
+            require(run("--final-only") == "VERIFIED 4.2% M1", file)
             for flag, reads, timeouts, last in [
                 ([], 1, 0, "VERIFIED 4.2% M1"),
                 (["--retry"], 2, 1, "VERIFIED 4.2% M1"),
@@ -100,6 +106,10 @@ def test(path, language, code):
                 trace = run(*flag)
                 require(trace.endswith(last) and trace.count("READ ") == reads
                         and trace.count("TIMEOUT ") == timeouts, trace)
+                if flag != ["--cancel"]:
+                    chunks = [line for line in trace.splitlines() if line.startswith("DRAFT ")]
+                    require(chunks == ["DRAFT Checkout", "DRAFT lookup", "DRAFT finished."], trace)
+                    require(trace.index("READ 1") < trace.index("DRAFT") < trace.index("STOP"), trace)
                 if last.startswith("VERIFIED"):
                     require("DRAFT" in trace, trace)
                 else:
@@ -147,7 +157,7 @@ def main():
         if languages:
             require(languages == {"python", "typescript"}, path)
             tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
-    require({"01", "02", "03", "05", "06", "07", "runtime-validation"} <= tested, "Missing foundation solutions")
+    require({"01", "02", "03", "05", "06", "07", "runtime-validation", "async-iteration"} <= tested, "Missing foundation solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)
