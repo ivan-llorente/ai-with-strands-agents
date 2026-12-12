@@ -20,6 +20,30 @@ For this course, an agent is a system in which a model can choose the next step 
 
 ## Read the trace
 
+```mermaid
+sequenceDiagram
+    participant U as Incident lead
+    participant H as Host
+    participant M as Model
+    participant T as Tools
+    U->>H: Should we roll back?
+    H->>M: Goal and available tools
+    M-->>H: Request checkout metrics
+    H->>T: Read metrics
+    T-->>H: 4.2% errors (M1)
+    H->>M: Add M1 to the conversation
+    M-->>H: Request deployment history
+    alt Tool budget remains
+        H->>T: Read deployments
+        T-->>H: Release at 08:55 UTC (D1)
+        H->>M: Add D1 to the conversation
+        M-->>H: Investigate, cause unknown
+        H-->>U: Report both observations
+    else Budget exhausted
+        H-->>U: Stop before reading D1
+    end
+```
+
 | Step | Actor | Event |
 |---|---|---|
 | 1 | User | Asks whether to roll back checkout. |

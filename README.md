@@ -8,6 +8,17 @@ In this course you will build an incident assistant, starting with a small progr
 
 **[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md)
 
+```mermaid
+flowchart TD
+    A["00 · What happened at checkout?"] --> B["01 · Calculate the error rate"]
+    B --> P["Python"]
+    B --> T["TypeScript"]
+    P --> C["02 · Validate the evidence"]
+    T --> C
+    C --> D["03 · Trace the agent loop"]
+    D --> E["04 · Design the architecture"]
+```
+
 ## Foundations available now
 
 For engineers new to generative AI. No previous Python, TypeScript or AWS experience required. Read the lesson independently or cover it in class, then work through the exercise with a partner or on your own.

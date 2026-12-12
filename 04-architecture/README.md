@@ -12,18 +12,22 @@ In lesson 03, the function `choose` followed fixed rules. A model could instead 
 
 **Amazon Bedrock AgentCore** supplies cloud services for operating agents. AgentCore Runtime can host the application you wrote. AgentCore Harness is a separate option where AWS manages the loop. The diagram follows the Runtime option.
 
-```text
-Incident lead
-    |
-    v
-Application on AgentCore Runtime
-    |
-    +-- Strands loop <----> model via Amazon Bedrock
-    |
-    +-- authorized tool request --> Gateway --> metrics service
-    |                                            |
-    +<----------- observation M1 ----------------+
+```mermaid
+flowchart TD
+    U["Incident lead"] -->|Question| H
+    subgraph R["AgentCore Runtime"]
+        H["Incident application with Strands"]
+    end
+    H -->|Messages and tool descriptions| M["Model on Amazon Bedrock"]
+    M -->|Tool request or answer| H
+    H -->|Metrics lookup| G["AgentCore Gateway"]
+    G -->|Allowed request| T["Metrics service"]
+    T -->|Observation M1| G
+    G -->|Tool result| H
+    H -->|Handover| U
 ```
+
+Follow M1 back to the application. The metrics service calculates the rate. The Strands application sends that observation to the model on the next turn.
 
 ## Workshop · A second team joins
 
