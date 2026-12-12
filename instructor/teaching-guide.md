@@ -167,6 +167,10 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 
 ### 08 · Which runbook should the assistant trust?
 
+[Lab 08](../08-runbooks/README.md) · [Slides](../08-runbooks/slides.md)
+
+Ask “If the retired rule is cited accurately, did the system work?” Listen for a correct citation being treated as current guidance. Reverse the records and then make both active. Ask which component should stop drafting. Show the server filter before the protocol code.
+
 **Theory.** Explain retrieval, chunking and source provenance. Contrast searching documents with invoking a service through MCP.
 
 **Workshop.** Search two versioned runbooks, cite the active version and expose the lookup through an MCP server. Insert an outdated recommendation into the older document.
@@ -175,6 +179,10 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 
 ### 09 · What should survive a restart?
 
+[Lab 09](../09-sessions/README.md) · [Slides](../09-sessions/slides.md)
+
+Ask “What should Bea remember about Alex?” Listen for a suggestion to use the incident ID alone. Start the faulty version with --save and repeat with --bea using synthetic data only. Compare the same two runs after the repair. Ask which field should follow Alex across incidents and why.
+
 **Theory.** Explain context limits and summarization. Compare session persistence with long-term preferences and retrieval of shared documents.
 
 **Workshop.** Resume incident A after a restart. Start incident B for another user. Add a preferred handover format, then remove it.
@@ -182,6 +190,10 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 **Evidence.** A resumes with the correct facts. B sees none of A’s private notes. A deletion test confirms the preference is gone.
 
 ### 10 · Who is allowed to approve an action?
+
+[Lab 10](../10-approval/README.md) · [Slides](../10-approval/slides.md)
+
+Ask “How many times did the hook allow the tool and how many tickets exist?” Listen for anyone counting approvals as writes. Replay with a changed title and ask which trusted value blocked it. The CLI role flag is a classroom fixture. Demonstrate the difference between one process and two independent stores.
 
 **Theory.** Describe hooks, interventions and reusable skills. Separate a user’s request, an authenticated role and a permitted action.
 

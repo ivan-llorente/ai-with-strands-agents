@@ -20,6 +20,9 @@ flowchart TD
     E --> F["05 · Check a model response"]
     F --> G["06 · Run a Strands agent"]
     G --> H["07 · Stream progress and recover"]
+    H --> I["08 · Retrieve the current rule"]
+    I --> J["09 · Resume the right session"]
+    J --> K["10 · Approve one ticket"]
 ```
 
 ## Available lessons
@@ -36,7 +39,7 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 
 ## From evidence to a running agent
 
-[Prepare your Python or TypeScript environment](SETUP.md). Every default lab runs locally without AWS credentials. Only the optional live runs in 05–06 send prompts to Bedrock and may incur charges.
+[Prepare your Python or TypeScript environment](SETUP.md). Every default lab runs locally without AWS credentials. Only the optional live runs in 05, 06 and 08 send prompts to Bedrock and may incur charges.
 
 | Lesson | What you will produce | Teaching slides |
 |---|---|---|
@@ -44,7 +47,15 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 | [06 · Strands tools](06-tools/README.md) | A two-tool agent and bounded traces | [Who runs the tool?](06-tools/slides.md) |
 | [07 · Streaming](07-streaming/README.md) | A terminal interface with timeouts, retry and cancellation | [Progress and evidence](07-streaming/slides.md) |
 
-Sessions 08–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
+## From advice to an approved action
+
+| Lesson | What you will produce | Teaching slides |
+|---|---|---|
+| [08 · Runbooks and MCP](08-runbooks/README.md) | A local runbook server and a source-backed handover | [Conflicting rules](08-runbooks/slides.md) |
+| [09 · Sessions and memory](09-sessions/README.md) | A restart and isolation test for two users | [Who owns each fact?](09-sessions/slides.md) |
+| [10 · Human approval](10-approval/README.md) | A reviewed ticket and a duplicate prevention test | [One approval](10-approval/slides.md) |
+
+Sessions 11–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
 
 [Instructor guide](instructor/teaching-guide.md)
 

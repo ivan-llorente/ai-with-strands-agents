@@ -1,4 +1,4 @@
-# Workshop setup · Sessions 05–07
+# Workshop setup · Sessions 05–10
 
 Use the [lesson 01 runtime](01-first-program/README.md) and open a terminal at the repository root. Download the dependencies once. Every default exercise then works offline. The provider fixtures are synthetic and never send a prompt to AWS.
 
@@ -28,9 +28,13 @@ node -e "import('@strands-agents/sdk').then(() => console.log('ready'))"
 
 Run in a dedicated course copy. npm ci replaces that copy’s node_modules from the lockfile. [Node type stripping](https://nodejs.org/docs/latest-v24.x/api/typescript.html#type-stripping) explains which annotations disappear when you run a .ts file. The examples use ES modules and top-level await.
 
-## Optional live Bedrock requests · Sessions 05 and 06 only
+## Refresh for sessions 08–10
 
-Use an isolated training account, a preapproved model or inference profile, a permitted region and a small agreed spend. Ask the instructor for the exact ID supported in that region. Verify **Converse** support for 05 plus **streaming and tool use** for 06 in the [model catalog](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference-supported-models-features.html#models-supported-overview). Confirm [permission requirements](https://strandsagents.com/docs/user-guide/sdk/model-providers/amazon-bedrock/#required-iam-permissions) for the chosen resource. A turn limit cannot cap dollar spend.
+If you installed dependencies before lesson 08, rerun the install command for your track from the repository root. Python uses MCP 2.3.0. TypeScript uses the MCP client and server packages at 2.5.0. The examples start a local subprocess via standard input and output. Lesson 09 also needs a writable project folder for synthetic snapshots. Lesson 10 needs terminal input.
+
+## Optional live Bedrock requests
+
+Use an isolated training account, a preapproved model or inference profile, a permitted region and a small agreed spend. Ask the instructor for the exact ID supported in that region. Verify **Converse** support for 05 plus **streaming and tool use** for 06 and streaming for 08 in the [model catalog](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference-supported-models-features.html#models-supported-overview). Confirm [permission requirements](https://strandsagents.com/docs/user-guide/sdk/model-providers/amazon-bedrock/#required-iam-permissions) for the chosen resource. A turn limit cannot cap dollar spend.
 
 1. With AWS CLI v2 and an existing classroom SSO profile, [sign in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html#cli-configure-sso-login). Replace the three placeholders below. Never paste secrets into the course files. Check the [credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html#credentialProviderChain) if the account is unexpected.
 2. Run the commands for one shell. Verify the training account ID before sending anything. Keep account identifiers out of shared work.
@@ -51,5 +55,5 @@ aws sso login --profile $env:AWS_PROFILE
 aws sts get-caller-identity
 ```
 
-3. Use only the synthetic incident. Append `--live` explicitly to a **solution** command in lesson 05 or 06. Each invocation can incur charges. Compare reported token counts with the selected model’s [input and output rates](https://aws.amazon.com/bedrock/pricing/). SDK retries can add work. On access, throttling or model errors, stop and inspect the configuration before repeating. The offline exercise remains available.
+3. Use only the synthetic incident. Append `--live` explicitly to a **solution** command in lesson 05, 06 or 08. Each invocation can incur charges. Compare reported token counts with the selected model’s [input and output rates](https://aws.amazon.com/bedrock/pricing/). SDK retries can add work. On access, throttling or model errors, stop and inspect the configuration before repeating. The offline exercise remains available.
 4. Save only redacted results. No infrastructure is provisioned. Close the dedicated shell and follow your organization’s [SSO sign-out procedure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html#cli-configure-sso-logout). The AWS CLI logout command can affect other cached SSO sessions too.

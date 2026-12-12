@@ -34,13 +34,16 @@ def test(path, language, code):
         file = folder / ("solution." + suffix)
         file.write_text(code, encoding="utf-8")
 
-        def run(*args):
+        def run(*args, answer=""):
             return subprocess.check_output(
-                [exe, file.name, *args], cwd=folder, text=True, timeout=30
+                [exe, file.name, *args], cwd=folder, text=True, input=answer, timeout=30
             ).strip()
 
         lesson = path.parent.name[:2]
-        if path.parent.name == "async-iteration":
+        if path.parent.name == "local-files":
+            values = [run("--save"), run(), run("--forget"), run("--forget")]
+            require(values == ["bullets", "bullets", "default", "default"], values)
+        elif path.parent.name == "async-iteration":
             require(run().splitlines() == ["Checking", "Reading received"], file)
             short = code.replace('yield "Reading received"', '')
             file.write_text(short, encoding="utf-8")
@@ -114,6 +117,30 @@ def test(path, language, code):
                     require("DRAFT" in trace, trace)
                 else:
                     require("VERIFIED" not in trace, trace)
+        elif lesson == "08":
+            normal = run()
+            require("lookup" in normal and "R1 | Above 2%" in normal and
+                    "M1 | checkout 4.2%" in normal and "R0" not in normal, normal)
+            require("HOLD" in run("--missing"), "unknown service")
+            file.write_text(code.replace('"retired"', '"active"'), encoding="utf-8")
+            require("HOLD" in run(), "conflicting versions")
+        elif lesson == "09":
+            require("SAVED alex-a" in run("--save"), file)
+            require("PRIOR M1 4.2% | R1 investigate" in run(), file)
+            require("FORMAT bullets\nPRIOR empty" in run("--b"), file)
+            for args in [("--bea",), ("--bea", "--b")]:
+                require("FORMAT default\nPRIOR empty" in run(*args), args)
+            run("--forget")
+            require("FORMAT default\nPRIOR M1" in run(), file)
+        elif lesson == "10":
+            for args, reply in [((), "yes"), (("--lead",), "no"),
+                                (("--lead", "--changed"), "yes"), (("--lead",), "")]:
+                trace = run(*args, answer=reply)
+                require(trace.count("AUDIT denied") == 2 and "COUNT 0" in trace
+                        and "CREATED" not in trace, trace)
+            trace = run("--lead", answer="yes\n")
+            require(trace.count("AUDIT allowed") == 2 and trace.count("CREATED T-1") == 1
+                    and "REUSED T-1" in trace and "COUNT 1" in trace, trace)
         else:
             raise ValueError(f"Add an offline test for {path}")
         print("PASS", path, language)
@@ -148,7 +175,7 @@ def main():
             match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
             require(match, f"Missing code in {path}")
             lang, code = match.groups()
-            if path.parent.name[:2] in {"05", "06", "07"} or "extras" in path.parts:
+            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10"} or "extras" in path.parts:
                 suffix = ".py" if lang == "python" else ".ts"
                 reference = path.parent / ("solution" + suffix)
                 require(reference.read_text(encoding="utf-8").strip() == code.strip(), reference)
@@ -157,7 +184,7 @@ def main():
         if languages:
             require(languages == {"python", "typescript"}, path)
             tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
-    require({"01", "02", "03", "05", "06", "07", "runtime-validation", "async-iteration"} <= tested, "Missing foundation solutions")
+    require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)

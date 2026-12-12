@@ -332,4 +332,4 @@ With two timeouts the tool returns unknown. The scripted model still ends its tu
 
 Return to the incident lead’s opening question. After two failed reads, a useful handover is “I checked twice and couldn’t retrieve checkout metrics. Health is still unknown.” Save the traces for the evaluation suite. In lesson 08 the assistant will need a runbook. What if the lookup succeeds but the document is obsolete?
 
-[See the planned runbook workshop](../syllabus.md#08--which-runbook-should-the-assistant-trust)
+[Next · Choose the right runbook](../08-runbooks/README.md)

@@ -1,3 +1,4 @@
 boto3==1.44.23
 strands-agents==1.69.0
 pydantic==2.14.4
+mcp==2.3.0

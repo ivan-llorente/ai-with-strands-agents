@@ -13,22 +13,13 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 5. [Bedrock Converse](05-bedrock/README.md) — validate the contents of a model response against the supplied facts.
 6. [Strands tools](06-tools/README.md) — register two tools and verify their execution.
 7. [Streaming and cancellation](07-streaming/README.md) — show the incident lead when work starts, then handle slow or cancelled reads without claiming success.
+8. [Runbooks and MCP](08-runbooks/README.md) — retrieve an authoritative passage and use it to draft a handover.
+9. [Session persistence](09-sessions/README.md) — isolate user preferences from incident history after a restart.
+10. [Approval and replay](10-approval/README.md) — review a proposed ticket and avoid duplicate submissions.
 
-[Setup for 05–07](SETUP.md) includes free local exercises and an optional billed path for 05–06.
+[Setup for 05–10](SETUP.md) includes local exercises and an optional billed path for 05, 06 and 08.
 
 ## Planned sessions
-
-### 08 · Which runbook should the assistant trust?
-
-Search two versioned runbooks, cite the active version and expose the lookup through an MCP server. Insert an outdated recommendation into the older document.
-
-### 09 · What should survive a restart?
-
-Resume incident A after a restart. Start incident B for another user. Add a preferred handover format, then remove it.
-
-### 10 · Who is allowed to approve an action?
-
-Build a simulated ticket submission with a preview and approval step. Reject a viewer, accept an authorized lead and replay the same approval twice. Never connect to a real rollback endpoint.
 
 ### 11 · How would we know a change made things worse?
 
