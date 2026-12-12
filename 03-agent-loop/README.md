@@ -1,0 +1,52 @@
+# 03 · Who decides the next step?
+
+**Independent reading · 5 minutes.** By the end you should be able to trace a tool request, identify who runs it and explain why a loop stopped.
+
+At 09:15 someone asks, “Checkout errors are up. Should we roll back?” You have a metrics tool and a deployment log. Before writing any code, decide which question to ask first. Would your second question change if the metrics service were offline?
+
+## Three designs for the same problem
+
+**One model call.** You paste both records into a prompt and ask for a handover. The model may phrase its response differently each time. That variation tells us nothing about who chose the evidence. You did.
+
+**A workflow.** Your program fetches metrics, fetches deployments and asks a model for a summary. You could add conditional branches. The code still specifies the possible routes and the rule for choosing each one.
+
+**A model-driven agent.** You supply a goal and describe available tools. The model can ask for metrics, examine the result and decide whether deployment history would help. The surrounding software checks each request and decides whether to execute it. A workflow can delegate one step to an agent.
+
+For this course, an agent is a system in which a model can choose the next step toward a goal using the evidence available so far. Persistent memory is optional. A single turn can finish without a tool call.
+
+## Read the trace
+
+| Step | Actor | Event |
+|---|---|---|
+| 1 | User | Asks whether to roll back checkout. |
+| 2 | Model | Requests checkout metrics. |
+| 3 | Host | Checks access and runs the metrics tool. |
+| 4 | Tool | Reports 42 errors in 1,000 requests at 09:10 UTC (M1). |
+| 5 | Model | Requests the deployment history. |
+| 6 | Host | Runs the authorized lookup and appends the result, a deployment at 08:55 UTC (D1). |
+| 7 | Model | Reports the error rate and recommends investigating the cause. |
+
+The tool computes 42 / 1,000 × 100 = 4.2%. Runbook R1 sets an investigation threshold above 2%. A deployment happened before the reading. To test whether the release contributed, compare errors across versions over the same time window. A rollback still needs approval from an incident lead.
+
+## What does the harness do?
+
+A harness is the software that manages the conversation, calls the model and handles tool requests. A framework or SDK supplies building blocks to construct that software. Strands provides both a [preassembled harness](https://strandsagents.com/docs/user-guide/harness/quickstart/) and a [Harness SDK](https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/).
+
+Consider the following illustration in Python. It requires the SDK and a configured model provider. A real invocation may incur charges. Use the offline lab below for this session.
+
+```python
+from strands import Agent
+
+agent = Agent()
+agent("What is the capital of France?")
+```
+
+- **Who keeps the history?** The agent object holds conversation messages during the session. A new process needs an explicit way to restore them. Context management determines what actually reaches the model.
+- **Who runs the loop?** The SDK coordinates model calls and tool results. The model can request a tool. Execution belongs to the host or a connected service.
+- **Who stops it?** A final model response normally ends the turn. Application limits, cancellation and errors can also end a run. In our lab the host explicitly limits tool calls.
+
+A limit on tool calls alone cannot bound the duration of a slow request. In a deployed service, also set timeouts and handle cancellation.
+
+## Try it
+
+[Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
