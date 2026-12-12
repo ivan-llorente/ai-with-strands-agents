@@ -10,6 +10,8 @@ For engineers moving into application development with generative AI. No previou
 
 ## Teaching prompts for the foundations
 
+In lesson 03, pause before the first SDK snippet for the [framework, SDK and harness slides](../03-agent-loop/framework-sdk-harness.md). Allow six minutes. Ask learners to annotate the trace and name the component enforcing the limit. If they say the model, replay the last request and ask which line in the host checked the budget.
+
 Use the opening question before showing the solution. Give learners time to write down a prediction. In a recording, invite them to pause before the reveal.
 
 | Lesson | Ask aloud | Listen for | Follow up |

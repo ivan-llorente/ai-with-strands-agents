@@ -37,7 +37,7 @@ For this course, an agent is a system in which a model can choose the next step 
 
 ## Read the trace
 
-Open the official [Strands agent loop guide](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/). Locate the transition from a tool result back to the model. In the diagram below, find the arrow that carries M1 across that boundary.
+Open the official [Strands agent loop guide](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#how-the-loop-works). Locate the transition from a tool result back to the model. In the diagram below, find the arrow that carries M1 across that boundary.
 
 ```mermaid
 sequenceDiagram
@@ -77,7 +77,15 @@ The tool computes 42 / 1,000 × 100 = 4.2%. Runbook R1 sets an investigation thr
 
 ## What does the harness do?
 
-A harness is the software that manages the conversation, calls the model and handles tool requests. A framework or SDK supplies building blocks to construct that software. Strands provides both a [preassembled harness](https://strandsagents.com/docs/user-guide/harness/quickstart/) and a [Harness SDK](https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/).
+**Pause for the [six-slide walkthrough](framework-sdk-harness.md).** Imagine replacing our scripted chooser with a model. Someone still needs to keep the messages, execute tools and decide when to stop. Those jobs make up the harness.
+
+| Term | Question it answers | Official section to inspect |
+|---|---|---|
+| Framework | How do we structure the application and which jobs does the framework take on? | [Compare loop controls across frameworks](https://strandsagents.com/docs/user-guide/migrate/choosing-an-agent-foundation/#what-each-option-gives-you) |
+| SDK | Which classes and functions can we import to implement that design? | [Python Agent](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/#run-your-first-agent) or [TypeScript Agent](https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/#run-your-first-agent) |
+| Harness | What software actually coordinates the model, tools and context during execution? | [Agent = model + harness](https://strandsagents.com/docs/learning/how-agents-really-work/#agent--model--harness) |
+
+These terms overlap. A framework can provide a harness through its SDK. Compare [Strands Harness and the Harness SDK](https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/#strands-harness-or-the-strands-harness-sdk). Then inspect [the preassembled agent’s defaults](https://strandsagents.com/docs/user-guide/harness/quickstart/#the-agent-you-get). Would a read-only incident assistant need all those tools?
 
 Consider the following illustration in Python. It requires the SDK and a configured model provider. A real invocation may incur charges. Use the offline lab below for this session.
 
@@ -85,23 +93,23 @@ Consider the following illustration in Python. It requires the SDK and a configu
 from strands import Agent
 
 agent = Agent()
-agent("What is the capital of France?")
+agent("Summarize this observation in one sentence. Checkout reported 4.2% errors.")
 ```
 
-- **Who keeps the history?** The agent object holds conversation messages during the session. A new process needs an explicit way to restore them. Context management determines what actually reaches the model.
-- **Who runs the loop?** The SDK coordinates model calls and tool results. The model can request a tool. Execution belongs to the host or a connected service.
-- **Who stops it?** A final model response normally ends the turn. Application limits, cancellation and errors can also end a run. In our lab the host explicitly limits tool calls.
+- **[Who keeps the history?](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#messages-and-conversation-history)** The agent object holds conversation messages during the session. A new process needs an explicit way to restore them. Context management determines what actually reaches the model.
+- **[Who runs the loop?](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#tool-execution)** The SDK coordinates model calls and tool results. The model can request a tool. Execution belongs to the host or a connected service.
+- **[Who stops it?](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#stop-reasons)** A final model response normally ends the turn. Application limits, cancellation and errors can also end a run. In our lab the host explicitly limits tool calls.
 
 A limit on tool calls alone cannot bound the duration of a slow request. In a deployed service, also set timeouts and handle cancellation.
 
-**Find the real API.** Open the [Python quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/) or [TypeScript quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/). Identify the line that creates an agent and the line that sends a request. Read only for now. The local lab uses neither credentials nor paid inference.
+**Find the real API.** Open the [Python quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/#run-your-first-agent) or [TypeScript quickstart](https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/#run-your-first-agent). Identify the line that creates an agent and the line that sends a request. Read only for now. The local lab uses neither credentials nor paid inference.
 
 ## Try it
 
 [Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
 
 <details>
-<summary>Working solution · trace a missing reading</summary>
+<summary>Worked example · trace a missing reading</summary>
 
 In the original simulation, the metrics tool runs once and returns unknown. The chooser ends the turn without requesting deployment history. A real model could choose another path. Compare the [lab solution](lab.md#working-solution) after trying the extension.
 

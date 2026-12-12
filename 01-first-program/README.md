@@ -36,7 +36,7 @@ A source file holds instructions. A runtime executes them. An editor lets you ch
 
 ## Get the course files
 
-[Download the course ZIP](https://github.com/ivan-llorente/ai-with-strands-agents/archive/refs/heads/main.zip) and extract it. Open the extracted folder containing README.md and syllabus.md in an editor such as [VS Code](https://code.visualstudio.com/). Choose **Terminal → New Terminal**. Run `dir` on Windows or `ls` on macOS and Linux. Look for the numbered folders.
+[Download the course ZIP](https://github.com/ivan-llorente/ai-with-strands-agents/archive/refs/heads/main.zip) and extract it. Open the extracted folder containing README.md and syllabus.md in an editor such as [VS Code](https://code.visualstudio.com/). Follow [Run your first command in the terminal](https://code.visualstudio.com/docs/terminal/getting-started#_run-your-first-command-in-the-terminal). Choose **Terminal → New Terminal**. Run `dir` on Windows or `ls` on macOS and Linux. Look for the numbered folders.
 
 Run the commands below from this top-level folder. Choose one track.
 
@@ -44,7 +44,7 @@ Run the commands below from this top-level folder. Choose one track.
 
 Install [Python 3.12](https://www.python.org/downloads/) with pip and virtual environment support. Reopen the terminal after installation. A virtual environment gives the course its own interpreter path and installed packages.
 
-Use the [Python virtual environment tutorial](https://docs.python.org/3.12/tutorial/venv.html) to find what the creation command puts in `.venv`. The commands below run the interpreter inside that folder directly, so you can skip activation.
+Use the [Python virtual environment tutorial](https://docs.python.org/3.12/tutorial/venv.html#creating-virtual-environments) to find what the creation command puts in `.venv`. The commands below run the interpreter inside that folder directly, so you can skip activation.
 
 Windows PowerShell
 
@@ -64,7 +64,7 @@ python3.12 -m venv .venv
 
 Open [report.py](report.py). A variable gives a value a name. The expression inside braces computes a percentage. The format specifier `.1f` displays one decimal place.
 
-In the [Python tutorial on numbers](https://docs.python.org/3.12/tutorial/introduction.html), find the division operator. Predict the result of `42 / 1000` before multiplying by 100.
+In the [Python tutorial on numbers](https://docs.python.org/3.12/tutorial/introduction.html#numbers), find the division operator. Predict the result of `42 / 1000` before multiplying by 100.
 
 ### Option B · TypeScript
 
@@ -78,7 +78,9 @@ node 01-first-program/report.ts
 
 Open [report.ts](report.ts). The word `const` gives a value a name that cannot be reassigned. The annotation `: number` tells a type checker what belongs there. The method `toFixed(1)` displays one decimal place.
 
-Compare [TypeScript’s everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) with [Node.js 24 type stripping](https://nodejs.org/docs/latest-v24.x/api/typescript.html). Identify the annotation that Node removes and the arithmetic that it actually executes.
+Compare [TypeScript’s everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-annotations-on-variables) with [Node.js 24 type stripping](https://nodejs.org/docs/latest-v24.x/api/typescript.html#type-stripping). Identify the annotation that Node removes and the arithmetic that it actually executes.
+
+**Look up the display format.** Compare [Python formatted string literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals) or [JavaScript toFixed examples](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed#using_tofixed) with the final line of your script. Which character controls the number of decimal places?
 
 ## Workshop · Make a decision from the output
 
@@ -97,8 +99,37 @@ Open the file for your track in your editor. For each row, predict the result, e
 | No failures | 0 | 1,000 |
 | No traffic | 0 | 0 |
 
+**Try it from memory.** Close the supplied script. Write a new file in the same folder that stores the original counts, calculates the percentage and prints the service, rate and source. Compare your calculation before looking at the solution.
+
+If the final test surprised you, check [Python ZeroDivisionError](https://docs.python.org/3.12/library/exceptions.html#ZeroDivisionError) or [JavaScript division with numbers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Division#division_using_numbers).
+
 <details>
-<summary>Working solution · compare all four runs</summary>
+<summary>Working solution · Python</summary>
+
+Save as `solution.py` in `01-first-program` and run `../.venv/bin/python solution.py` on macOS or Linux, or `..\.venv\Scripts\python.exe solution.py` in Windows PowerShell, from that folder. Keep the original file for comparison.
+
+```python
+errors, requests = 42, 1000
+print(f"checkout | {100 * errors / requests:.1f}% | M1")
+```
+
+</details>
+
+<details>
+<summary>Working solution · TypeScript</summary>
+
+Save as `solution.ts` in `01-first-program` and run `node solution.ts` from that folder. Keep the original file for comparison.
+
+```typescript
+const errors: number = 42
+const requests: number = 1000
+console.log(`checkout | ${(100 * errors / requests).toFixed(1)}% | M1`)
+```
+
+</details>
+
+<details>
+<summary>Expected output · compare all four runs</summary>
 
 - **4.2%** exceeds 2%. Investigate. The number alone cannot establish the cause.
 - **2.0%** equals the threshold. R1 applies only above it.

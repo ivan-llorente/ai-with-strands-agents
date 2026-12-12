@@ -39,14 +39,80 @@ From the course root run one command.
 | Python on macOS or Linux | `.venv/bin/python 02-evidence/check.py` |
 | Node.js 24 | `node 02-evidence/check.ts` |
 
-**Follow your language track.** In [Python’s JSON conversion table](https://docs.python.org/3.12/library/json.html), find the Python value produced by JSON `null`. In [TypeScript’s narrowing guide](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), look up `typeof` guards and explain why the calculation runs only after both values pass the checks.
+**Follow your language track.** In [Python’s JSON conversion table](https://docs.python.org/3.12/library/json.html#json.JSONDecoder), find the Python value produced by JSON `null`. In [TypeScript’s narrowing guide](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards), look up `typeof` guards and explain why the calculation runs only after both values pass the checks.
+
+**Rebuild the check.** In your own copy, remove the body of `rate`. Rewrite it to reject missing counts, non-integers, negative errors, zero or negative requests and more errors than requests. Keep zero errors valid. Return a percentage for valid input.
+
+- Python: review [function definitions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions), [dict.get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) for missing fields and [json.loads](https://docs.python.org/3.12/library/json.html#json.loads) for parsing text.
+- TypeScript: review [parameter types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#parameter-type-annotations), [truthiness checks](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#truthiness-narrowing) and [JSON.parse examples](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse#using_json.parse). Why would a truthiness check lose a valid zero?
 
 ## Workshop · Try to break the report
 
-Change the checkout record in the JSON file, keep M1 as its source and rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
+Keep M1 as the source. Try 42 and then 0 errors in 1,000 requests. Then try 11 errors in 10 requests. Next try zero requests with zero errors. Finally restore the original counts and remove the errors field. Rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
+
+Keep the original JSON file for the next task.
 
 <details>
-<summary>Working solution · validate each record</summary>
+<summary>Working solution · Python</summary>
+
+Save as `solution.py` in `02-evidence` and run `../.venv/bin/python solution.py` on macOS or Linux, or `..\.venv\Scripts\python.exe solution.py` in Windows PowerShell, from that folder. Keep [metrics.json](metrics.json) beside the file.
+
+```python
+import json
+from pathlib import Path
+
+
+def rate(errors, requests):
+    if type(errors) is not int or type(requests) is not int:
+        return None
+    if requests <= 0 or errors < 0 or errors > requests:
+        return None
+    return 100 * errors / requests
+
+
+records = json.loads(Path(__file__).with_name("metrics.json").read_text())
+for row in records:
+    value = rate(row.get("errors"), row.get("requests"))
+    source = row.get("source")
+    if value is None or not source:
+        print(row["service"], "unknown | missing or invalid evidence")
+    else:
+        print(row["service"], f"{value:.1f}% | {source}")
+```
+
+</details>
+
+<details>
+<summary>Working solution · TypeScript</summary>
+
+Save as `solution.ts` in `02-evidence` and run `node solution.ts` from that folder. Keep [metrics.json](metrics.json) beside the file.
+
+```typescript
+import { readFileSync } from "node:fs"
+
+function rate(errors: unknown, requests: unknown): number | null {
+  if (typeof errors !== "number" || typeof requests !== "number") return null
+  if (!Number.isInteger(errors) || !Number.isInteger(requests)) return null
+  if (requests <= 0 || errors < 0 || errors > requests) return null
+  return 100 * errors / requests
+}
+
+const file = new URL("./metrics.json", import.meta.url)
+const records = JSON.parse(readFileSync(file, "utf8"))
+for (const row of records) {
+  const value = rate(row.errors, row.requests)
+  if (value === null || !row.source) {
+    console.log(row.service, "unknown | missing or invalid evidence")
+  } else {
+    console.log(row.service, `${value.toFixed(1)}% | ${row.source}`)
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Expected output · validate each record</summary>
 
 | Errors | Requests | Expected output |
 |---:|---:|---|
@@ -64,9 +130,9 @@ Payments remains unknown throughout. Checking whether a value is missing explici
 
 Write your own prompt first. Include the two program results, a request to cite sources and an instruction for handling unknown values. Compare it with the example below.
 
-The **context window** limits the amount of information a model can consider in a request and its response. A short set of labeled facts makes a handover easier to check. A sampling setting called **temperature** can influence how much the wording varies. Lowering it cannot supply a missing fact.
+The **context window** limits the amount of information a model can consider in a request and its response. A short set of labeled facts makes a handover easier to check. A sampling setting called **temperature** can influence how much the wording varies. Read [randomness and diversity](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html#inference-randomness) and identify which tokens become more likely as temperature drops. Lowering it cannot supply a missing fact.
 
-Use [Amazon Bedrock’s prompt engineering concepts](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html) to identify the task and the context in your prompt.
+Use [Amazon Bedrock’s prompt engineering concepts](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html#components-of-a-prompt) to identify the task and the context in your prompt.
 
 Try this exercise on paper. One person plays the model and another checks the draft. Working alone, review the sample below.
 
@@ -75,7 +141,7 @@ Try this exercise on paper. One person plays the model and another checks the dr
 Rewrite the sample before opening the solution.
 
 <details>
-<summary>Working solution · prompt and corrected handover</summary>
+<summary>Worked example · prompt and corrected handover</summary>
 
 > Write two sentences for the incident lead. Cite the source of each measurement. Label missing readings as unknown. Do not infer a cause.
 >

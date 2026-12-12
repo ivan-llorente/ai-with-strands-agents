@@ -23,7 +23,7 @@ Draw the same incident assistant on a laptop and on AWS. Label the path of a mea
 
 In lesson 03, the function `choose` followed fixed rules. A model could instead receive the conversation and descriptions of available tools, then request the next lookup. **Amazon Bedrock** is an AWS service through which an application can call foundation models. A model call by itself does not host the rest of the application.
 
-**Strands Agents** provides software for building the application. Its Harness SDK lets developers assemble the loop and define tools. The preassembled Strands Harness supplies a configured starting point. The validated function from lesson 02 could become part of a metrics tool.
+Revisit [how to choose a Strands starting point](https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/#strands-harness-or-the-strands-harness-sdk). **Strands Agents** provides software for building the application. Its Harness SDK lets developers assemble the loop and define tools. The preassembled Strands Harness supplies a configured starting point. The validated function from lesson 02 could become part of a metrics tool.
 
 **Amazon Bedrock AgentCore** supplies cloud services for operating agents. AgentCore Runtime can host the application you wrote. AgentCore Harness is a separate option where AWS manages the loop. The diagram follows the Runtime option.
 
@@ -44,11 +44,11 @@ flowchart TD
 
 Follow M1 back to the application. The metrics service calculates the rate. The Strands application sends that observation to the model on the next turn.
 
-Read the [AgentCore Runtime hosting guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) and locate the part of your drawing that you would deploy. In the [AgentCore service overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html), compare Runtime and Harness. Which option keeps your own loop in charge?
+Read the [AgentCore Runtime hosting guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-agent-runtime) and locate the part of your drawing that you would deploy. In the [AgentCore service overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore), compare Runtime and Harness. Which option keeps your own loop in charge?
 
 ## Workshop · A second team joins
 
-Draw the diagram twice. In the first version run the application on a laptop. In the second, move it to Runtime. Keep the same model and measurements. Add the following requirements one at a time.
+Before drawing, read [Runtime sessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-sessions-overview). What belongs to one incident, and what must survive across sessions? Draw the diagram twice. In the first version run the application on a laptop. In the second, move it to Runtime. Keep the same model and measurements. Add the following requirements one at a time.
 
 | Requirement | Design decision |
 |---|---|
@@ -60,10 +60,10 @@ Draw the diagram twice. In the first version run the application on a laptop. In
 
 **Exit check.** Explain why moving the application to Runtime does not change the calculation of 4.2%. Then identify what would change if AWS managed the loop as well.
 
-Consult [AgentCore Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) and find the point at which a tool request is evaluated. Mark that point on your drawing.
+Consult [AgentCore Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html#policy-features) and find the point at which a tool request is evaluated. Mark that point on your drawing.
 
 <details>
-<summary>Working solution · compare the two deployments and the bypass</summary>
+<summary>Worked example · compare the two deployments and the bypass</summary>
 
 ```mermaid
 flowchart TB

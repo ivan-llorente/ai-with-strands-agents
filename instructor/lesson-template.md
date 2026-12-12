@@ -29,12 +29,38 @@
 
 [Give a prediction task, reproducible steps, a changed input and a self-check. For programming exercises, provide equivalent Python and TypeScript paths. Include solo and group instructions.]
 
-<details>
-<summary>Working solution · [exercise name]</summary>
+[For a new abstraction, link a short Marp walkthrough and a Mermaid diagram. Give a verified official section link for each concept and API.]
 
-[Show a worked example or tested code for each track. Include the expected result, the reasoning behind it and one common mistake. Explain how to restore the starter when applicable.]
+<details>
+<summary>Working solution · Python</summary>
+
+[Exact file location, inputs, dependencies and run command.]
+
+```python
+[Complete runnable file]
+```
 
 </details>
+
+<details>
+<summary>Working solution · TypeScript</summary>
+
+[Exact file location, inputs, dependencies and run command.]
+
+```typescript
+[Complete runnable file]
+```
+
+</details>
+
+<details>
+<summary>Expected output and explanation</summary>
+
+[Show the result and explain what changes in the failure case.]
+
+</details>
+
+[For conceptual exercises replace the code blocks with a closed Worked example.]
 
 ## Completion checklist
 

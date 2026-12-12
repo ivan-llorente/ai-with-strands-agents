@@ -1,0 +1,109 @@
+"""Check the course from its root. Only run reviewed Markdown examples."""
+import argparse
+import concurrent.futures
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_url(item):
+    url, fragments = item
+    with urlopen(url, timeout=25) as response:
+        html = response.read().decode("utf-8", "replace")
+    ids = set(re.findall(r"""\bid=["']([^"']+)["']""", html))
+    require(fragments <= ids, f"{url} missing {fragments - ids}")
+
+
+def test(path, language, code):
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        exe, suffix = (sys.executable, "py") if language == "python" else ("node", "ts")
+        file = folder / ("solution." + suffix)
+        file.write_text(code, encoding="utf-8")
+
+        def run(*args):
+            return subprocess.check_output(
+                [exe, file.name, *args], cwd=folder, text=True, timeout=10
+            ).strip()
+
+        lesson = path.parent.name[:2]
+        if lesson == "01":
+            require(run() == "checkout | 4.2% | M1", file)
+            file.write_text(code.replace("42", "20"), encoding="utf-8")
+            require(run() == "checkout | 2.0% | M1", file)
+        elif lesson == "02":
+            records = json.loads((path.parent / "metrics.json").read_text())
+            for errors, requests, rate in [(42, 1000, "4.2%"), (0, 1000, "0.0%"),
+                                           (0, 0, "unknown"), (11, 10, "unknown"),
+                                           (None, 1000, "unknown")]:
+                records[0].update(errors=errors, requests=requests)
+                if errors is None:
+                    del records[0]["errors"]
+                (folder / "metrics.json").write_text(json.dumps(records))
+                lines = run().splitlines()
+                require(lines[0].startswith("checkout " + rate) and
+                        lines[1].startswith("payments unknown"), lines)
+        elif lesson == "03":
+            require("RESULT 4.2% (M1)" in run(), file)
+            missing = run("--missing")
+            require(missing.count("REQUEST deployments") == 1 and
+                    "ANSWER Health unknown" in missing, missing)
+            require(run("--missing", "--limit").splitlines() == [
+                "REQUEST metrics", "RESULT unknown", "REQUEST deployments",
+                "STOP tool budget reached"], file)
+        else:
+            raise ValueError(f"Add an offline test for {path}")
+        print("PASS", path, language)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true")
+    args = parser.parse_args()
+    urls = {}
+    tested = set()
+    for path in sorted(Path(".").glob("[0-9][0-9]-*/**/*.md")):
+        text = path.read_text(encoding="utf-8")
+        require(text.count("<details>") == text.count("</details>"), path)
+        if path.name == "README.md":
+            for heading in ["Learning goal", "What you will learn", "Exercise outcome",
+                            "Completion checklist"]:
+                require("## " + heading in text, f"{path} missing {heading}")
+            require(re.search(r"\(https://[^)]+#[^)]+\)", text), f"No section in {path}")
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            u = urlsplit(link)
+            if not u.scheme and u.path:
+                require((path.parent / u.path).exists(), link)
+            if u.scheme == "https" and u.fragment:
+                urls.setdefault(link.split("#")[0], set()).add(u.fragment)
+        languages = set()
+        for block in re.findall(r"<details>(.*?)</details>", text, re.S):
+            if "<summary>Working solution" not in block:
+                continue
+            match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
+            require(match, f"Missing code in {path}")
+            lang, code = match.groups()
+            test(path, lang, code)
+            languages.add(lang)
+        if languages:
+            require(languages == {"python", "typescript"}, path)
+            tested.add(path.parent.name[:2])
+    require({"01", "02", "03"} <= tested, "Missing foundation solutions")
+    if args.online:
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            list(pool.map(check_url, urls.items()))
+        print("Verified", sum(map(len, urls.values())), "unique section links")
+
+
+if __name__ == "__main__":
+    main()

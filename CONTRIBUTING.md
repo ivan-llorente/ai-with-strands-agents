@@ -15,3 +15,7 @@ Use the [lesson template](instructor/lesson-template.md). In slides, put the ski
 - Link to the exact official guide beside the concept. Give a specific lookup task. Distinguish reading an API example from executing a paid request.
 - Put each worked answer after the exercise in a closed HTML `details` block with a descriptive `summary`. Provide runnable solutions for both programming tracks when code changes are required. Check the expected output against the actual code.
 - In the instructor guide, include a prompt to use aloud, a misconception to listen for and a follow-up question.
+
+## Repeatable review
+
+Read [the repository instructions](AGENTS.md) and [course authoring skill](.agents/skills/course-lesson/SKILL.md). Run `python scripts/check_course.py --online` with Python 3.12 and Node.js 24. This runs the trusted local examples in the published lessons and checks linked sections. Review the content of each target manually. An existing anchor can still point to the wrong explanation.
