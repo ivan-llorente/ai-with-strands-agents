@@ -7,8 +7,9 @@
 - **Project 1 · Incident assistant.** Start at 00 to learn the fundamentals. The numbered 01–50 sequence below belongs to this project.
 - **[Project 2 · Customer support chatbot](projects/support-chat/README.md).** Start at [C1](projects/support-chat/C1-retrieval/README.md) if you already know Strands. Apply retrieval-augmented generation (RAG) to shop policies. Later, compare agents as tools, workflow, graph and swarm on the same customer questions. C1 is published. C2–C9 are an independent workshop plan.
 - **[Project 3 · AI coding assistant](projects/coding-assistant/README.md).** D1–D25 are planned. Use a copy of the chatbot to investigate a reported defect, propose a patch, test it and prepare a review. The first workshop assumes Strands and basic Git familiarity.
+- **[Project 4 · Enterprise agent platform](projects/enterprise-platform/README.md).** E1–E8 are planned. Start with a short design exercise about sharing a tool across teams. Compare operating models, verify tenant isolation, attribute costs and rehearse an independent rollback.
 
-[Instructor handoff for Projects 2 and 3](instructor/applied-projects.md)
+[Strands and AgentCore capability map](projects/coverage.md) · [Instructor handoff for Projects 2–4](instructor/applied-projects.md)
 
 ## Project 1 across 50 sessions
 
@@ -61,6 +62,8 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 
 These are workshop plans. The readings, starter files and solutions for 13–50 are still to come. Each row describes a decision you will learn to make and the evidence you will produce in the workshop.
 
+[Optional incident workshops by session](projects/coverage.md#incident-assistant) cover CLI deployment, advanced Gateway and Memory features, SDK middleware, distributed traces and evaluation.
+
 ### 13 · How should teams share tools?
 
 The dashboard team can now call the service from lesson 12. They also want to open tickets. The replay in lesson 11 created a duplicate, so leave writes disabled while you design the access path. Use a simulated ticket store for every write test.
@@ -70,7 +73,7 @@ The dashboard team can now call the service from lesson 12. They also want to op
 | 13 · AgentCore Gateway | Decide which tools belong behind a shared endpoint. | Discover a read-only lookup over MCP and compare its result with the local call. |
 | 14 · AgentCore Identity and OAuth | Distinguish the caller’s identity from the credentials a tool uses downstream. | Trace the same lookup for a viewer and a lead, then revoke the test grant. |
 | 15 · AgentCore Policy and Cedar | Translate an access rule into an enforceable decision. | Show an allowed read, a denied write and an unchanged store. Test the direct path too. |
-| 16 · AgentCore Registry | Separate finding a tool from having permission to call it. | Select the active runbook tool from two versions and demonstrate a denied invocation. |
+| 16 · AWS Agent Registry | Separate finding a tool from having permission to call it. | Select the active runbook tool from two versions and demonstrate a denied invocation. |
 | 17 · AgentCore Observability | Locate the first wrong observation in a distributed trace. | Trace a stale recommendation to R0, restore R1 and replay the request. |
 | 18 · AgentCore Memory | Choose between session history and facts retained across sessions. | Recall Alex’s format in a new session, verify Bea’s isolation and delete the preference. |
 

@@ -6,6 +6,8 @@
 
 The shop has a return policy and a damaged-item procedure. Neither says whether the second overrides the first. A confident yes could promise a refund the support team cannot honor. A confident no could turn away a customer who needs help.
 
+[Web chat, privacy and optional lookup extensions](../coverage.md#customer-support-chatbot)
+
 ## Learning goal
 
 Design a support service that can explain where its answers came from, recognize gaps in its knowledge and justify the cost of delegating work to other agents.

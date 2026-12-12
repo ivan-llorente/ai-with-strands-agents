@@ -10,7 +10,11 @@ In this course you will build an incident assistant, starting with a small progr
 
 **Already comfortable with Strands?** Start [Project 2 · Customer support chat](projects/support-chat/README.md). [C1](projects/support-chat/C1-retrieval/README.md) is a working terminal prototype in both languages. The planned workshops add a web interface, conversational retrieval and a controlled comparison of multi-agent designs.
 
-**Interested in software engineering agents?** [Project 3 · AI coding assistant](projects/coding-assistant/README.md) is a planned series of 25 workshops using a disposable copy of the chatbot. [Instructor handoff for both projects](instructor/applied-projects.md).
+**Interested in software engineering agents?** [Project 3 · AI coding assistant](projects/coding-assistant/README.md) is a planned series of 25 workshops using a disposable copy of the chatbot.
+
+**Operating several applications?** [Project 4 · Enterprise agent platform](projects/enterprise-platform/README.md) starts with a ten-minute access decision. Eight advanced workshops are planned.
+
+[Find a Strands or AgentCore topic](projects/coverage.md) · [Instructor handoff](instructor/applied-projects.md)
 
 ```mermaid
 flowchart TD

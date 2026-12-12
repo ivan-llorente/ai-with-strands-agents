@@ -8,6 +8,8 @@
 
 That report is reproducible today. Compare Q1 and Q7 in the [customer cases](../support-chat/cases.json). Before trusting a coding agent with a change, what would persuade you that it understood the defect?
 
+[Background tools, policy and execution extensions](../coverage.md#coding-assistant)
+
 ## Learning goal
 
 Learn to give a coding agent enough autonomy to investigate, change and test software while retaining control over its permissions, cost and release decisions.

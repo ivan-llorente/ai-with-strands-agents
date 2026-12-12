@@ -275,6 +275,12 @@ Use the [planned sessions](../syllabus.md#planned-sessions) for the learning goa
 
 Start with the shopper’s Q7 complaint. Ask learners to distinguish a plausible explanation from a reproduced failure. Use a frozen chatbot copy so students can inspect a real example without changing the course baseline. A successful demonstration includes the original failing case, independent regression results and a scoped diff. Keep external publication separate from drafting a pull request.
 
+## Project 4 · Enterprise agent platform
+
+[Platform plan](../projects/enterprise-platform/README.md) · [E1 preparation](applied-projects.md#e1--does-finding-a-tool-authorize-a-call) · [Capability map](../projects/coverage.md)
+
+Ask “Can the support team see a tool it cannot invoke?” Let the catalog owner and the resource owner decide separately. Repeat with the same prompt and a different verified tenant. Listen for learners treating a session label as proof of identity. For the final review, change only one application version and require evidence that the others still work.
+
 ## Instructor preparation
 
 - **Before session 01** test both setup paths in a clean folder. Provide an editor walkthrough, an accessible text transcript and a downloadable fixture. Keep a working snapshot for learners who miss a meeting.

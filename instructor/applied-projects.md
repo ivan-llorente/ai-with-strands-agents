@@ -2,12 +2,13 @@
 
 [Course syllabus](../syllabus.md) · [Teaching guide](teaching-guide.md) · [Authoring checklist](../CONTRIBUTING.md)
 
-Both projects assume learners can invoke a Strands agent, register a tool and interpret a trace. They have their own numbering. Keep the 00–50 incident sequence intact. Its Shell, Box, Stash and Factory sessions introduce the concepts. Project 3 applies them to software changes. Revisit overlap after piloting D1–D5.
+Projects 2–4 assume learners can invoke a Strands agent, register a tool and interpret a trace. They have their own numbering. Keep the 00–50 incident sequence intact. Its Shell, Box, Stash and Factory sessions introduce the concepts. Project 3 applies them to software changes. Revisit overlap after piloting D1–D5.
 
 | Track | Published | Next material to author | Evidence to keep |
 |---|---|---|---|
 | [C · Customer support](../projects/support-chat/README.md) | [C1 terminal prototype](../projects/support-chat/C1-retrieval/README.md), two solutions, policies, eight cases and [slides](../slides/C1-retrieval.pdf) | C2 · A web chat | Transcript, source excerpt, cancellation and session isolation checks |
 | [D · Coding assistant](../projects/coding-assistant/README.md) | Project brief and D1–D25 plan only | D1 · A read-only CLI | Issue, reproduction plan, observed outputs and unchanged working tree |
+| [E · Enterprise platform](../projects/enterprise-platform/README.md) | Design exercise and E1–E8 plan | E1 · Share a catalog | Resource owner, catalog visibility and a separate access decision |
 
 **Suggested order.** Continue with C2. D1 can start immediately from a frozen C1 snapshot. Later improvements in chat retrieval should never remove the defect that the coding workshop uses.
 
@@ -40,6 +41,16 @@ Ask Q1, Q7 and Q8 from [cases.json](../projects/support-chat/cases.json), then e
 **Build next.** Create `projects/coding-assistant/D1-cli/`. Prepare a disposable copy of the C1 solutions and policies from course commit `73fd6c8`. Record the original revision and keep independent expectations outside the copy. Give the CLI the issue text and a supplied transcript. Have it propose a reproduction plan and label unknowns. Keep repository discovery for D2, file search for D3, proposed diffs for D4 and command execution for D5.
 
 **Workshop checks.** Remove the transcript and verify that the agent stops claiming it reproduced the bug. Change the question to Q8 and ask whether the same fix would work. Confirm the snapshot is unchanged. No GitHub token, remote writes or cloud account are needed for the default exercise.
+
+## E1 · Does finding a tool authorize a call?
+
+**Opening scene.** Two teams see the internal runbook in a catalog. One team can read it. The other cannot. Ask which component should explain the difference. Use [the five requests](../projects/enterprise-platform/README.md#first-design-exercise--can-discovery-grant-access) before showing the worked example.
+
+**Learning goal.** Separate catalog visibility, authentication, action permission and resource ownership. Require each pair to name the owner of the record and identify the first decision that can stop the call.
+
+**Build next.** Create `projects/enterprise-platform/E1-catalog/`. Start with local synthetic catalog records, a shared request fixture and two clients. Have students demonstrate that changing a catalog description leaves access unchanged. Repeat with a different verified caller. Save the trace for E2. Make cross-account sharing an optional cloud extension with explicit costs and teardown.
+
+**Scope.** Keep app-specific features in [their original tracks](../projects/coverage.md). E1–E8 cover decisions that span applications. A group can start E1 without implementing the other projects.
 
 ## Before publishing the next workshop
 
