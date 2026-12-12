@@ -1,5 +1,7 @@
 # Building GenAI Applications with Strands Agents and Amazon Bedrock AgentCore
 
+For every new session, use the [lesson template](lesson-template.md). Pair each learning objective with a workshop task and a check the learner can perform independently. State the expected deliverable before the first exercise.
+
 **Instructor outline · Draft 01 · English · Python and TypeScript**
 
 For engineers moving into application development with generative AI. No previous Python, TypeScript, AWS or machine learning experience is assumed. Learners should be able to navigate files and explain a familiar engineering process.

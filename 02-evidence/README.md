@@ -2,7 +2,19 @@
 
 [Previous · Your first program](../01-first-program/README.md)
 
-**Goal.** Check two services with one function. Use the results to review a proposed handover before anyone acts on it.
+## Learning goal
+
+Learn to turn a calculation into a reusable function and validate its inputs so that a language model receives reliable evidence.
+
+## What you will learn
+
+- Trace a JSON record through a function and its return value.
+- Preserve a valid zero while rejecting missing or impossible readings.
+- Write a prompt that asks for sources and uncertainty.
+
+## Exercise outcome
+
+Run the same check for checkout and payments. Write a prompt using those results, then correct the sample handover.
 
 ## Read the data
 
@@ -45,6 +57,8 @@ Payments remains unknown throughout. Checking whether a value is missing explici
 
 ## Turn the output into a prompt
 
+Write your own prompt first. Include the two program results, a request to cite sources and an instruction for handling unknown values. Compare it with the example below.
+
 The **context window** limits the amount of information a model can consider in a request and its response. A short set of labeled facts makes a handover easier to check. A sampling setting called **temperature** can influence how much the wording varies. Lowering it cannot supply a missing fact.
 
 Try this exercise on paper. One person plays the model and another checks the draft. Working alone, review the sample below.
@@ -58,5 +72,13 @@ Try this exercise on paper. One person plays the model and another checks the dr
 The first claim lacks the number and citations. Recovery would require evidence about payments over time. A stronger draft reads “Checkout recorded 4.2% errors (M1), above the 2% investigation threshold (R1). Payments health is unknown.”
 
 **Exit check.** The application supplied every fact in this exercise. What should happen if the incident lead asks when checkout was last deployed? The answer is absent from the prompt.
+
+## Completion checklist
+
+- [ ] I can point to the inputs, the calculation and the output in my chosen language.
+- [ ] My tests distinguish zero errors in 1,000 requests from zero requests and a missing field.
+- [ ] My revised handover cites M1 and R1 and leaves payments health unknown.
+
+Keep your corrected handover and one question the supplied records cannot answer. In lesson 03 you will trace how an agent requests the missing evidence.
 
 [Next · Who chooses the next lookup?](../03-agent-loop/README.md)

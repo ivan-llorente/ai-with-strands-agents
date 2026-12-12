@@ -34,3 +34,5 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 All five lessons work without AWS credentials. The live model, SDK and cloud deployment labs are planned for sessions 05–16.
 
 [Instructor guide](instructor/teaching-guide.md)
+
+[Course writing standards](CONTRIBUTING.md)

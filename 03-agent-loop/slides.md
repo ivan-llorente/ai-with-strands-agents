@@ -5,7 +5,19 @@ paginate: true
 
 # Who decides the next step?
 
-Checkout errors rose after a deployment.
+**Learning goal**
+
+Explain which decisions belong to the model and which actions the host controls.
+
+**Exercise outcome**
+
+Annotate three runs and explain why each one stopped.
+
+---
+
+# The checkout incident
+
+A teammate reports that checkout errors rose after a deployment.
 
 Should the team roll back?
 

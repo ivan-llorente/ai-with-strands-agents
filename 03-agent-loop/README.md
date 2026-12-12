@@ -2,9 +2,23 @@
 
 [Previous · Evidence for a language model](../02-evidence/README.md)
 
-In the previous exercise, the prompt contained a measurement but lacked deployment history. A **tool** is a callable operation that can retrieve that missing record. A **host** is the program that receives and checks the request. The **agent loop** repeats the exchange until the model answers or the host stops it.
+## Learning goal
 
-**Independent reading · 5 minutes.** By the end you should be able to trace a tool request, identify who runs it and explain why a loop stopped.
+Learn to distinguish decisions made by a model from actions controlled by the application that runs it.
+
+## What you will learn
+
+- Distinguish a single model call, a fixed workflow and a model-driven loop.
+- Trace a tool request from the model through the host to the result.
+- Recognize the difference between a final answer and a forced stop.
+
+## Exercise outcome
+
+Annotate three simulated runs. Mark each tool request, each execution and the reason the run ended.
+
+## From a prompt to a tool request
+
+In the previous exercise, the prompt contained a measurement but lacked deployment history. A **tool** is a callable operation that can retrieve that missing record. A **host** is the program that receives and checks the request. The **agent loop** repeats the exchange until the model answers or the host stops it.
 
 At 09:15 someone asks, “Checkout errors are up. Should we roll back?” You have a metrics tool and a deployment log. Before writing any code, decide which question to ask first. Would your second question change if the metrics service were offline?
 
@@ -78,5 +92,13 @@ A limit on tool calls alone cannot bound the duration of a slow request. In a de
 ## Try it
 
 [Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
+
+## Completion checklist
+
+- [ ] I can say who selects the next lookup in each design.
+- [ ] I can identify the actor that requested the measurement and the actor that calculated it.
+- [ ] I can explain why the limited run has two requests but only one result.
+
+Bring the three annotated traces from the lab to lesson 04. You will place the host, model and tools on an architecture diagram.
 
 [Continue after the lab · Strands and AgentCore](../04-architecture/README.md)

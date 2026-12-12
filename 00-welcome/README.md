@@ -2,6 +2,20 @@
 
 **Orientation · 10 minutes · No installation required**
 
+## Learning goal
+
+Learn to distinguish observations, interpretations and unsupported claims when evaluating text produced by a generative AI system.
+
+## What you will learn
+
+- Separate a reported symptom from a recorded observation.
+- Use record identifiers to support a claim.
+- Recognize when the available evidence cannot establish a cause.
+
+## Exercise outcome
+
+Write a two-sentence handover for the incoming engineer. Cite the incident records and identify one question the team still needs to answer.
+
 You are the engineer taking over from the morning shift at a fictional online store. Checkout processes orders. A failed request means the service returned an error. Your teammate needs a short handover to decide what to investigate next.
 
 ## What the team knows
@@ -37,5 +51,13 @@ Try spotting one here. “The release broke checkout, but payments is operating 
 First, write code to measure the error rate. Then use that measurement to check a generated report. Once the application can look up more evidence, explore how a model chooses what to request. Strands supplies software for that decision process. Amazon Bedrock AgentCore provides services for running and managing the application.
 
 Choose **Python** if you want to start with short scripts, or **TypeScript** if you want to work in the JavaScript ecosystem. Both tracks use the same incident records. You only need one.
+
+## Completion checklist
+
+- [ ] I can explain why a single reading cannot establish a trend.
+- [ ] My handover cites the measurement and the investigation rule.
+- [ ] I identify one unknown and propose a check that could resolve it.
+
+Keep your two sentences. You will compare them with the evidence gathered by the simulated agent in lesson 03.
 
 [Next · Set up your development environment](../01-first-program/README.md)

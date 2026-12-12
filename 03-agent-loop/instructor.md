@@ -1,6 +1,6 @@
 # Teaching session 03
 
-**Before class** use the reading and slides for a 20-minute discussion or recording. Pause after slide 2 for a prediction. On slide 4 ask which actor calculated the rate. Reveal the missing-data case only after collecting predictions.
+**Before class** use the reading and slides for a 20-minute discussion or recording. Pause after slide 3 for a prediction. On slide 5 ask which actor calculated the rate. Reveal the missing-data case only after collecting predictions.
 
 ## Live workshop · 90 minutes
 

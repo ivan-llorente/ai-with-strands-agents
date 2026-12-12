@@ -2,7 +2,19 @@
 
 [Previous · The agent loop](../03-agent-loop/README.md)
 
-**Goal.** Draw a path from a question to a verified observation. Identify where the code runs, where the model runs and where permissions apply.
+## Learning goal
+
+Learn to separate application logic, model inference, hosting and access control when designing an AI application.
+
+## What you will learn
+
+- Distinguish the Strands application, the Bedrock model and AgentCore Runtime.
+- Follow a measurement from a tool back to the model.
+- Identify where permissions apply.
+
+## Exercise outcome
+
+Draw the same incident assistant on a laptop and on AWS. Label the path of a measurement and the point where access is checked.
 
 ## Replace one part at a time
 
@@ -44,5 +56,13 @@ Draw the diagram twice. In the first version run the application on a laptop. In
 **Exit check.** Explain why moving the application to Runtime does not change the calculation of 4.2%. Then identify what would change if AWS managed the loop as well.
 
 [Strands documentation](https://strandsagents.com/) · [AgentCore service guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
+
+## Completion checklist
+
+- [ ] My diagrams show where the loop executes and where model inference happens.
+- [ ] I can trace M1 through the application and identify who calculates the rate.
+- [ ] I can mark a path that bypasses Gateway and explain how to restrict it.
+
+Keep both diagrams. In the planned model lab, use them to identify which data leaves the application when it requests a handover.
 
 [Review the syllabus and planned model lab](../syllabus.md)

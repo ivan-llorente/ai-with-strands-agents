@@ -1,5 +1,9 @@
 # Lab 03 · Investigate checkout
 
+**Learning goal.** Learn to distinguish a requested action from an executed action by reading a trace.
+
+**Exercise outcome.** Record the requests, results and stopping condition for three runs, then write a two-sentence handover.
+
 Work in pairs. Choose one language. From the repository root, open a terminal in the lesson folder with `cd 03-agent-loop`. Use Python 3.12 or Node.js 24. No package installation, credentials or network calls are required.
 
 **What you are running.** The function `choose` plays the model using fixed rules. This makes the program a deterministic workflow that simulates an agent transcript. It lets us isolate the host responsibilities. A real model may choose a different route.
