@@ -34,7 +34,7 @@ Start with a tiny program that prints one observation. Keep that program as the 
 
 **Two delivery tracks.** Choose one language. Use the same JSON inputs, expected decisions and demo checklist in both. Show the common design first, then offer separate short code walkthroughs. In a mixed group, pair across languages for contract reviews. A solo instructor can demonstrate one implementation live and supply a recorded walkthrough for the other. Verify SDK support per release. Use an application-level implementation or a labelled instructor demo when a feature only exists in one SDK.
 
-**Proposed pace.** 16 meetings of 90 minutes plus 20 minutes of theory each, for 29 hours and 20 minutes. Theory can be recorded in two short chapters or delivered immediately before the lab. Allow an optional setup clinic. The first four meetings establish the foundation. The remaining twelve are a proposed sequence to pilot.
+**Pacing.** Orientation 00 is a ten-minute introduction. Teach 01–12 as the first standalone course. The [full project map](../syllabus.md#one-project-across-50-sessions) extends to session 50. Assign the reading asynchronously or deliver it before the workshop. Use the time estimates in each published lesson. For planned sessions, budget 20 minutes for theory and 60–90 minutes for practice, with extra time for account setup and cleanup.
 
 ## Act I · From an empty folder to an architecture
 
@@ -117,7 +117,7 @@ AgentCore is a modular AWS platform for running and operating agents across fram
 
 ## Act II · Build the incident assistant
 
-For meetings 05–16 use the opening question as the first slide. After the two theory chapters, reserve 10 minutes for a prediction, 45 for pair programming, 20 for an unexpected input and 15 for a demo and debrief. Rotate driver and reviewer. Save one working snapshot and one failing test for the next meeting.
+For meetings 05–12 use the opening question as the first slide. After the two theory chapters, reserve 10 minutes for a prediction, 45 for pair programming, 20 for an unexpected input and 15 for a demo and debrief. Rotate driver and reviewer. Save one working snapshot and one failing test for the next meeting.
 
 ### Preparation for sessions 05–07
 
@@ -225,39 +225,24 @@ Ask “How many times did the hook allow the tool and how many tickets exist?”
 
 **Evidence.** Collect the three responses, a 502 with a successful health check and the restored checkout result. In an AWS cohort, pre-provision scoped roles and budgets, compare a new session and check both deletion confirmations before closing.
 
-### 13 · How should teams share tools?
+## Instructor plan for sessions 13–50
 
-**Theory.** Explain Gateway, Identity, Policy and Registry using the distinction between discovering a tool and being allowed to call it.
+Use the [planned sessions](../syllabus.md#planned-sessions) for the learning goal and workshop evidence for each meeting. Carry the synthetic incident forward even when you change tools. Give teams a clean starting snapshot at each transition.
 
-**Workshop.** Recreate the training deployment. Expose the simulated ticket service through Gateway. Exercise allowed and denied calls with two identities. Check that callers cannot bypass the intended access path.
+| Sessions | Ask aloud | Misconception to test | Evidence to carry forward |
+|---|---|---|---|
+| 13–18 | “The viewer can find the ticket tool. Can they use it?” | Discovery grants permission. | A denied request and an unchanged store. |
+| 19–24 | “Will the schema catch a made-up percentage?” | Valid JSON establishes the facts. | A well-formed false claim and its rejection. |
+| 25–29 | “After a long shift, where can we recover R1?” | A summary preserves every condition. | A recovered passage with its source. |
+| 30–34 | “How do we distinguish a missing feed from a healthy one?” | A green test for missing data also proves zero works. | Two tests, one for each state, and a reviewed patch. |
+| 35–39 | “Did we tune on the same examples we used to judge the result?” | Improvement on familiar cases guarantees transfer. | A held-out report with separate safety checks. |
+| 40–44 | “What did the reviewer catch that one agent missed?” | More agents guarantee better results. | A comparison with the single-agent baseline. |
+| 45–47 | “If the speaker stops talking, what stopped running?” | Ending audio cancels every pending action. | An event trace showing the actual stop. |
+| 48–50 | “Which observation would make you stop the release?” | An average score can outweigh a prohibited action. | A release decision, rollback rehearsal and cleanup record. |
 
-**Evidence.** A permission matrix and corresponding decision records. A denied attempt produces no ticket.
+**Preparing the isolated workshop.** Start from the payments transcript in 11. Supply a disposable reporting module with a deliberate zero fallback and synthetic inputs. Keep the correct baseline outside the copy. Ask learners to show the failure before revealing a candidate patch. Use a recorded Factory example with a prepared diff. No student needs write access to a shared repository. Bring the regression cases into 35 even if the group skips the coding workshop.
 
-### 14 · Can we diagnose a bad answer in production?
-
-**Theory.** Connect AgentCore Memory, Observability and Evaluations. Explain when to investigate a trace before testing a proposed optimization.
-
-**Workshop.** Resume a remote session, introduce a stale runbook and follow the trace to the retrieved evidence. Correct retrieval and replay the same case.
-
-**Evidence.** Before-and-after traces with redacted inputs, the corrected source and an isolation test for a second user.
-
-## Act IV · Make and defend an engineering decision
-
-### 15 · Would a second agent improve the result?
-
-**Theory.** Compare a specialist exposed as a tool, a fixed graph and a swarm. Discuss cost, coordination failures and termination conditions.
-
-**Workshop.** Add a runbook reviewer using one pattern. Run the same cases against the single-agent version. Interrupt the reviewer once.
-
-**Evidence.** A decision record comparing accuracy, latency and tool calls. Retaining the simpler design is a valid outcome.
-
-### 16 · Would you release this application?
-
-**Theory.** Explain release gates, infrastructure as code, rollback and ownership. Show how a failed test can block deployment.
-
-**Workshop.** Swap teams. Each team gets an unseen incident, demonstrates its assistant, diagnoses one failure and shows how to disable the release. Remove the training resources and check for leftovers.
-
-**Evidence.** A working demo, diagram, setup guide, evaluation report and a ship-or-hold recommendation with a named owner for each remaining risk.
+**Capstone review.** Give pairs an unseen incident and swap reviewers. Solo learners can use a sealed input and compare against a reference after recording their decision. Preserve the same six acceptance cases. Require a trace, a permission decision, a measured comparison and a shutdown demonstration. Record simulated actions and any unverified cloud steps explicitly.
 
 ## Shared acceptance cases
 

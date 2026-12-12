@@ -64,7 +64,11 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 | [11 · Regression testing](11-evaluation/README.md) | A release decision based on 36 synthetic transcripts | [Would you ship 17 out of 18?](slides/11-evaluation.pdf) |
 | [12 · AgentCore Runtime](12-runtime/README.md) | A local HTTP service and an optional [AWS deployment](12-runtime/aws.md) | [Readiness and invocation](slides/12-runtime.pdf) |
 
-Sessions 13–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
+## Where the project goes next
+
+[Explore the 50-session project map](syllabus.md#one-project-across-50-sessions). Orientation and sessions 01–12 are available. [Sessions 13–50 are planned](syllabus.md#planned-sessions).
+
+One of the reports in lesson 11 says payments had zero errors when the feed was missing. In the planned Shell, Box and Factory workshops, you will reproduce that symptom in a disposable copy, review a proposed fix and bring the regression test back to the incident assistant.
 
 [Instructor guide](instructor/teaching-guide.md)
 
