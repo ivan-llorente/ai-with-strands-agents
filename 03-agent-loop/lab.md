@@ -27,3 +27,5 @@ Run with both flags. Explain why the host now stops the run. Restore the origina
 Write two sentences for the incident lead. Include observed facts, remaining uncertainty and one useful follow-up. Exchange reports and underline any unsupported claim.
 
 [Check your results](instructor.md) after the exercise.
+
+[Next · Put the pieces together](../04-architecture/README.md)

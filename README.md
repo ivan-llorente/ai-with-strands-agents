@@ -1,12 +1,25 @@
 # Building GenAI applications with Strands Agents and Amazon Bedrock AgentCore
 
-A hands-on course for engineers learning to build AI applications. Choose Python or TypeScript. Both tracks investigate the same fictional checkout incident.
+> It’s 09:15. Checkout errors are rising. A teammate asks, “Did the latest release cause this? Should we roll back?”
 
-## Course map
+An assistant can write a convincing answer in seconds. How can an engineer check what it knows, what it guessed and what it can do about it?
 
-- [Read the 16-session syllabus](syllabus.md). Sessions 01 and 02 include setup and programming exercises.
-- [Study session 03](03-agent-loop/README.md) to learn how an agent chooses its next step.
-- [Present the slides](03-agent-loop/slides.md) with Marp or read them on GitHub.
-- [Run the workshop](03-agent-loop/lab.md) and [review the instructor notes](03-agent-loop/instructor.md).
+In this course you will build an incident assistant, starting with a small program that checks a single measurement. Later you will give a model access to that program, evaluate its decisions and deploy the application on AWS.
 
-This first release covers the agent loop with a local simulation. The Strands SDK and AgentCore labs are planned. Start with the Python or Node.js setup in the syllabus. No cloud account is required for the current exercises.
+**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md)
+
+## Foundations available now
+
+For engineers new to generative AI. No previous Python, TypeScript or AWS experience required. Read the lesson independently or cover it in class, then work through the exercise with a partner or on your own.
+
+| Lesson | What you will produce |
+|---|---|
+| [00 · The incident brief](00-welcome/README.md) | A first handover and a list of claims to verify |
+| [01 · Your first program](01-first-program/README.md) | A working Python or TypeScript environment and a measured error rate |
+| [02 · Evidence for a language model](02-evidence/README.md) | A reusable check that handles missing data and a prompt grounded in its output |
+| [03 · Who decides the next step?](03-agent-loop/README.md) | A trace of a simulated agent, including a forced stop |
+| [04 · Strands and AgentCore](04-architecture/README.md) | An architecture diagram showing where the application runs and who controls access |
+
+All five lessons work without AWS credentials. The live model, SDK and cloud deployment labs are planned for sessions 05–16.
+
+[Instructor guide](instructor/teaching-guide.md)

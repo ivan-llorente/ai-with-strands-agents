@@ -1,0 +1,4 @@
+[
+  {"service":"checkout","errors":42,"requests":1000,"source":"M1"},
+  {"service":"payments","errors":null,"requests":null,"source":null}
+]

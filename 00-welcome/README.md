@@ -1,0 +1,41 @@
+# 00 · Meet the incident team
+
+**Orientation · 10 minutes · No installation required**
+
+You are the engineer taking over from the morning shift at a fictional online store. Checkout processes orders. A failed request means the service returned an error. Your teammate needs a short handover to decide what to investigate next.
+
+## What the team knows
+
+| Record | Evidence |
+|---|---|
+| D1 · Deployment log | At 08:55 UTC the team released a new checkout version. |
+| M1 · Metrics | At 09:10 UTC the last 1,000 checkout requests included 42 errors. |
+| R1 · Runbook | Investigate if the error rate exceeds 2%. Only an incident lead can approve restoring the previous version, called a rollback. |
+| Payments dashboard | No current reading is available. |
+
+**First exercise.** Write two sentences for the next shift. Include a measurement, one uncertainty and a next step. Keep your draft for lesson 03. If working in pairs, swap drafts and ask for the source of each claim.
+
+<details>
+<summary>Compare with an example</summary>
+
+Checkout reported 42 failures in 1,000 requests (M1), above the investigation threshold (R1). The deployment came first (D1), but the cause is unknown, so compare failures by version before recommending a rollback.
+
+We cannot tell whether payments is healthy. We also lack an earlier measurement to confirm that the checkout error rate is rising. The opening report is a claim to investigate.
+
+</details>
+
+## Where generative AI fits
+
+A conventional program can apply a formula to the counts. Generative AI can draft a handover in everyday language. A **foundation model** learns broad patterns during training and can perform many tasks. A **large language model** (LLM) is a model that works with language.
+
+When the application sends instructions and evidence to a model, that input forms a **prompt**. During **inference**, the model generates a response one small unit of text, or **token**, at a time. A fluent sentence can include a plausible detail that no record supports. Engineers call this a hallucination.
+
+Try spotting one here. “The release broke checkout, but payments is operating normally.” Which two claims would you remove? Check D1 and the payments dashboard.
+
+## How the project grows
+
+First, write code to measure the error rate. Then use that measurement to check a generated report. Once the application can look up more evidence, explore how a model chooses what to request. Strands supplies software for that decision process. Amazon Bedrock AgentCore provides services for running and managing the application.
+
+Choose **Python** if you want to start with short scripts, or **TypeScript** if you want to work in the JavaScript ecosystem. Both tracks use the same incident records. You only need one.
+
+[Next · Set up your development environment](../01-first-program/README.md)

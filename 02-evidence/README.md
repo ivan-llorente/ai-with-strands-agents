@@ -1,0 +1,62 @@
+# 02 · Give the model evidence it can use
+
+[Previous · Your first program](../01-first-program/README.md)
+
+**Goal.** Check two services with one function. Use the results to review a proposed handover before anyone acts on it.
+
+## Read the data
+
+Open [metrics.json](metrics.json). JSON is a text format for sharing structured data. Square brackets contain a list. Each pair of braces holds a record with named fields. The value `null` means a reading is missing in this dataset. Zero errors in 1,000 requests would be a measurement.
+
+## Follow one record through the program
+
+Open [Python](check.py) or [TypeScript](check.ts). The program imports a file reader, loads the records and repeats the same steps for each service.
+
+1. A **function** groups reusable instructions. Find the definition of `rate` and the two inputs it expects.
+2. An **if** condition checks the inputs. An early return ends the function when a value is unusable. Python uses `None` and TypeScript uses `null` here.
+3. For valid inputs the function returns a number. The display code checks for a source and rounds the number only for the reader.
+
+From the course root run one command.
+
+| Environment | Command |
+|---|---|
+| Python on Windows | `.\.venv\Scripts\python.exe 02-evidence\check.py` |
+| Python on macOS or Linux | `.venv/bin/python 02-evidence/check.py` |
+| Node.js 24 | `node 02-evidence/check.ts` |
+
+## Workshop · Try to break the report
+
+Change the checkout record in the JSON file, keep M1 as its source and rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
+
+<details>
+<summary>Expected results</summary>
+
+| Errors | Requests | Expected output |
+|---:|---:|---|
+| 42 | 1000 | 4.2% |
+| 0 | 1000 | 0.0% |
+| 0 | 0 | Unknown |
+| 11 | 10 | Unknown |
+| Delete the errors field | 1000 | Unknown |
+
+Payments remains unknown throughout. Checking whether a value is missing explicitly preserves a valid zero.
+
+</details>
+
+## Turn the output into a prompt
+
+The **context window** limits the amount of information a model can consider in a request and its response. A short set of labeled facts makes a handover easier to check. A sampling setting called **temperature** can influence how much the wording varies. Lowering it cannot supply a missing fact.
+
+Try this exercise on paper. One person plays the model and another checks the draft. Working alone, review the sample below.
+
+> Write two sentences for the incident lead. Cite the source of each measurement. Label missing readings as unknown. Do not infer a cause.
+>
+> Checkout 4.2% (M1). Payments unknown. The investigation threshold is above 2% (R1).
+
+**Sample to review.** “Checkout is above threshold. Payments has recovered.”
+
+The first claim lacks the number and citations. Recovery would require evidence about payments over time. A stronger draft reads “Checkout recorded 4.2% errors (M1), above the 2% investigation threshold (R1). Payments health is unknown.”
+
+**Exit check.** The application supplied every fact in this exercise. What should happen if the incident lead asks when checkout was last deployed? The answer is absent from the prompt.
+
+[Next · Who chooses the next lookup?](../03-agent-loop/README.md)

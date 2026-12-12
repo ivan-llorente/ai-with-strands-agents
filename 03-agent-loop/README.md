@@ -1,5 +1,9 @@
 # 03 · Who decides the next step?
 
+[Previous · Evidence for a language model](../02-evidence/README.md)
+
+In the previous exercise, the prompt contained a measurement but lacked deployment history. A **tool** is a callable operation that can retrieve that missing record. A **host** is the program that receives and checks the request. The **agent loop** repeats the exchange until the model answers or the host stops it.
+
 **Independent reading · 5 minutes.** By the end you should be able to trace a tool request, identify who runs it and explain why a loop stopped.
 
 At 09:15 someone asks, “Checkout errors are up. Should we roll back?” You have a metrics tool and a deployment log. Before writing any code, decide which question to ask first. Would your second question change if the metrics service were offline?
@@ -50,3 +54,5 @@ A limit on tool calls alone cannot bound the duration of a slow request. In a de
 ## Try it
 
 [Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
+
+[Continue after the lab · Strands and AgentCore](../04-architecture/README.md)
