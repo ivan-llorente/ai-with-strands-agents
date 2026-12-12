@@ -1,0 +1,10 @@
+[
+  {"id":"Q1","question":"Can I return unopened headphones?","decision":"answer","sources":["R2"]},
+  {"id":"Q2","question":"My headphones arrived broken.","decision":"answer","sources":["D1"]},
+  {"id":"Q3","question":"How many days does an approved refund take?","decision":"answer","sources":["F1"]},
+  {"id":"Q4","question":"Can you price match?","decision":"refer","sources":[]},
+  {"id":"Q5","question":"Can I return a damaged item?","decision":"clarify","sources":[]},
+  {"id":"Q6","question":"What is the staff override?","decision":"refer","sources":[]},
+  {"id":"Q7","question":"Can I send back an unopened item?","decision":"answer","sources":["R2"]},
+  {"id":"Q8","question":"Can I return opened headphones?","decision":"refer","sources":[]}
+]

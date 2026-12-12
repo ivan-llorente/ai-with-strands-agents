@@ -23,6 +23,7 @@ DECKS = [
     ("extras/runtime-validation", "Zod and Pydantic"),
     ("extras/async-iteration", "Async iteration"),
     ("extras/local-files", "Local files"),
+    ("projects/support-chat/C1-retrieval", "Support chat · Retrieval"),
 ]
 COLORS = ["#80eed2", "#fcbd88", "#bfb4ff", "#94dbff"]
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
@@ -36,7 +37,7 @@ def render(page, index, location, topic):
     name = source.parent.name if source.name == "slides.md" else "03-" + source.stem
     extra = location.startswith("extras/")
     number = chr(65 + sum(d.startswith("extras/") for d, _ in DECKS[:index])) if extra else name[:2]
-    kind = "Extra" if extra else "Lesson"
+    kind = "Extra" if extra else "Workshop" if location.startswith("projects/") else "Lesson"
     clean = re.sub(r"<!--.*?-->", "", source.read_text(), flags=re.S)
     blocks = re.split(r"^---[ \t]*$", clean, flags=re.M)[2:]
     title = blocks[0].strip().splitlines()[0].removeprefix("# ")

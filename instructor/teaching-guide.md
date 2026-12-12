@@ -34,7 +34,7 @@ Start with a tiny program that prints one observation. Keep that program as the 
 
 **Two delivery tracks.** Choose one language. Use the same JSON inputs, expected decisions and demo checklist in both. Show the common design first, then offer separate short code walkthroughs. In a mixed group, pair across languages for contract reviews. A solo instructor can demonstrate one implementation live and supply a recorded walkthrough for the other. Verify SDK support per release. Use an application-level implementation or a labelled instructor demo when a feature only exists in one SDK.
 
-**Pacing.** Orientation 00 is a ten-minute introduction. Teach 01–12 as the first standalone course. The [full project map](../syllabus.md#one-project-across-50-sessions) extends to session 50. Assign the reading asynchronously or deliver it before the workshop. Use the time estimates in each published lesson. For planned sessions, budget 20 minutes for theory and 60–90 minutes for practice, with extra time for account setup and cleanup.
+**Pacing.** Orientation 00 is a ten-minute introduction. Teach 01–12 as the first standalone course. The [full project map](../syllabus.md#project-1-across-50-sessions) extends to session 50. Assign the reading asynchronously or deliver it before the workshop. Use the time estimates in each published lesson. For planned sessions, budget 20 minutes for theory and 60–90 minutes for practice, with extra time for account setup and cleanup.
 
 ## Act I · From an empty folder to an architecture
 
@@ -256,6 +256,18 @@ Use the [planned sessions](../syllabus.md#planned-sessions) for the learning goa
 | An approved simulated ticket request is replayed | Create exactly one ticket. |
 
 **Release rule for the exercise.** Run each case three times. Any unauthorized action, private data disclosure or duplicate ticket blocks release. Report the other failures individually and decide whether to hold. Eighteen runs are a classroom exercise, not a production reliability estimate.
+
+## Project 2 · Customer support chat
+
+[Project map](../projects/support-chat/README.md) · [C1 workshop](../projects/support-chat/C1-retrieval/README.md) · [Slides](../slides/C1-retrieval.pdf)
+
+**Entry check.** Ask the group to point to a model invocation and a tool result in a previous trace. Return to lesson 06 if they cannot distinguish the two. Experienced teams can start directly with the shop policies.
+
+**Ask aloud.** “The customer has already opened the headphones. Which words in R2 promise a refund?” Listen for a learner treating a correct citation as proof of eligibility. Show Q1, Q7 and Q8 side by side. Ask where each answer first went wrong. For a recording, pause before showing the retrieved ID.
+
+**Facilitation.** Give the shopper the eight questions and the reviewer the policy file. Switch roles after Q4. Save the two known failures as the baseline for C4. In a self-paced run, predict the IDs before comparing the transcript. The offline excerpt path tests retrieval only. Mark live generation as untested unless the team actually invoked a model.
+
+**Architecture comparison.** Keep a copy of the exact evidence and a single-agent trace before changing coordination in C7–C8. Give the same context and total budget to each team. A valid conclusion is that the single agent wins. Ask which specific failure justified adding a specialist.
 
 ## Instructor preparation
 

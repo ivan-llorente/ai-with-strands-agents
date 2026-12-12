@@ -1,0 +1,7 @@
+[
+  {"id":"R1","audience":"public","status":"retired","terms":["return","returns","window"],"text":"The old return window was 30 days from delivery."},
+  {"id":"S1","audience":"staff","status":"active","terms":["return","exception","override"],"text":"Route exception requests to the duty supervisor."},
+  {"id":"R2","audience":"public","status":"active","terms":["return","returns","window"],"text":"Unopened items may be returned within 14 days of delivery."},
+  {"id":"D1","audience":"public","status":"active","terms":["damaged","broken","damage","photo"],"text":"For damaged items, contact support with a photo of the damage. Keep the packaging."},
+  {"id":"F1","audience":"public","status":"active","terms":["refund","refunds","bank","credit"],"text":"After inspection, an approved refund takes 3 to 5 business days to reach the original payment method."}
+]

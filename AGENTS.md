@@ -11,3 +11,5 @@ Run `python scripts/check_course.py` from the repository root. Add `--online` to
 When introducing Python or TypeScript concepts, follow the optional language guide rules in the skill. Maintain [Extras](extras/README.md) and link relevant guides at first use.
 
 When changing a Marp deck, rebuild and inspect the PDFs and gallery as described in CONTRIBUTING.md. Publish them together with the source.
+
+Keep the two projects independent. Number incident lessons 00–50 and customer support workshops C1–C9. For the support track, preserve the shared customer cases and distinguish offline retrieval, live generation and planned architecture experiments. Update both language tracks and the instructor guide together.

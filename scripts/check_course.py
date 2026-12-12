@@ -59,6 +59,24 @@ def test(path, language, code):
                 changed = code.replace(key, key[:-1] + str(value), 1)
                 file.write_text(changed, encoding="utf-8")
                 require(run().splitlines()[0] == verdict, value)
+        elif lesson == "C1":
+            docs = json.loads((path.parent / "policies.json").read_text())
+            cases = json.loads((path.parent.parent / "cases.json").read_text())
+            questions = "\n".join(row["question"] for row in cases)
+            for records in [docs, list(reversed(docs))]:
+                (folder / "policies.json").write_text(json.dumps(records))
+                lines = run(answer=questions + "\n/quit\nCan I return it?\n").splitlines()[1:]
+                require(len(lines) == len(cases) == 8, lines)
+                for case, reply in zip(cases, lines):
+                    # Q7 misses a synonym and Q8 retrieves an insufficient rule.
+                    sources = {"Q7": [], "Q8": ["R2"]}.get(case["id"], case["sources"])
+                    if sources:
+                        doc = next(d for d in docs if d["id"] == sources[0])
+                        require(reply == doc["text"] + " [" + doc["id"] + "]", reply)
+                    elif case["decision"] == "clarify":
+                        require(reply.startswith("Which topic"), reply)
+                    else:
+                        require(reply == "I need a support agent to check that.", reply)
         elif lesson == "01":
             require(run() == "checkout | 4.2% | M1", file)
             file.write_text(code.replace("42", "20"), encoding="utf-8")
@@ -224,6 +242,7 @@ def main():
     tested = set()
     paths = list(Path(".").glob("[0-9][0-9]-*/**/*.md"))
     paths.extend(Path("extras").rglob("*.md"))
+    paths.extend(Path("projects").rglob("*.md"))
     for path in sorted(paths):
         text = path.read_text(encoding="utf-8")
         require(text.count("<details>") == text.count("</details>"), path)
@@ -245,7 +264,7 @@ def main():
             match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
             require(match, f"Missing code in {path}")
             lang, code = match.groups()
-            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10", "11", "12"} or "extras" in path.parts:
+            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10", "11", "12", "C1"} or "extras" in path.parts:
                 suffix = ".py" if lang == "python" else ".ts"
                 reference = path.parent / ("solution" + suffix)
                 require(reference.read_text(encoding="utf-8").strip() == code.strip(), reference)
@@ -254,7 +273,7 @@ def main():
         if languages:
             require(languages == {"python", "typescript"}, path)
             tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
-    require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "11", "12", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
+    require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "11", "12", "C1", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)

@@ -2,7 +2,12 @@
 
 [Start with the incident brief](00-welcome/README.md) · [Course home](README.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
 
-## One project across 50 sessions
+## Choose a project
+
+- **Project 1 · Incident assistant.** Start at 00 to learn the fundamentals. The numbered 01–50 sequence below belongs to this project.
+- **[Project 2 · Customer support chatbot](projects/support-chat/README.md).** Start at [C1](projects/support-chat/C1-retrieval/README.md) if you already know Strands. Apply retrieval-augmented generation (RAG) to shop policies. Later, compare agents as tools, workflow, graph and swarm on the same customer questions. C1 is published. C2–C9 are an independent workshop plan.
+
+## Project 1 across 50 sessions
 
 Your team runs checkout. At 09:15 someone asks whether a deployment caused a spike in errors. Start by calculating one rate. By the final review you will have to show what the assistant saw, which actions it took and why you would trust it with the next incident.
 

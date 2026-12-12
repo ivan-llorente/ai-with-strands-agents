@@ -8,6 +8,8 @@ In this course you will build an incident assistant, starting with a small progr
 
 **[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
 
+**Already comfortable with Strands?** Start [Project 2 · Customer support chat](projects/support-chat/README.md). [C1](projects/support-chat/C1-retrieval/README.md) is a working terminal prototype in both languages. The planned workshops add a web interface, conversational retrieval and a controlled comparison of multi-agent designs.
+
 ```mermaid
 flowchart TD
     A["00 · What happened at checkout?"] --> B["01 · Calculate the error rate"]
@@ -27,7 +29,7 @@ flowchart TD
     L --> M["12 · Serve the read-only agent"]
 ```
 
-## Available lessons
+## Project 1 · Available lessons
 
 For engineers new to generative AI. No previous Python, TypeScript or AWS experience required. Read the lesson independently or cover it in class, then work through the exercise with a partner or on your own.
 
@@ -66,7 +68,7 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 
 ## Where the project goes next
 
-[Explore the 50-session project map](syllabus.md#one-project-across-50-sessions). Orientation and sessions 01–12 are available. [Sessions 13–50 are planned](syllabus.md#planned-sessions).
+[Explore the 50-session project map](syllabus.md#project-1-across-50-sessions). Orientation and sessions 01–12 are available. [Sessions 13–50 are planned](syllabus.md#planned-sessions).
 
 One of the reports in lesson 11 says payments had zero errors when the feed was missing. In the planned Shell, Box and Factory workshops, you will reproduce that symptom in a disposable copy, review a proposed fix and bring the regression test back to the incident assistant.
 
