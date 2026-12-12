@@ -12,4 +12,4 @@ When introducing Python or TypeScript concepts, follow the optional language gui
 
 When changing a Marp deck, rebuild and inspect the PDFs and gallery as described in CONTRIBUTING.md. Publish them together with the source.
 
-Keep the two projects independent. Number incident lessons 00–50 and customer support workshops C1–C9. For the support track, preserve the shared customer cases and distinguish offline retrieval, live generation and planned architecture experiments. Update both language tracks and the instructor guide together.
+Keep the three projects independently teachable. Number incident lessons 00–50, customer support workshops C1–C9 and coding assistant workshops D1–D25. Read [the applied project handoff](instructor/applied-projects.md) before continuing C or D. Use a frozen disposable chatbot copy for D and preserve the original C1 behavior. For the support track, preserve the shared customer cases and distinguish offline retrieval, live generation and planned architecture experiments. Update both language tracks and the instructor guide together.

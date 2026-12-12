@@ -53,6 +53,12 @@ The diagram shows the target design. In C1 the shop is fictional, the policies a
 | C8 · Graph or swarm? | Who should choose the next step? | Compare conditional routing with bounded handoffs, including a specialist timeout. |
 | C9 · Support pilot | Which architecture should the shop operate? | Deploy a candidate on AgentCore Runtime in a training account, trace a disputed answer, rehearse human transfer and remove resources. |
 
+## Connection to Project 3
+
+The [coding assistant project](../coding-assistant/README.md) will investigate the Q7 paraphrase failure in a frozen copy of C1. Keep the original customer cases as an independent benchmark. Students can complete the support track without building the coding assistant.
+
+[Instructor notes for continuing with C2](../../instructor/applied-projects.md)
+
 ## Architecture experiment
 
 Use [the same cases](cases.json) for each candidate. First freeze the retrieved passages, model, customer context, tool permissions and total budget. Change only coordination. Then repeat with search enabled to measure the whole service. Keep the tests separate so a better search result cannot be mistaken for better delegation.

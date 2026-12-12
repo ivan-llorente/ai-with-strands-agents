@@ -269,6 +269,12 @@ Use the [planned sessions](../syllabus.md#planned-sessions) for the learning goa
 
 **Architecture comparison.** Keep a copy of the exact evidence and a single-agent trace before changing coordination in C7–C8. Give the same context and total budget to each team. A valid conclusion is that the single agent wins. Ask which specific failure justified adding a specialist.
 
+## Project 3 · AI coding assistant
+
+[Workshop plan](../projects/coding-assistant/README.md) · [Resume C2 or D1](applied-projects.md)
+
+Start with the shopper’s Q7 complaint. Ask learners to distinguish a plausible explanation from a reproduced failure. Use a frozen chatbot copy so students can inspect a real example without changing the course baseline. A successful demonstration includes the original failing case, independent regression results and a scoped diff. Keep external publication separate from drafting a pull request.
+
 ## Instructor preparation
 
 - **Before session 01** test both setup paths in a clean folder. Provide an editor walkthrough, an accessible text transcript and a downloadable fixture. Keep a working snapshot for learners who miss a meeting.

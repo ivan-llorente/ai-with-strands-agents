@@ -6,6 +6,9 @@
 
 - **Project 1 · Incident assistant.** Start at 00 to learn the fundamentals. The numbered 01–50 sequence below belongs to this project.
 - **[Project 2 · Customer support chatbot](projects/support-chat/README.md).** Start at [C1](projects/support-chat/C1-retrieval/README.md) if you already know Strands. Apply retrieval-augmented generation (RAG) to shop policies. Later, compare agents as tools, workflow, graph and swarm on the same customer questions. C1 is published. C2–C9 are an independent workshop plan.
+- **[Project 3 · AI coding assistant](projects/coding-assistant/README.md).** D1–D25 are planned. Use a copy of the chatbot to investigate a reported defect, propose a patch, test it and prepare a review. The first workshop assumes Strands and basic Git familiarity.
+
+[Instructor handoff for Projects 2 and 3](instructor/applied-projects.md)
 
 ## Project 1 across 50 sessions
 
