@@ -1,5 +1,7 @@
 # Building GenAI Applications with Strands Agents and Amazon Bedrock AgentCore
 
+[Slide gallery, PDFs and editable sources](../slides/README.md)
+
 For every new session, use the [lesson template](lesson-template.md). Pair each learning objective with a workshop task and a check the learner can perform independently. State the expected deliverable before the first exercise.
 
 **Instructor outline · Draft 01 · English · Python and TypeScript**
@@ -10,7 +12,7 @@ For engineers moving into application development with generative AI. No previou
 
 ## Teaching prompts for the foundations
 
-In lesson 03, pause before the first SDK snippet for the [framework, SDK and harness slides](../03-agent-loop/framework-sdk-harness.md). Allow six minutes. Ask learners to annotate the trace and name the component enforcing the limit. If they say the model, replay the last request and ask which line in the host checked the budget.
+In lesson 03, pause before the first SDK snippet for the [framework, SDK and harness slides](../slides/03-framework-sdk-harness.pdf). Allow six minutes. Ask learners to annotate the trace and name the component enforcing the limit. If they say the model, replay the last request and ask which line in the host checked the budget.
 
 Use the opening question before showing the solution. Give learners time to write down a prediction. In a recording, invite them to pause before the reveal.
 
@@ -125,7 +127,7 @@ Use each four-slide deck for the 20-minute reading or group briefing. Keep 10 mi
 
 ### 05 · Can the model write a trustworthy handover?
 
-[Lab 05](../05-bedrock/README.md) · [Slides](../05-bedrock/slides.md)
+[Lab 05](../05-bedrock/README.md) · [Slides](../slides/05-bedrock.pdf)
 
 Ask “Can valid JSON contain a false measurement?” Listen for a claim that checking the ID proves the value. Swap 4.2% for 9.9% while retaining M1. Ask which comparison caught it. Accept a rejected live draft if the learner can show why it failed. Use three local edits instead of paid runs when offline.
 
@@ -137,9 +139,9 @@ Ask “Can valid JSON contain a false measurement?” Listen for a claim that ch
 
 ### 06 · When should the application choose a tool?
 
-Optional 15-minute detour · [Zod and Pydantic](../extras/runtime-validation/README.md) · [Slides](../extras/runtime-validation/slides.md). Ask “Does a valid service name prove that service exists?” If learners conflate a schema check with a successful lookup, compare catalog with a numeric service name. Ask which request should reach the tool.
+Optional 15-minute detour · [Zod and Pydantic](../extras/runtime-validation/README.md) · [Slides](../slides/runtime-validation.pdf). Ask “Does a valid service name prove that service exists?” If learners conflate a schema check with a successful lookup, compare catalog with a numeric service name. Ask which request should reach the tool.
 
-[Lab 06](../06-tools/README.md) · [Slides](../06-tools/slides.md)
+[Lab 06](../06-tools/README.md) · [Slides](../slides/06-tools.pdf)
 
 Ask “Which line proves D1 was read?” If learners point to REQUEST, show the unregistered starter. The SDK may log a missing tool, but both tracks lack a deployments RESULT. Ask why the fixture can end normally. Follow up with a one-turn run and distinguish a turn cap from a tool-call quota.
 
@@ -151,7 +153,7 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 
 ### 07 · Can a user tell what is happening?
 
-[Lab 07](../07-streaming/README.md) · [Slides](../07-streaming/slides.md)
+[Lab 07](../07-streaming/README.md) · [Slides](../slides/07-streaming.pdf)
 
 **Open with the screen, before showing any terminology.** Run the solution with `--final-only`. Ask someone to play the incident lead and say when they know a check has started. Repeat without the flag. Ask which version completed more work. Both run the same lookup. Only the visibility changed.
 
@@ -167,7 +169,7 @@ Ask “Which line proves D1 was read?” If learners point to REQUEST, show the 
 
 ### 08 · Which runbook should the assistant trust?
 
-[Lab 08](../08-runbooks/README.md) · [Slides](../08-runbooks/slides.md)
+[Lab 08](../08-runbooks/README.md) · [Slides](../slides/08-runbooks.pdf)
 
 Ask “If the retired rule is cited accurately, did the system work?” Listen for a correct citation being treated as current guidance. Reverse the records and then make both active. Ask which component should stop drafting. Show the server filter before the protocol code.
 
@@ -179,7 +181,7 @@ Ask “If the retired rule is cited accurately, did the system work?” Listen f
 
 ### 09 · What should survive a restart?
 
-[Lab 09](../09-sessions/README.md) · [Slides](../09-sessions/slides.md)
+[Lab 09](../09-sessions/README.md) · [Slides](../slides/09-sessions.pdf)
 
 Ask “What should Bea remember about Alex?” Listen for a suggestion to use the incident ID alone. Start the faulty version with --save and repeat with --bea using synthetic data only. Compare the same two runs after the repair. Ask which field should follow Alex across incidents and why.
 
@@ -191,7 +193,7 @@ Ask “What should Bea remember about Alex?” Listen for a suggestion to use th
 
 ### 10 · Who is allowed to approve an action?
 
-[Lab 10](../10-approval/README.md) · [Slides](../10-approval/slides.md)
+[Lab 10](../10-approval/README.md) · [Slides](../slides/10-approval.pdf)
 
 Ask “How many times did the hook allow the tool and how many tickets exist?” Listen for anyone counting approvals as writes. Replay with a changed title and ask which trusted value blocked it. The CLI role flag is a classroom fixture. Demonstrate the difference between one process and two independent stores.
 

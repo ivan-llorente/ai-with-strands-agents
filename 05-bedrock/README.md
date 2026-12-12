@@ -1,6 +1,6 @@
 # 05 · Can we trust the handover?
 
-[Previous · Architecture](../04-architecture/README.md) · 20 min reading + 90 min lab · [Four teaching slides](slides.md)
+[Previous · Architecture](../04-architecture/README.md) · 20 min reading + 90 min lab · [Four teaching slides](../slides/05-bedrock.pdf)
 
 ## Learning goal
 

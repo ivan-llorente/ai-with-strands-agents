@@ -1,6 +1,6 @@
 # How does a message reach the screen before the work ends?
 
-[Back to lesson 07](../../07-streaming/README.md) · 2 min read · [Teaching slides](slides.md)
+[Back to lesson 07](../../07-streaming/README.md) · 2 min read · [Teaching slides](../../slides/async-iteration.pdf)
 
 You want to show “Checking” immediately and “Reading received” half a second later. If a function only returns a list after both messages are ready, the first message arrives too late to reassure anyone.
 

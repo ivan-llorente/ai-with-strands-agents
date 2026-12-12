@@ -9,3 +9,5 @@ Separate transferable learning goals, measurable skills, the exercise deliverabl
 Run `python scripts/check_course.py` from the repository root. Add `--online` to validate referenced documentation sections. Report failures and untested paths accurately. Confirm publication scope from the current user instructions.
 
 When introducing Python or TypeScript concepts, follow the optional language guide rules in the skill. Maintain [Extras](extras/README.md) and link relevant guides at first use.
+
+When changing a Marp deck, rebuild and inspect the PDFs and gallery as described in CONTRIBUTING.md. Publish them together with the source.

@@ -1,6 +1,6 @@
 # 10 · Who approved this ticket?
 
-[Previous · Restoring the right conversation](../09-sessions/README.md) · 20 min reading + 90 min workshop · [Slides](slides.md)
+[Previous · Restoring the right conversation](../09-sessions/README.md) · 20 min reading + 90 min workshop · [Slides](../slides/10-approval.pdf)
 
 Bea opens a handover that says “Investigate checkout M1 under R1”. She asks the assistant to create a ticket. The incident lead reads the proposed title and clicks approve. The screen freezes. Bea clicks again.
 

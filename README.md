@@ -6,7 +6,7 @@ An assistant can write a convincing answer in seconds. How can an engineer check
 
 In this course you will build an incident assistant, starting with a small program that checks a single measurement. Later you will give a model access to that program, evaluate its decisions and deploy the application on AWS.
 
-**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md)
+**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
 
 ```mermaid
 flowchart TD
@@ -43,17 +43,17 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 
 | Lesson | What you will produce | Teaching slides |
 |---|---|---|
-| [05 · Bedrock Converse](05-bedrock/README.md) | An evidence validator and a comparison of drafts | [Check a claim](05-bedrock/slides.md) |
-| [06 · Strands tools](06-tools/README.md) | A two-tool agent and bounded traces | [Who runs the tool?](06-tools/slides.md) |
-| [07 · Streaming](07-streaming/README.md) | A terminal interface with timeouts, retry and cancellation | [Progress and evidence](07-streaming/slides.md) |
+| [05 · Bedrock Converse](05-bedrock/README.md) | An evidence validator and a comparison of drafts | [Check a claim](slides/05-bedrock.pdf) |
+| [06 · Strands tools](06-tools/README.md) | A two-tool agent and bounded traces | [Who runs the tool?](slides/06-tools.pdf) |
+| [07 · Streaming](07-streaming/README.md) | A terminal interface with timeouts, retry and cancellation | [Progress and evidence](slides/07-streaming.pdf) |
 
 ## From advice to an approved action
 
 | Lesson | What you will produce | Teaching slides |
 |---|---|---|
-| [08 · Runbooks and MCP](08-runbooks/README.md) | A local runbook server and a source-backed handover | [Conflicting rules](08-runbooks/slides.md) |
-| [09 · Sessions and memory](09-sessions/README.md) | A restart and isolation test for two users | [Who owns each fact?](09-sessions/slides.md) |
-| [10 · Human approval](10-approval/README.md) | A reviewed ticket and a duplicate prevention test | [One approval](10-approval/slides.md) |
+| [08 · Runbooks and MCP](08-runbooks/README.md) | A local runbook server and a source-backed handover | [Conflicting rules](slides/08-runbooks.pdf) |
+| [09 · Sessions and memory](09-sessions/README.md) | A restart and isolation test for two users | [Who owns each fact?](slides/09-sessions.pdf) |
+| [10 · Human approval](10-approval/README.md) | A reviewed ticket and a duplicate prevention test | [One approval](slides/10-approval.pdf) |
 
 Sessions 11–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
 

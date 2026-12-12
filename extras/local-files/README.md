@@ -1,6 +1,6 @@
 # Why does a setting survive a restart?
 
-[Extras](../README.md) · 5 minutes · [Slides](slides.md)
+[Extras](../README.md) · 5 minutes · [Slides](../../slides/local-files.pdf)
 
 Close a terminal and a variable disappears. Open the assistant tomorrow and it still uses bullet points. Where did the setting live while the program was closed?
 

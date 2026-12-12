@@ -1,6 +1,6 @@
 # 07 · Is the assistant still working?
 
-[Previous · Tools](../06-tools/README.md) · 20 min reading + 90 min workshop · [Teaching slides](slides.md)
+[Previous · Tools](../06-tools/README.md) · 20 min reading + 90 min workshop · [Teaching slides](../slides/07-streaming.pdf)
 
 It’s 09:16. You’re sharing your screen with the incident lead. She asks, “Can you check checkout again?” You run the assistant. The cursor blinks. A few seconds later she asks, “Did you send the request? Should I try too?”
 

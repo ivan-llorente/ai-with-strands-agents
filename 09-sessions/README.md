@@ -1,6 +1,6 @@
 # 09 · Whose conversation did we just reopen?
 
-[Previous · Choose a runbook](../08-runbooks/README.md) · 20 min reading + 90 min workshop · [Slides](slides.md)
+[Previous · Choose a runbook](../08-runbooks/README.md) · 20 min reading + 90 min workshop · [Slides](../slides/09-sessions.pdf)
 
 Alex closes the terminal after saving the handover from lesson 08. Ten minutes later Alex reopens the assistant and asks, “Where were we?” Repeating the investigation would waste time. Restoring the previous conversation sounds helpful.
 

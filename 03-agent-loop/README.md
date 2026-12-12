@@ -1,6 +1,6 @@
 # 03 · Who decides the next step?
 
-[Previous · Evidence for a language model](../02-evidence/README.md)
+[Previous · Evidence for a language model](../02-evidence/README.md) · [Agent loop slides](../slides/03-agent-loop.pdf) · [Framework, SDK and harness slides](../slides/03-framework-sdk-harness.pdf)
 
 ## Learning goal
 
@@ -77,7 +77,7 @@ The tool computes 42 / 1,000 × 100 = 4.2%. Runbook R1 sets an investigation thr
 
 ## What does the harness do?
 
-**Pause for the [six-slide walkthrough](framework-sdk-harness.md).** Imagine replacing our scripted chooser with a model. Someone still needs to keep the messages, execute tools and decide when to stop. Those jobs make up the harness.
+**Pause for the [six-slide walkthrough](../slides/03-framework-sdk-harness.pdf).** Imagine replacing our scripted chooser with a model. Someone still needs to keep the messages, execute tools and decide when to stop. Those jobs make up the harness.
 
 | Term | Question it answers | Official section to inspect |
 |---|---|---|

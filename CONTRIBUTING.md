@@ -19,3 +19,25 @@ Use the [lesson template](instructor/lesson-template.md). In slides, put the ski
 ## Repeatable review
 
 Read [the repository instructions](AGENTS.md) and [course authoring skill](.agents/skills/course-lesson/SKILL.md). Install **both** tracks from [setup](SETUP.md), activate the Python environment and run `python scripts/check_course.py --online` with Python 3.12 and Node.js 24. This runs the trusted local examples in the published lessons and checks linked sections. Review the content of each target manually. An existing anchor can still point to the wrong explanation.
+
+## Publish teaching slides
+
+Edit the Marp Markdown in the lesson or extra. For a new deck, add its path and
+topic to `DECKS` in [the renderer](scripts/render_slides.py). Link the PDF from
+the reading. The shared [print theme](scripts/slides.css) supports the course's
+Markdown headings, paragraphs, code, links and tables. Use standalone `---`
+separators and HTML comments for speaker cues. The PDF renderer skips
+Marp directives and comments. Speaker cues remain public in the source files.
+
+Run from the repository root in a separate authoring environment with Python 3.12,
+Chromium and Liberation Sans and Mono installed. If Chromium is absent from PATH,
+run `python -m playwright install chromium` after installing the dependencies.
+
+```sh
+python -m pip install markdown-it-py==4.3.0 playwright==1.62.0 pymupdf==1.26.6
+python scripts/render_slides.py
+```
+
+Review the [gallery](slides/README.md), open the combined PDF, check the bookmarks
+and inspect each page at presentation size. Commit the generated files under
+`slides/` with the source changes.

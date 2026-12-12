@@ -1,6 +1,6 @@
 # 08 · Which runbook should we trust?
 
-[Previous · Waiting for a reading](../07-streaming/README.md) · 20 min reading + 90 min workshop · [Slides](slides.md)
+[Previous · Waiting for a reading](../07-streaming/README.md) · 20 min reading + 90 min workshop · [Slides](../slides/08-runbooks.pdf)
 
 It’s 09:18. The retry from lesson 07 worked. Checkout reports 4.2% errors. The incident lead asks, “What does our procedure say we should do?”
 

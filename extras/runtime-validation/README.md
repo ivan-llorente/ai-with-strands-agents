@@ -1,6 +1,6 @@
 # Validate tool inputs with Zod and Pydantic
 
-[Extras](../README.md) · 15 minutes · [Teaching slides](slides.md) · [Return to lesson 06](../../06-tools/README.md)
+[Extras](../README.md) · 15 minutes · [Teaching slides](../../slides/runtime-validation.pdf) · [Return to lesson 06](../../06-tools/README.md)
 
 ## Learning goal
 

@@ -1,6 +1,6 @@
 # 06 · Give a Strands agent two tools
 
-[Previous · Trustworthy handovers](../05-bedrock/README.md) · 20 min reading + 90 min lab · [Four teaching slides](slides.md)
+[Previous · Trustworthy handovers](../05-bedrock/README.md) · 20 min reading + 90 min lab · [Four teaching slides](../slides/06-tools.pdf)
 
 ## Learning goal
 
