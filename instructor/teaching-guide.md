@@ -207,19 +207,23 @@ Ask “How many times did the hook allow the tool and how many tickets exist?”
 
 ### 11 · How would we know a change made things worse?
 
-**Theory.** Compare deterministic assertions with rubric-based scoring. Read an OpenTelemetry trace and distinguish latency, token usage and task quality.
+[Lab 11](../11-evaluation/README.md) · [Slides](../slides/11-evaluation.pdf)
 
-**Workshop.** Replay the six cases below against two prompt versions. Trace an unexpected tool choice. Use Strands Evals where supported or score exported transcripts in a shared evaluation runner.
+**Ask aloud.** “The assistant says T-1 twice. How many tickets exist?” Hide the creation counts at first. Take a vote on the higher score, then show B’s second replay. Watch for learners equating the number of calls with the number of writes.
 
-**Evidence.** A comparison sheet with per-case results, observed cost or token usage and one justified change. Keep sensitive content out of traces.
+**Workshop.** Give one partner the replies and the other the effects. Have them reconcile disagreements before coding. Ask what changing a prompt in a static transcript can demonstrate. A controlled rerun would need fresh observations. These fixtures carry no cost or latency telemetry.
+
+**Evidence.** Each team names a missed requirement for A, the blocking trial for B and the first divergent tool. Ask how they would detect a missing trial.
 
 ### 12 · Can another team run our agent?
 
-**Theory.** Compare a local process with AgentCore Runtime. Explain deployment artifacts, execution roles, region, session identifiers and cleanup.
+[Lab 12](../12-runtime/README.md) · [Slides](../slides/12-runtime.pdf) · [Optional AWS lab](../12-runtime/aws.md)
 
-**Workshop.** Package one language track per team, deploy to a training account and invoke a new session. Compare a local and remote response. Rehearse cleanup and redeployment.
+**Ask aloud.** “The server says Healthy. Can I tell the incident lead that checkout is healthy?” Ask for a measurement. Revisit lesson 02 when someone interprets catalog as zero errors.
 
-**Evidence.** A repeatable deployment record, a successful invocation and verified removal of temporary resources.
+**Workshop.** Demonstrate GET first. Break the agent path in a scratch server and repeat GET before trying POST. Swap client and server roles. Ask which failure would be visible to a monitor that only checks readiness.
+
+**Evidence.** Collect the three responses, a 502 with a successful health check and the restored checkout result. In an AWS cohort, pre-provision scoped roles and budgets, compare a new session and check both deletion confirmations before closing.
 
 ### 13 · How should teams share tools?
 

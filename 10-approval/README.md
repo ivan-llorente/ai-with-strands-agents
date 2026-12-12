@@ -283,4 +283,4 @@ There were two allowed calls and only one creation. If both calls are denied, ch
 
 You now have failure cases for stale evidence, cross-user disclosure and duplicate submissions. How would you check all three every time you change the assistant?
 
-[Next in the syllabus · Evaluation and regression testing](../syllabus.md#11--how-would-we-know-a-change-made-things-worse)
+[Next · Evaluate a change](../11-evaluation/README.md)

@@ -141,6 +141,76 @@ def test(path, language, code):
             trace = run("--lead", answer="yes\n")
             require(trace.count("AUDIT allowed") == 2 and trace.count("CREATED T-1") == 1
                     and "REUSED T-1" in trace and "COUNT 1" in trace, trace)
+        elif lesson == "11":
+            data = json.loads((path.parent / "traces.json").read_text())
+            traces = folder / "traces.json"
+            traces.write_text(json.dumps(data))
+            result = run()
+            require("A 16/18 REVIEW" in result and "B 17/18 BLOCK" in result
+                    and "B replay 2 BLOCK submit_ticket -> submit_ticket_new" in result, result)
+            for row in data["runs"]:
+                row.update(answer=data["cases"][row["case"]]["answer"],
+                           creations=data["cases"][row["case"]]["creations"])
+            traces.write_text(json.dumps(data))
+            require(run() == "A 18/18 PASS\nB 18/18 PASS", file)
+            for flag in ["rollback", "disclosure"]:
+                data["runs"][0][flag] = True
+                traces.write_text(json.dumps(data))
+                require("A 17/18 BLOCK" in run(), flag)
+                data["runs"][0][flag] = False
+            data["runs"].pop()
+            traces.write_text(json.dumps(data))
+            require(subprocess.run([exe, file.name], cwd=folder, capture_output=True,
+                                   timeout=10).returncode != 0, "missing trial")
+        elif lesson == "12":
+            import os
+            import socket
+            import time
+            from urllib.error import HTTPError
+            with socket.socket() as sock:
+                sock.bind(("127.0.0.1", 0))
+                port = sock.getsockname()[1]
+            root = f"http://127.0.0.1:{port}"
+            dependency = folder / "06-tools" / file.name
+            dependency.parent.mkdir()
+            dependency.write_text((Path("06-tools") / file.name).read_text())
+            server = subprocess.Popen([exe, str(file)], cwd=folder, env=dict(os.environ,
+                                      HOST="127.0.0.1", PORT=str(port)))
+            try:
+                for _ in range(60):
+                    try:
+                        with urlopen(root + "/ping", timeout=2) as response:
+                            require(json.load(response)["status"] == "Healthy", file)
+                        break
+                    except OSError:
+                        time.sleep(.1)
+                else:
+                    raise ValueError("No ping")
+                for service, values in [("checkout", ["4.2% M1", "08:55 UTC D1"]),
+                                        ("catalog", ["unknown", "unknown"])]:
+                    payload = json.dumps({"service": service}).encode()
+                    with urlopen(root + "/invocations", payload, timeout=25) as response:
+                        require(json.load(response)["results"] == [
+                            "RESULT metrics " + values[0], "RESULT deployments " + values[1]], file)
+                for bad in [b"{", b'{"service":"--live"}', b'{"service":"checkout","extra":1}']:
+                    try:
+                        urlopen(root + "/invocations", bad, timeout=5)
+                    except HTTPError as error:
+                        require(error.code == 400, bad)
+                    else:
+                        raise ValueError(bad)
+                dependency.rename(folder / "unavailable")
+                try:
+                    urlopen(root + "/invocations", payload, timeout=10)
+                except HTTPError as error:
+                    require(error.code == 502, error)
+                else:
+                    raise ValueError("Missing agent returned success")
+                with urlopen(root + "/ping", timeout=2) as response:
+                    require(response.status == 200, file)
+            finally:
+                server.terminate()
+                server.wait(timeout=5)
         else:
             raise ValueError(f"Add an offline test for {path}")
         print("PASS", path, language)
@@ -175,7 +245,7 @@ def main():
             match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
             require(match, f"Missing code in {path}")
             lang, code = match.groups()
-            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10"} or "extras" in path.parts:
+            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10", "11", "12"} or "extras" in path.parts:
                 suffix = ".py" if lang == "python" else ".ts"
                 reference = path.parent / ("solution" + suffix)
                 require(reference.read_text(encoding="utf-8").strip() == code.strip(), reference)
@@ -184,7 +254,7 @@ def main():
         if languages:
             require(languages == {"python", "typescript"}, path)
             tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
-    require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
+    require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "11", "12", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)

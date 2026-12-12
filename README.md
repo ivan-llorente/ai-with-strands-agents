@@ -23,6 +23,8 @@ flowchart TD
     H --> I["08 · Retrieve the current rule"]
     I --> J["09 · Resume the right session"]
     J --> K["10 · Approve one ticket"]
+    K --> L["11 · Evaluate a change"]
+    L --> M["12 · Serve the read-only agent"]
 ```
 
 ## Available lessons
@@ -55,7 +57,14 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 | [09 · Sessions and memory](09-sessions/README.md) | A restart and isolation test for two users | [Who owns each fact?](slides/09-sessions.pdf) |
 | [10 · Human approval](10-approval/README.md) | A reviewed ticket and a duplicate prevention test | [One approval](slides/10-approval.pdf) |
 
-Sessions 11–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
+## From a release decision to a running service
+
+| Lesson | What you will produce | Teaching slides |
+|---|---|---|
+| [11 · Regression testing](11-evaluation/README.md) | A release decision based on 36 synthetic transcripts | [Would you ship 17 out of 18?](slides/11-evaluation.pdf) |
+| [12 · AgentCore Runtime](12-runtime/README.md) | A local HTTP service and an optional [AWS deployment](12-runtime/aws.md) | [Readiness and invocation](slides/12-runtime.pdf) |
+
+Sessions 13–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
 
 [Instructor guide](instructor/teaching-guide.md)
 

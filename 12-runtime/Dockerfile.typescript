@@ -1,0 +1,11 @@
+FROM node:24-slim
+WORKDIR /app
+COPY --chmod=644 package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY --chmod=644 06-tools/solution.ts 06-tools/
+COPY --chmod=644 12-runtime/solution.ts 12-runtime/
+RUN chmod 755 06-tools 12-runtime
+USER node
+ENV HOST=0.0.0.0
+EXPOSE 8080
+CMD ["node", "12-runtime/solution.ts"]

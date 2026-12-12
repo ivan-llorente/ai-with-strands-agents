@@ -1,4 +1,4 @@
-# Workshop setup · Sessions 05–10
+# Workshop setup · Sessions 05–12
 
 Use the [lesson 01 runtime](01-first-program/README.md) and open a terminal at the repository root. Download the dependencies once. Every default exercise then works offline. The provider fixtures are synthetic and never send a prompt to AWS.
 
@@ -57,3 +57,7 @@ aws sts get-caller-identity
 
 3. Use only the synthetic incident. Append `--live` explicitly to a **solution** command in lesson 05, 06 or 08. Each invocation can incur charges. Compare reported token counts with the selected model’s [input and output rates](https://aws.amazon.com/bedrock/pricing/). SDK retries can add work. On access, throttling or model errors, stop and inspect the configuration before repeating. The offline exercise remains available.
 4. Save only redacted results. No infrastructure is provisioned. Close the dedicated shell and follow your organization’s [SSO sign-out procedure](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html#cli-configure-sso-logout). The AWS CLI logout command can affect other cached SSO sessions too.
+
+## Sessions 11 and 12
+
+Keep the existing dependencies. Lesson 11 reads a local JSON fixture. For lesson 12 use two terminals, curl and an available localhost port 8080. Docker is optional. Only the [AWS extension](12-runtime/aws.md) needs a training account, AWS CLI v2 and an ARM64-capable Docker builder.

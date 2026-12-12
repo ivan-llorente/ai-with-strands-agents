@@ -16,18 +16,12 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 8. [Runbooks and MCP](08-runbooks/README.md) — retrieve an authoritative passage and use it to draft a handover.
 9. [Session persistence](09-sessions/README.md) — isolate user preferences from incident history after a restart.
 10. [Approval and replay](10-approval/README.md) — review a proposed ticket and avoid duplicate submissions.
+11. [Regression testing](11-evaluation/README.md) — compare two prompt versions using recorded effects and answers.
+12. [AgentCore Runtime](12-runtime/README.md) — expose the read-only agent over HTTP and compare local and packaged results.
 
-[Setup for 05–10](SETUP.md) includes local exercises and an optional billed path for 05, 06 and 08.
+[Setup for 05–12](SETUP.md) includes local exercises. Optional AWS work in 05, 06, 08 and 12 may incur charges.
 
 ## Planned sessions
-
-### 11 · How would we know a change made things worse?
-
-Replay the six cases below against two prompt versions. Trace an unexpected tool choice. Use Strands Evals where supported or score exported transcripts in a shared evaluation runner.
-
-### 12 · Can another team run our agent?
-
-Package one language track per team, deploy to a training account and invoke a new session. Compare a local and remote response. Rehearse cleanup and redeployment.
 
 ### 13 · How should teams share tools?
 

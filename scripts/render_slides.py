@@ -18,6 +18,8 @@ DECKS = [
     ("08-runbooks", "Runbooks and MCP"),
     ("09-sessions", "Sessions and memory"),
     ("10-approval", "Human approval"),
+    ("11-evaluation", "Regression testing"),
+    ("12-runtime", "AgentCore Runtime"),
     ("extras/runtime-validation", "Zod and Pydantic"),
     ("extras/async-iteration", "Async iteration"),
     ("extras/local-files", "Local files"),
