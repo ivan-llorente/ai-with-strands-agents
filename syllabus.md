@@ -10,22 +10,13 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 2. [Evidence for a language model](02-evidence/README.md) — handle missing data and review a handover.
 3. [The agent loop](03-agent-loop/README.md) — trace tool requests and enforce a limit.
 4. [Strands and AgentCore](04-architecture/README.md) — map the application to cloud services.
+5. [Bedrock Converse](05-bedrock/README.md) — validate the contents of a model response against the supplied facts.
+6. [Strands tools](06-tools/README.md) — register two tools and verify their execution.
+7. [Streaming and cancellation](07-streaming/README.md) — handle delayed, missing and cancelled reads.
+
+[Setup for 05–07](SETUP.md) includes free local exercises and an optional billed path for 05–06.
 
 ## Planned sessions
-
-Cloud exercises will need an AWS training account, temporary credentials, model access in the selected region and a spending limit. Model calls and deployed resources can incur charges. Never commit credentials or real incident records.
-
-### 05 · Can the model write a trustworthy handover?
-
-Send M1 and D1 to a Bedrock model. Ask for observations, unknowns and sources. Compare three runs. Remove D1 and check for invented deployment claims.
-
-### 06 · When should the application choose a tool?
-
-Install the Strands SDK in the selected track. Expose the session 02 function and a deployment lookup. Compare the resulting conversation with the role-play. Request a nonexistent service.
-
-### 07 · Can a user tell what is happening?
-
-Stream progress to a terminal. Delay the metrics response, then simulate a timeout. Add a bounded retry for reads and a clear failure message.
 
 ### 08 · Which runbook should the assistant trust?
 

@@ -18,4 +18,4 @@ Use the [lesson template](instructor/lesson-template.md). In slides, put the ski
 
 ## Repeatable review
 
-Read [the repository instructions](AGENTS.md) and [course authoring skill](.agents/skills/course-lesson/SKILL.md). Run `python scripts/check_course.py --online` with Python 3.12 and Node.js 24. This runs the trusted local examples in the published lessons and checks linked sections. Review the content of each target manually. An existing anchor can still point to the wrong explanation.
+Read [the repository instructions](AGENTS.md) and [course authoring skill](.agents/skills/course-lesson/SKILL.md). Install **both** tracks from [setup](SETUP.md), activate the Python environment and run `python scripts/check_course.py --online` with Python 3.12 and Node.js 24. This runs the trusted local examples in the published lessons and checks linked sections. Review the content of each target manually. An existing anchor can still point to the wrong explanation.

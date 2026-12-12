@@ -1,0 +1,2 @@
+boto3==1.44.23
+strands-agents==1.69.0

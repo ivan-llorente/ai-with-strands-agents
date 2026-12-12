@@ -1,1 +1,1 @@
-{"private":true,"type":"module"}
+{"private":true,"type":"module","dependencies":{"@aws-sdk/client-bedrock-runtime":"3.1189.0","@strands-agents/sdk":"1.28.0","zod":"4.6.7"}}

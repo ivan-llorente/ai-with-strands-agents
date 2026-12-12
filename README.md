@@ -17,9 +17,12 @@ flowchart TD
     T --> C
     C --> D["03 · Trace the agent loop"]
     D --> E["04 · Design the architecture"]
+    E --> F["05 · Check a model response"]
+    F --> G["06 · Run a Strands agent"]
+    G --> H["07 · Stream progress and recover"]
 ```
 
-## Foundations available now
+## Available lessons
 
 For engineers new to generative AI. No previous Python, TypeScript or AWS experience required. Read the lesson independently or cover it in class, then work through the exercise with a partner or on your own.
 
@@ -31,7 +34,17 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 | [03 · Who decides the next step?](03-agent-loop/README.md) | A trace of a simulated agent, including a forced stop |
 | [04 · Strands and AgentCore](04-architecture/README.md) | An architecture diagram showing where the application runs and who controls access |
 
-All five lessons work without AWS credentials. The live model, SDK and cloud deployment labs are planned for sessions 05–16.
+## From evidence to a running agent
+
+[Prepare your Python or TypeScript environment](SETUP.md). Every default lab runs locally without AWS credentials. Only the optional live runs in 05–06 send prompts to Bedrock and may incur charges.
+
+| Lesson | What you will produce | Teaching slides |
+|---|---|---|
+| [05 · Bedrock Converse](05-bedrock/README.md) | An evidence validator and a comparison of drafts | [Check a claim](05-bedrock/slides.md) |
+| [06 · Strands tools](06-tools/README.md) | A two-tool agent and bounded traces | [Who runs the tool?](06-tools/slides.md) |
+| [07 · Streaming](07-streaming/README.md) | A terminal interface with timeouts, retry and cancellation | [Progress and evidence](07-streaming/slides.md) |
+
+Sessions 08–16 are planned. [See the remaining workshops](syllabus.md#planned-sessions).
 
 [Instructor guide](instructor/teaching-guide.md)
 

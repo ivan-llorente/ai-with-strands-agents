@@ -87,6 +87,6 @@ The dotted path skips Gateway. Remove direct access or enforce equivalent author
 - [ ] I can trace M1 through the application and identify who calculates the rate.
 - [ ] I can mark a path that bypasses Gateway and explain how to restrict it.
 
-Keep both diagrams. In the planned model lab, use them to identify which data leaves the application when it requests a handover.
+Keep both diagrams. In the next lab, use them to identify which data leaves the application when it requests a handover.
 
-[Review the syllabus and planned model lab](../syllabus.md)
+[Next · Validate a Bedrock response](../05-bedrock/README.md)

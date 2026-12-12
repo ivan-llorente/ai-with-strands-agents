@@ -117,7 +117,17 @@ AgentCore is a modular AWS platform for running and operating agents across fram
 
 For meetings 05–16 use the opening question as the first slide. After the two theory chapters, reserve 10 minutes for a prediction, 45 for pair programming, 20 for an unexpected input and 15 for a demo and debrief. Rotate driver and reviewer. Save one working snapshot and one failing test for the next meeting.
 
+### Preparation for sessions 05–07
+
+Follow [setup](../SETUP.md) before class. Test the default path without credentials. Both Strands SDKs execute real tools with a scripted provider in 06 and 07. The draft in 05 is synthetic. Only opt into live inference with an approved training profile and budget. Never assess model quality from a scripted run.
+
+Use each four-slide deck for the 20-minute reading or group briefing. Keep 10 minutes for predictions, 45 for implementation, 20 for a changed input and 15 for review. In a solo session, write the prediction before running the code.
+
 ### 05 · Can the model write a trustworthy handover?
+
+[Lab 05](../05-bedrock/README.md) · [Slides](../05-bedrock/slides.md)
+
+Ask “Can valid JSON contain a false measurement?” Listen for a claim that checking the ID proves the value. Swap 4.2% for 9.9% while retaining M1. Ask which comparison caught it. Accept a rejected live draft if the learner can show why it failed. Use three local edits instead of paid runs when offline.
 
 **Theory.** Explain requests, responses, model selection, credentials and token cost. Then compare a prompt with a validated response schema.
 
@@ -127,6 +137,10 @@ For meetings 05–16 use the opening question as the first slide. After the two 
 
 ### 06 · When should the application choose a tool?
 
+[Lab 06](../06-tools/README.md) · [Slides](../06-tools/slides.md)
+
+Ask “Which line proves D1 was read?” If learners point to REQUEST, show the unregistered starter. The SDK may log a missing tool, but both tracks lack a deployments RESULT. Ask why the fixture can end normally. Follow up with a one-turn run and distinguish a turn cap from a tool-call quota.
+
 **Theory.** Explain tool names, descriptions and schemas. Trace the difference between selecting a tool and executing its implementation.
 
 **Workshop.** Install the Strands SDK in the selected track. Expose the session 02 function and a deployment lookup. Compare the resulting conversation with the role-play. Request a nonexistent service.
@@ -134,6 +148,10 @@ For meetings 05–16 use the opening question as the first slide. After the two 
 **Evidence.** A transcript showing a valid tool request, the actual result and a grounded answer. Cap repeated calls and demonstrate a controlled stop.
 
 ### 07 · Can a user tell what is happening?
+
+[Lab 07](../07-streaming/README.md) · [Slides](../07-streaming/slides.md)
+
+Ask “Which output would you show an incident lead?” Listen for reliance on STOP alone. Run the two-timeout case and trace the variable that controls VERIFIED. Ask whether cancellation and a timeout should both cause another attempt. The starter deliberately reports false success, so label it as faulty before showing it.
 
 **Theory.** Explain asynchronous I/O, streaming events and cancellation. Distinguish progress messages from validated conclusions.
 
