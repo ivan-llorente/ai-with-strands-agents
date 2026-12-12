@@ -48,6 +48,8 @@ sequenceDiagram
 
 ### Find the implementation details
 
+First time using Zod? Try the optional [Zod and Pydantic lab](../extras/runtime-validation/README.md) before registering a tool.
+
 - In [custom tool creation](https://strandsagents.com/docs/user-guide/sdk/tools/custom-tools/#basic-example), select your language. Python’s `@tool` decorator wraps a function and uses annotations and documentation. TypeScript’s `tool` accepts a callback and [Zod object schema](https://zod.dev/api#objects). Locate the field corresponding to the service name.
 - Compare [tool descriptions](https://strandsagents.com/docs/user-guide/sdk/tools/custom-tools/#write-effective-tool-descriptions) and the [registration example in Python](https://strandsagents.com/docs/user-guide/sdk/quickstart/python/#add-tools-to-your-agent) or [TypeScript](https://strandsagents.com/docs/user-guide/sdk/quickstart/typescript/#add-tools-to-your-agent). Which line exposes a function to the agent?
 - Read [how the provider streams events](https://strandsagents.com/docs/user-guide/sdk/model-providers/custom_model_provider/#2-implement-the-stream-method) and [tool execution](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#tool-execution). Find the request ID, the name and the JSON arguments in the fixture. The printed REQUEST line comes from that fixture. RESULT comes from our tool.

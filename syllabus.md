@@ -1,6 +1,6 @@
 # Course syllabus
 
-[Start with the incident brief](00-welcome/README.md) · [Course home](README.md)
+[Start with the incident brief](00-welcome/README.md) · [Course home](README.md) · [Extras · Python and TypeScript](extras/README.md)
 
 ## Available now
 

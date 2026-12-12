@@ -40,7 +40,18 @@ def test(path, language, code):
             ).strip()
 
         lesson = path.parent.name[:2]
-        if lesson == "01":
+        if path.parent.name == "runtime-validation":
+            extra = "extra" if language == "python" else "object"
+            expected = ["FOUND", "INVALID minutes", "INVALID minutes",
+                        "INVALID " + extra, "UNKNOWN"]
+            require(run().splitlines() == expected, path)
+            key = '"minutes": 5' if language == "python" else "minutes: 5"
+            for value, verdict in [(60, "FOUND"), (61, "INVALID minutes"),
+                                   (1.5, "INVALID minutes")]:
+                changed = code.replace(key, key[:-1] + str(value), 1)
+                file.write_text(changed, encoding="utf-8")
+                require(run().splitlines()[0] == verdict, value)
+        elif lesson == "01":
             require(run() == "checkout | 4.2% | M1", file)
             file.write_text(code.replace("42", "20"), encoding="utf-8")
             require(run() == "checkout | 2.0% | M1", file)
@@ -104,10 +115,12 @@ def main():
     args = parser.parse_args()
     urls = {}
     tested = set()
-    for path in sorted(Path(".").glob("[0-9][0-9]-*/**/*.md")):
+    paths = list(Path(".").glob("[0-9][0-9]-*/**/*.md"))
+    paths.extend(Path("extras").rglob("*.md"))
+    for path in sorted(paths):
         text = path.read_text(encoding="utf-8")
         require(text.count("<details>") == text.count("</details>"), path)
-        if path.name == "README.md":
+        if path.name == "README.md" and path.parent != Path("extras"):
             for heading in ["Learning goal", "What you will learn", "Exercise outcome",
                             "Completion checklist"]:
                 require("## " + heading in text, f"{path} missing {heading}")
@@ -125,7 +138,7 @@ def main():
             match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
             require(match, f"Missing code in {path}")
             lang, code = match.groups()
-            if path.parent.name[:2] in {"05", "06", "07"}:
+            if path.parent.name[:2] in {"05", "06", "07"} or "extras" in path.parts:
                 suffix = ".py" if lang == "python" else ".ts"
                 reference = path.parent / ("solution" + suffix)
                 require(reference.read_text(encoding="utf-8").strip() == code.strip(), reference)
@@ -133,8 +146,8 @@ def main():
             languages.add(lang)
         if languages:
             require(languages == {"python", "typescript"}, path)
-            tested.add(path.parent.name[:2])
-    require({"01", "02", "03", "05", "06", "07"} <= tested, "Missing foundation solutions")
+            tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
+    require({"01", "02", "03", "05", "06", "07", "runtime-validation"} <= tested, "Missing foundation solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)

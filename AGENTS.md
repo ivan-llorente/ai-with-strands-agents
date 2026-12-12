@@ -7,3 +7,5 @@ Write course material in English for engineers learning GenAI from scratch. Assu
 Separate transferable learning goals, measurable skills, the exercise deliverable and completion evidence. Teach new concepts before use. Link to verified official sections at the point of need. Include proactive visual explanations and complete runnable solutions hidden in Markdown. Never label expected output alone as a working solution.
 
 Run `python scripts/check_course.py` from the repository root. Add `--online` to validate referenced documentation sections. Report failures and untested paths accurately. Confirm publication scope from the current user instructions.
+
+When introducing Python or TypeScript concepts, follow the optional language guide rules in the skill. Maintain [Extras](extras/README.md) and link relevant guides at first use.

@@ -137,6 +137,8 @@ Ask “Can valid JSON contain a false measurement?” Listen for a claim that ch
 
 ### 06 · When should the application choose a tool?
 
+Optional 15-minute detour · [Zod and Pydantic](../extras/runtime-validation/README.md) · [Slides](../extras/runtime-validation/slides.md). Ask “Does a valid service name prove that service exists?” If learners conflate a schema check with a successful lookup, compare catalog with a numeric service name. Ask which request should reach the tool.
+
 [Lab 06](../06-tools/README.md) · [Slides](../06-tools/slides.md)
 
 Ask “Which line proves D1 was read?” If learners point to REQUEST, show the unregistered starter. The SDK may log a missing tool, but both tracks lack a deployments RESULT. Ask why the fixture can end normally. Follow up with a one-turn run and distinguish a turn cap from a tool-call quota.

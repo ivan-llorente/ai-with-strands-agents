@@ -6,7 +6,7 @@ An assistant can write a convincing answer in seconds. How can an engineer check
 
 In this course you will build an incident assistant, starting with a small program that checks a single measurement. Later you will give a model access to that program, evaluate its decisions and deploy the application on AWS.
 
-**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md)
+**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md)
 
 ```mermaid
 flowchart TD

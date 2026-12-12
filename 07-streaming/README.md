@@ -38,6 +38,8 @@ Follow three sources of output. The tool prints READ and TIMEOUT. The event cons
 
 ### Read the implementation with the documentation
 
+Curious about `z.object({})` in the metrics tool? Revisit [Zod and strict objects](../extras/runtime-validation/README.md#typescript--zod).
+
 1. Compare [Strands async iterators](https://strandsagents.com/docs/user-guide/sdk/streaming/async-iterators/#basic-usage) and [model stream events](https://strandsagents.com/docs/user-guide/sdk/streaming/events/#model-stream-events). Locate Python’s `stream_async` or TypeScript’s `stream`. TypeScript wraps the text delta inside a model stream update. Python exposes a data field.
 2. For Python, follow [asyncio.run](https://docs.python.org/3.12/library/asyncio-runner.html#asyncio.run), [asyncio.timeout](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.timeout) and [Event.set](https://docs.python.org/3.12/library/threading.html#threading.Event). For TypeScript, follow [for await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of#iterating_over_async_iterables), [abortable sleep](https://nodejs.org/docs/latest-v24.x/api/timers.html#timerspromisessettimeoutdelay-value-options) and [AbortSignal.any](https://nodejs.org/docs/latest-v24.x/api/globals.html#static-method-abortsignalanysignals). Identify which timeout uses seconds and which uses milliseconds.
 3. Read [external cancellation](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#external-cancellation-signals). The Python tool checks a flag after its bounded wait. The TypeScript signal can interrupt the wait. In both paths we check cancellation before showing a final measurement.
