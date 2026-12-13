@@ -53,11 +53,32 @@ Playwright starts the hosting emulator on port 3114. It uses Chromium from `CHRO
 
 With the local stack on its default ports, Python Playwright and Chromium installed, run `python web/test_amplify_local.py` for a two-browser integration test. It creates two disposable local users.
 
+## Validate a clean release
+
+Use Python 3, Git, Node.js 24 and Chromium. Run this from the repository root with port 3114 available.
+
+```bash
+python3 scripts/preview.py
+```
+
+The [preview script](../scripts/preview.py) checks the current **committed** revision in a temporary directory. It installs web dependencies from the lockfile, runs database tests, builds the Amplify package and tests it in Chromium. It needs no AWS account. Changes in your working tree are excluded. Compare the printed commit with the one you intend to release.
+
 ## Deploy a preview and enable GitHub
 
 Deployment creates AWS resources. Confirm the intended account and [plan allowances](https://aws.amazon.com/amplify/pricing/) first. The [root configuration](../amplify.jsonc) runs the [Next.js adapter](package.json) and publishes the deployment manifest and assets from `web/.amplify`. Supply both `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` at build time for account sync. Keep `.secrets/`, `amplify.local.json` and credentials out of Git. The browser build receives the backend URL and publishable key only.
 
-1. From the repository root, [deploy to preview](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html#quickstart-deploy) with `aws amplifygen3 deploy --env preview`. Record the web origin and the backend URL from `aws amplifygen3 backend info --env preview`. Deployed email accounts require verification.
+1. Sign in with a recent AWS CLI v2 using [the AWS setup guide](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html). Select the intended profile with `AWS_PROFILE` if needed. Set `PREVIEW_ACCOUNT` to the expected twelve-digit account ID and `PREVIEW_REGION` to your chosen AWS region. The command checks your identity, repeats the clean build and tests, then [deploys to preview](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html#quickstart-deploy) from a separate clean copy. It has no production option.
+
+   ```bash
+   python3 scripts/preview.py --deploy --account "$PREVIEW_ACCOUNT" --region "$PREVIEW_REGION"
+   ```
+
+   Record the web origin printed by Amplify. Open it and check that **Sign in** appears. Deployed email accounts require verification. To obtain the GitHub callback URL, run the following command from the repository root in the same AWS session.
+
+   ```bash
+   backend=$(aws amplifygen3 backend info --env preview --region "$PREVIEW_REGION" --query BackendUrl --output text) && printf '%s/auth/callback/github\n' "${backend%/}"
+   ```
+
 2. Register a [GitHub OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) for that environment. Set the homepage to the web origin and the callback to `<backend URL>/auth/callback/github`. Follow [Amplify social sign-in](https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-social.html#backend-auth-social-configure).
 3. Run `node web/github-provider.js preview PUBLIC_CLIENT_ID` with the public ID. This updates the JSON configuration and leaves only a secret reference. Use the console to set `GITHUB_CLIENT_SECRET` as a **secret** in the **BACKEND** scope and `ACADEMY_GITHUB=true` as a non-secret build variable for preview.
-4. Redeploy preview. Check sign-in, sign-out, import and account isolation. Production uses a separate database, OAuth app, secret and configuration. Configure it independently when ready. When connecting Git, disable fork PR deployments for environments with backends as described in [the AWS guide](https://docs.aws.amazon.com/amplify/latest/userguide/backend-add-remove.html).
+4. Commit the updated `amplify.jsonc` with the public ID and secret reference. Run the preview deployment command again. Check sign-in, sign-out, import and account isolation. Production uses a separate database, OAuth app, secret and configuration. Configure it independently when ready. When connecting Git, disable fork PR deployments for environments with backends as described in [the AWS guide](https://docs.aws.amazon.com/amplify/latest/userguide/backend-add-remove.html).
