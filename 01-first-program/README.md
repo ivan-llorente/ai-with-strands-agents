@@ -52,6 +52,28 @@ Run the commands below from this top-level folder. Choose one track.
 
 ### Option A · Python
 
+Choose **one** setup below. Both create a private `.venv` directory for this repository. If you already have a working environment, keep it and skip creation. What matters is which Python runs the file. The result should be the same on both paths.
+
+#### With uv
+
+[Install uv for your operating system](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and reopen your terminal. uv is a tool that can install Python, create an isolated environment and run commands inside it. Python still executes your script.
+
+From the course root, use the same commands in PowerShell, macOS or Linux.
+
+```bash
+uv --version
+uv python install 3.12
+uv venv --python 3.12
+uv run --no-project python -c "import sys; print(sys.executable)"
+uv run --no-project python 01-first-program/report.py
+```
+
+Which command [installs Python 3.12](https://docs.astral.sh/uv/guides/install-python/#installing-a-specific-version) and which [creates the environment](https://docs.astral.sh/uv/pip/environments/#creating-a-virtual-environment)? Look for `.venv` in the printed path. [The --no-project option](https://docs.astral.sh/uv/reference/cli/#uv-run--no-project) lets us run a standalone script without synchronizing a uv project. From the repository root, repeat only the last command after editing the program. No activation or `uv init` is needed.
+
+In later lessons, see [installing course packages with uv](../SETUP.md#using-uv). The [uv quick reference](../extras/README.md#python-with-uv) covers changes of directory and interpreter checks.
+
+#### With the standard library
+
 Install [Python 3.12](https://www.python.org/downloads/) with pip and virtual environment support. Reopen the terminal after installation. A virtual environment gives the course its own interpreter path and installed packages.
 
 Use the [Python virtual environment tutorial](https://docs.python.org/3.12/tutorial/venv.html#creating-virtual-environments) to find what the creation command puts in `.venv`. The commands below run the interpreter inside that folder directly, so you can skip activation.
@@ -71,6 +93,8 @@ python3.12 --version
 python3.12 -m venv .venv
 .venv/bin/python 01-first-program/report.py
 ```
+
+#### Read the program on either Python path
 
 Open [report.py](report.py). A variable gives a value a name. The expression inside braces computes a percentage. The format specifier `.1f` displays one decimal place.
 

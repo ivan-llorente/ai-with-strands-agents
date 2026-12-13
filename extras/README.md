@@ -4,6 +4,7 @@ Optional guides for the language features and libraries you meet in the workshop
 
 | Question | TypeScript | Python | Use in |
 |---|---|---|---|
+| How do I choose a Python interpreter? | — | [Python with uv](#python-with-uv) | [01 · Setup](../01-first-program/README.md) |
 | Can I trust the arguments a model sends to a tool? | [Zod and type inference](runtime-validation/README.md#typescript--zod) | [Pydantic and strict validation](runtime-validation/README.md#python--pydantic) | [06 · Tools](../06-tools/README.md) and [07 · Streaming](../07-streaming/README.md) |
 | How can I show an update before work ends? | [Async generators and for await](async-iteration/README.md) | [yield and async for](async-iteration/README.md) | [07 · Streaming](../07-streaming/README.md) |
 | Why does a setting survive a restart? | [Node filesystem](local-files/README.md) | [Python pathlib](local-files/README.md) | [09 · Sessions](../09-sessions/README.md) |
@@ -39,3 +40,18 @@ A web server should stay available after an invocation finishes. The lesson 06 p
 | How long may it run? | `timeout=20` seconds | `timeout: 20000` milliseconds |
 
 A callback is a function you supply for the library to call later. In this example the Node server sends its response from that function once the child finishes. In Python the request handler waits in a separate thread. In both versions the server chooses the command and arguments from a fixed list.
+
+## Python with uv
+
+[Back to the first program](../01-first-program/README.md#with-uv) · [Workshop dependencies](../SETUP.md#using-uv)
+
+A learner runs the first script successfully, opens a new terminal and sees a missing package error in a later lesson. Before reinstalling anything, compare the interpreter paths. The executable selected by plain `python` can change with shell activation.
+
+| Task | Command at the repository root |
+|---|---|
+| Check the interpreter used by uv | `uv run --no-project python -c "import sys; print(sys.executable)"` |
+| Check the active shell interpreter | `python -c "import sys; print(sys.executable)"` |
+| Run a course script | `uv run --no-project python 01-first-program/report.py` |
+| Install the base dependencies | `uv pip install -r requirements.txt` |
+
+If the paths differ, use the course interpreter consistently. For a workshop that requires changing directories, [activate the environment](https://docs.astral.sh/uv/pip/environments/#using-a-virtual-environment) at the root before changing folders. Then use `python` directly. Activation applies to this terminal. Run `deactivate` when done.

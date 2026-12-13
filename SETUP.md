@@ -4,6 +4,21 @@ Use the [lesson 01 runtime](01-first-program/README.md) and open a terminal at t
 
 ## Python 3.12
 
+Choose the setup you started in [lesson 01](01-first-program/README.md#option-a--python). Run installation commands from the course root with no unrelated environment active.
+
+### Using uv
+
+If you already created `.venv`, keep it. Otherwise follow [the uv setup](01-first-program/README.md#with-uv) first. Which command [installs packages from a requirements file](https://docs.astral.sh/uv/pip/packages/#installing-packages-from-files)?
+
+```bash
+uv pip install -r requirements.txt
+uv run --no-project python -c "import boto3, strands; print('ready')"
+```
+
+The `uv pip` command works even when the virtual environment has no copy of pip. From the root, replace `python` with `uv run --no-project python` in run commands. Alternatively activate the environment using the table below and run the original Python commands from any workshop directory. The installation above is sufficient for the base packages.
+
+### Using the standard library and pip
+
 Activate the environment for this terminal, then use its pip to install the pinned direct dependencies in [requirements.txt](requirements.txt).
 
 | Shell | Activate |
