@@ -1,0 +1,46 @@
+{
+  "name": "strands-academy",
+  "deploy": {
+    "install": "npm --prefix web ci",
+    "build": "npm --prefix web run build",
+    "output_directory": "web/dist"
+  },
+  "env": {
+    "preview": {
+      "backend": {
+        "auth": {
+          "appName": "Strands Academy",
+          "emailAndPassword": {
+            "enabled": true,
+            "requireEmailVerification": true
+          },
+          "emailVerification": {
+            "sendOnSignUp": true
+          }
+        }
+      }
+    },
+    "production": {
+      "backend": {
+        "auth": {
+          "appName": "Strands Academy",
+          "emailAndPassword": {
+            "enabled": true,
+            "requireEmailVerification": true
+          },
+          "emailVerification": {
+            "sendOnSignUp": true
+          }
+        }
+      }
+    }
+  },
+  "backend": {
+    "auth": {
+      "appName": "Strands Academy",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  }
+}

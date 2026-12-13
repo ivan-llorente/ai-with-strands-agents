@@ -1,3 +1,6 @@
+import { landing } from "./landing.js";
+import { completed, initialize, attach, resume, saved } from "./profile.js";
+await initialize();
 if (!navigator.platform.includes("Mac"))
   document.querySelector("kbd").textContent = "Ctrl K";
 const pages = await fetch("pages.json", { cache: "no-store" }).then((r) =>
@@ -7,7 +10,7 @@ const lessons = pages.filter((p) => p.lesson);
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   dialog = $("dialog");
-const done = new Set(JSON.parse(localStorage.getItem("incident-v1") || "[]"));
+let done = completed();
 const icon = (name) => `<i data-lucide="${name}"></i>`;
 const num = (i) => String(i).padStart(2, "0");
 const groups = [
@@ -39,11 +42,11 @@ function wave() {
   return `<svg class="wave" viewBox="0 0 760 330" fill="none" stroke-width="1" preserveAspectRatio="none">${lines}</svg>`;
 }
 function home() {
-  const next = lessons.findIndex((_, i) => !done.has(i)),
+  const next = done.size === lessons.length ? -1 : (resume() ?? 0),
     count = done.size;
   main.innerHTML = `<div class="hero">${wave()}<div class="tag">PROJECT 01</div><h1>Incident assistant</h1>
  <p>Build, evaluate, and deploy an AI agent with Strands Agents and Amazon Bedrock AgentCore.</p>
- ${link(Math.max(0, next), (next < 0 ? "Review project" : count ? "Continue learning" : "Start learning") + icon("arrow-right"), "action")}</div>
+ ${link(Math.max(0, next), (next < 0 ? "Review project" : resume() != null ? "Continue learning" : "Start learning") + icon("arrow-right"), "action")}</div>
  <div class="layout"><div><div class="heading"><h2>Course curriculum</h2><button id="expand">Expand all ${icon("chevrons-up-down")}</button></div>
  ${groups
    .map(([start, name, symbol], g) => {
@@ -77,8 +80,8 @@ function home() {
 let lib;
 function read(i, anchor) {
   const p = pages[i];
-  main.innerHTML = `<div class="reader"><article><a href="#" class="back">${icon("arrow-left")} Incident assistant</a><div class="tag">${p.lesson ? "LESSON " + num(i) : "RESOURCE"}</div><h1>${p.title}</h1>${p.html}
- ${p.lesson ? `<footer><button class="action" id="mark">${icon("check")}${done.has(i) ? "Completed · Undo" : "Mark complete"}</button>${lessons[i + 1] ? link(i + 1, "Next lesson " + icon("arrow-right")) : '<a href="#">Project overview</a>'}</footer>` : ""}</article>
+  main.innerHTML = `<div class="reader"><article><a href="#project" class="back">${icon("arrow-left")} Incident assistant</a><div class="tag">${p.lesson ? "LESSON " + num(i) : "RESOURCE"}</div><h1>${p.title}</h1>${p.html}
+ ${p.lesson ? `<footer><button class="action" id="mark">${icon("check")}${done.has(i) ? "Completed · Undo" : "Mark complete"}</button>${lessons[i + 1] ? link(i + 1, "Next lesson " + icon("arrow-right")) : '<a href="#project">Project overview</a>'}</footer>` : ""}</article>
  <aside><section><h3>On this page</h3><div id="toc"></div>${p.pdf ? `<a href="${p.pdf}" target="_blank">${icon("presentation")}Slides (PDF) ${icon("arrow-up-right")}</a>` : ""}</section></aside></div>`;
   document.querySelectorAll("article :is(h2,h3,h4)").forEach((h) => {
     h.id = h.textContent
@@ -119,15 +122,7 @@ function read(i, anchor) {
       code.parentElement.prepend(b);
     }
   });
-  if (p.lesson)
-    $("#mark").onclick = () => {
-      if (done.has(i)) done.delete(i);
-      else done.add(i);
-      localStorage.setItem("incident-v1", JSON.stringify([...done]));
-      $("#mark").textContent = done.has(i)
-        ? "Completed · Undo"
-        : "Mark complete";
-    };
+  if (p.lesson) attach(i);
   if (anchor) {
     const el = document.getElementById(anchor);
     el?.closest("details")?.setAttribute("open", "");
@@ -139,18 +134,23 @@ function read(i, anchor) {
   }
 }
 function render() {
+  done = completed();
   dialog.close();
   $("#projects").open = false;
   const [, id, anchor] = location.hash.split("/");
   window.scrollTo(0, 0);
   if (/^\d+$/.test(id) && pages[id]) read(+id, anchor);
-  else home();
+  else if (location.hash === "#project") home();
+  else landing(main, icon, resume(), done.size);
   document.title =
-    (pages[id]?.title || "Incident assistant") + " · Strands Academy";
+    (pages[id]?.title ||
+      (location.hash === "#project"
+        ? "Incident assistant"
+        : "Learn to build AI agents")) + " · Strands Academy";
   lucide.createIcons();
 }
 function show(pdf = false) {
-  const input = $("input");
+  const input = $("dialog input");
   input.value = "";
   input.placeholder = pdf
     ? "Find lesson slides"
@@ -189,5 +189,8 @@ document.onkeydown = (e) => {
     show();
   }
 };
-window.onhashchange = render;
+window.onhashchange = async () => {
+  await saved();
+  render();
+};
 render();

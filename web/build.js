@@ -1,12 +1,13 @@
+import { build } from "esbuild";
 import fs from "node:fs";
 import { posix as path } from "node:path";
 import { marked } from "marked";
-const out = "dist/";
+const out = process.env.ACADEMY_LOCAL ? "local-dist/" : "dist/";
 fs.mkdirSync(out, { recursive: true });
 for (const f of [
   "index.html",
   "style.css",
-  "app.js",
+
   "node_modules/lucide/dist/umd/lucide.min.js",
   "node_modules/mermaid/dist/mermaid.min.js",
   "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -81,3 +82,20 @@ const pages = files.map((f, i) => {
   };
 });
 fs.writeFileSync(out + "pages.json", JSON.stringify(pages));
+
+const url = process.env.AMPLIFY_BACKEND_URL || "";
+const key = process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY || "";
+if (Boolean(url) !== Boolean(key))
+  throw Error("Both public Amplify settings are required");
+await build({
+  entryPoints: ["app.js"],
+  bundle: true,
+  format: "esm",
+  outfile: out + "app.js",
+  minify: true,
+  define: {
+    BACKEND_URL: JSON.stringify(url),
+    PUBLIC_KEY: JSON.stringify(key),
+    GITHUB_ENABLED: JSON.stringify(process.env.ACADEMY_GITHUB === "true"),
+  },
+});
