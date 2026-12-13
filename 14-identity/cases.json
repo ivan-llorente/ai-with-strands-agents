@@ -1,0 +1,17 @@
+[
+  {
+    "actor": "alex",
+    "grant": "alex",
+    "scope": "notes.read"
+  },
+  {
+    "actor": "bea",
+    "grant": "alex",
+    "scope": "notes.read"
+  },
+  {
+    "actor": "bea",
+    "grant": null,
+    "scope": "notes.read"
+  }
+]

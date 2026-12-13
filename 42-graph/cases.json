@@ -1,0 +1,14 @@
+[
+  {
+    "metric": "M1",
+    "rule": "R1"
+  },
+  {
+    "metric": null,
+    "rule": "R1"
+  },
+  {
+    "metric": "M1",
+    "rule": "R0"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "reply": "A",
+    "online": true
+  },
+  {
+    "reply": "B",
+    "online": true
+  },
+  {
+    "reply": "A",
+    "online": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "service": "checkout",
+    "time": "09:00",
+    "rate": 0
+  },
+  {
+    "service": "checkout",
+    "time": "09:10",
+    "rate": 4.2
+  },
+  {
+    "service": "checkout",
+    "time": "09:10",
+    "rate": 0
+  }
+]

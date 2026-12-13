@@ -1,0 +1,23 @@
+[
+  {
+    "active": [
+      false,
+      true
+    ],
+    "access": true
+  },
+  {
+    "active": [
+      false,
+      true
+    ],
+    "access": false
+  },
+  {
+    "active": [
+      true,
+      true
+    ],
+    "access": true
+  }
+]

@@ -1,0 +1,4 @@
+-r requirements.txt
+strands-harness==0.7.0
+strands-agents-evals==1.13.2
+strands-shell==0.7.2

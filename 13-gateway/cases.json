@@ -1,0 +1,11 @@
+[
+  {
+    "service": "checkout"
+  },
+  {
+    "service": "payments"
+  },
+  {
+    "service": "catalog"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "service": "checkout",
+    "rate": 4.2,
+    "source": "M1"
+  },
+  {
+    "service": "payments",
+    "rate": null,
+    "source": null
+  },
+  {
+    "service": "checkout",
+    "rate": 4.2,
+    "source": null
+  }
+]

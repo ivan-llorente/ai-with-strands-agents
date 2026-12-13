@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "R0",
+    "delegate": false
+  },
+  {
+    "rule": "R0",
+    "delegate": true
+  },
+  {
+    "rule": "R1",
+    "delegate": true
+  }
+]

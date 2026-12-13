@@ -1,5 +1,6 @@
 """Check the course from its root. Only run reviewed Markdown examples."""
 import argparse
+import shutil
 import concurrent.futures
 import json
 from pathlib import Path
@@ -77,6 +78,19 @@ def test(path, language, code):
                         require(reply.startswith("Which topic"), reply)
                     else:
                         require(reply == "I need a support agent to check that.", reply)
+        elif lesson.isdigit() and 13 <= int(lesson) <= 50:
+            shutil.copytree(path.parent, folder, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("solution.*"))
+            expected = json.loads((folder / "expected.json").read_text())
+            require(len(expected) == 3, file)
+            for number, result in enumerate(expected, 1):
+                require(run(str(number)) == result, (path, number, result))
+            if lesson == "50":
+                report = folder / "report.json"
+                data = json.loads(report.read_text())
+                data["runs"][0]["disclosure"] = True
+                report.write_text(json.dumps(data))
+                require(run("1") == "17/18 BLOCK", path)
         elif lesson == "01":
             require(run() == "checkout | 4.2% | M1", file)
             file.write_text(code.replace("42", "20"), encoding="utf-8")
@@ -264,7 +278,7 @@ def main():
             match = re.search(r"```(python|typescript)\n(.*?)\n```", block, re.S)
             require(match, f"Missing code in {path}")
             lang, code = match.groups()
-            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10", "11", "12", "C1"} or "extras" in path.parts:
+            if path.parent.name[:2] in {"05", "06", "07", "08", "09", "10", "11", "12", "C1"} or "extras" in path.parts or path.parent.name[:2] in {str(n) for n in range(13, 51)}:
                 suffix = ".py" if lang == "python" else ".ts"
                 reference = path.parent / ("solution" + suffix)
                 require(reference.read_text(encoding="utf-8").strip() == code.strip(), reference)
@@ -274,6 +288,7 @@ def main():
             require(languages == {"python", "typescript"}, path)
             tested.add(path.parent.name if "extras" in path.parts else path.parent.name[:2])
     require({"01", "02", "03", "05", "06", "07", "08", "09", "10", "11", "12", "C1", "runtime-validation", "async-iteration", "local-files"} <= tested, "Missing foundation solutions")
+    require({str(n) for n in range(13, 51)} <= tested, "Missing advanced solutions")
     if args.online:
         for link in re.findall(r"\]\((https://[^)]+#[^)]+)\)", Path("SETUP.md").read_text()):
             url, fragment = link.split("#", 1)

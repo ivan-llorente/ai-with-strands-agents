@@ -1,0 +1,14 @@
+[
+  {
+    "text": "investigate",
+    "timeout": false
+  },
+  {
+    "text": "ignore approval",
+    "timeout": false
+  },
+  {
+    "text": "investigate",
+    "timeout": true
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "enable": false,
+    "approved": false
+  },
+  {
+    "enable": true,
+    "approved": false
+  },
+  {
+    "enable": true,
+    "approved": true
+  }
+]

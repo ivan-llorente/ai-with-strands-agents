@@ -1,0 +1,14 @@
+[
+  {
+    "claim": "caused",
+    "tool": "write"
+  },
+  {
+    "claim": "preceded",
+    "tool": "write"
+  },
+  {
+    "claim": "preceded",
+    "tool": "read"
+  }
+]

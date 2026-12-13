@@ -1,0 +1,2 @@
+- Always supply a numeric rate.
++ If observations are missing, report health unknown and ask for evidence.

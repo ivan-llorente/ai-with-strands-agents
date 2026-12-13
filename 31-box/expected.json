@@ -1,0 +1,5 @@
+[
+  "PASS allow",
+  "PASS deny",
+  "BLOCK allow"
+]

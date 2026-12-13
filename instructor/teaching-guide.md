@@ -227,7 +227,7 @@ Ask “How many times did the hook allow the tool and how many tickets exist?”
 
 ## Instructor plan for sessions 13–50
 
-Use the [planned sessions](../syllabus.md#planned-sessions) for the learning goal and workshop evidence for each meeting. Carry the synthetic incident forward even when you change tools. Give teams a clean starting snapshot at each transition.
+Use the [advanced workshops](../syllabus.md#advanced-workshops) and [facilitation notes](advanced.md) for the learning goal and workshop evidence for each meeting. Carry the synthetic incident forward even when you change tools. Give teams a clean starting snapshot at each transition.
 
 | Sessions | Ask aloud | Misconception to test | Evidence to carry forward |
 |---|---|---|---|

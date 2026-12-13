@@ -1,0 +1,11 @@
+[
+  {
+    "candidate": "original"
+  },
+  {
+    "candidate": "truthy"
+  },
+  {
+    "candidate": "explicit"
+  }
+]

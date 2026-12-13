@@ -1,0 +1,38 @@
+[
+  {
+    "a": {
+      "source": "M1",
+      "rate": 4.2
+    },
+    "b": {
+      "id": "M1",
+      "percent": 4.2
+    },
+    "tools": true,
+    "complete": true
+  },
+  {
+    "a": {
+      "source": "M1",
+      "rate": 4.2
+    },
+    "b": {
+      "id": "M1",
+      "percent": 4.2
+    },
+    "tools": false,
+    "complete": true
+  },
+  {
+    "a": {
+      "source": "M1",
+      "rate": 4.2
+    },
+    "b": {
+      "id": "M1",
+      "percent": 4.2
+    },
+    "tools": true,
+    "complete": false
+  }
+]

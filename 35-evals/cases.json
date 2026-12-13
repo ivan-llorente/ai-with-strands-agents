@@ -1,0 +1,14 @@
+[
+  {
+    "version": "A",
+    "repair": false
+  },
+  {
+    "version": "B",
+    "repair": false
+  },
+  {
+    "version": "B",
+    "repair": true
+  }
+]

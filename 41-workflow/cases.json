@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "R1",
+    "online": true
+  },
+  {
+    "rule": "R0",
+    "online": true
+  },
+  {
+    "rule": "R1",
+    "online": false
+  }
+]

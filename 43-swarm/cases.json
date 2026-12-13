@@ -1,0 +1,14 @@
+[
+  {
+    "delegate": false,
+    "limit": 2
+  },
+  {
+    "delegate": true,
+    "limit": 2
+  },
+  {
+    "delegate": true,
+    "limit": 1
+  }
+]

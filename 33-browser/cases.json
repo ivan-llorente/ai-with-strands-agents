@@ -1,0 +1,20 @@
+[
+  {
+    "service": "payments",
+    "label": "0.0%",
+    "errors": null,
+    "requests": null
+  },
+  {
+    "service": "inventory",
+    "label": "0.0%",
+    "errors": 0,
+    "requests": 500
+  },
+  {
+    "service": "checkout",
+    "label": "4.2%",
+    "errors": 42,
+    "requests": 1000
+  }
+]

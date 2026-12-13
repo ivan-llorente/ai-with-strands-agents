@@ -1,0 +1,20 @@
+[
+  {
+    "role": "viewer",
+    "action": "read",
+    "resource": "checkout",
+    "approved": false
+  },
+  {
+    "role": "viewer",
+    "action": "create",
+    "resource": "checkout",
+    "approved": true
+  },
+  {
+    "role": "lead",
+    "action": "create",
+    "resource": "checkout",
+    "approved": true
+  }
+]

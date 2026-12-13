@@ -1,4 +1,4 @@
-# Workshop setup · Sessions 05–12
+# Workshop setup · Sessions 05–50
 
 Use the [lesson 01 runtime](01-first-program/README.md) and open a terminal at the repository root. Download the dependencies once. Every default exercise then works offline. The provider fixtures are synthetic and never send a prompt to AWS.
 
@@ -76,3 +76,13 @@ aws sts get-caller-identity
 ## Sessions 11 and 12
 
 Keep the existing dependencies. Lesson 11 reads a local JSON fixture. For lesson 12 use two terminals, curl and an available localhost port 8080. Docker is optional. Only the [AWS extension](12-runtime/aws.md) needs a training account, AWS CLI v2 and an ARM64-capable Docker builder.
+
+## Advanced workshops
+
+For sessions 13–50 use Python 3.12 or Node.js 24 from lesson 01. Work from the repository root. Choose one installation path.
+
+- With uv, run `uv pip install -r requirements-advanced.txt`. Activate the environment or substitute `uv run --no-project python` for `python`.
+- With the activated standard environment, run `python -m pip install -r requirements-advanced.txt`.
+- With Node.js, run `npm ci`. Node runs the supplied TypeScript directly.
+
+The advanced packages include native components. The reference environment is Linux. If a binary is unavailable for your platform, use a supported Linux development environment. The local exercises require no AWS account. Use only a dedicated training account for live extensions. Check region availability, permissions, pricing and cleanup before creating resources.

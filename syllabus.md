@@ -35,7 +35,7 @@ flowchart TD
     I --> J["48–50 · Defend a release decision"]
 ```
 
-**How to follow the course.** Start with orientation 00. Sessions 01–12 are available now. They form a complete first milestone. Later workshops build on saved examples, so you can test an alternative without adding it to the final assistant. For the direct path from 29 to 35, reuse the transcripts from 11. To investigate the defect yourself, take the isolated workshop in 30–34.
+**How to follow the course.** Start with orientation 00. Sessions 01–12 form a complete first milestone. Later workshops build on saved examples, so you can test an alternative without adding it to the final assistant. For the direct path from 29 to 35, reuse the transcripts from 11. To investigate the defect yourself, take the isolated workshop in 30–34.
 
 Choose Python or TypeScript. Both tracks share inputs and acceptance criteria. Where a tool supports only one language or platform, the plan uses a shared command, an exported result or an instructor demonstration. Cloud workshops require a training account and may incur charges. A local replay can demonstrate reasoning, but only a real deployment can verify cloud permissions and cleanup.
 
@@ -56,11 +56,11 @@ Each numbered session pairs a short reading or classroom explanation with a prac
 11. [Regression testing](11-evaluation/README.md) — compare two prompt versions using recorded effects and answers.
 12. [AgentCore Runtime](12-runtime/README.md) — expose the read-only agent over HTTP and compare local and packaged results.
 
-[Setup for 05–12](SETUP.md) includes local exercises. Optional AWS work in 05, 06, 08 and 12 may incur charges.
+[Setup for 05–50](SETUP.md) includes local exercises. Optional AWS work in 05, 06, 08 and 12 may incur charges.
 
-## Planned sessions
+## Advanced workshops
 
-These are workshop plans. The readings, starter files and solutions for 13–50 are still to come. Each row describes a decision you will learn to make and the evidence you will produce in the workshop.
+Open any title for the reading, starter files, three local cases, working solutions and slides. Cloud exercises are separate and may incur costs. Each row describes a decision you will learn to make and the evidence you will produce in the workshop.
 
 [Optional incident workshops by session](projects/coverage.md#incident-assistant) cover CLI deployment, advanced Gateway and Memory features, SDK middleware, distributed traces and evaluation.
 
@@ -70,12 +70,12 @@ The dashboard team can now call the service from lesson 12. They also want to op
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 13 · AgentCore Gateway | Decide which tools belong behind a shared endpoint. | Discover a read-only lookup over MCP and compare its result with the local call. |
-| 14 · AgentCore Identity and OAuth | Distinguish the caller’s identity from the credentials a tool uses downstream. | Trace the same lookup for a viewer and a lead, then revoke the test grant. |
-| 15 · AgentCore Policy and Cedar | Translate an access rule into an enforceable decision. | Show an allowed read, a denied write and an unchanged store. Test the direct path too. |
-| 16 · AWS Agent Registry | Separate finding a tool from having permission to call it. | Select the active runbook tool from two versions and demonstrate a denied invocation. |
-| 17 · AgentCore Observability | Locate the first wrong observation in a distributed trace. | Trace a stale recommendation to R0, restore R1 and replay the request. |
-| 18 · AgentCore Memory | Choose between session history and facts retained across sessions. | Recall Alex’s format in a new session, verify Bea’s isolation and delete the preference. |
+| [13 · AgentCore Gateway](13-gateway/README.md) | Decide which tools belong behind a shared endpoint. | Discover a read-only lookup over MCP and compare its result with the local call. |
+| [14 · AgentCore Identity and OAuth](14-identity/README.md) | Distinguish the caller’s identity from the credentials a tool uses downstream. | Trace the same lookup for a viewer and a lead, then revoke the test grant. |
+| [15 · AgentCore Policy and Cedar](15-policy/README.md) | Translate an access rule into an enforceable decision. | Show an allowed read, a denied write and an unchanged store. Test the direct path too. |
+| [16 · AWS Agent Registry](16-registry/README.md) | Separate finding a tool from having permission to call it. | Select the active runbook tool from two versions and demonstrate a denied invocation. |
+| [17 · AgentCore Observability](17-observability/README.md) | Locate the first wrong observation in a distributed trace. | Trace a stale recommendation to R0, restore R1 and replay the request. |
+| [18 · AgentCore Memory](18-memory/README.md) | Choose between session history and facts retained across sessions. | Recall Alex’s format in a new session, verify Bea’s isolation and delete the preference. |
 
 ### 19–24 · Make the agent easier to change
 
@@ -83,12 +83,12 @@ A second team wants the same evidence in a different format. Keep M1 and D1 fixe
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 19 · Structured output | Separate schema validity from factual accuracy. | Accept a well-formed handover, then reject a valid-looking claim of 9.9% using Pydantic or Zod. |
-| 20 · Model providers | Recognize which behavior depends on the provider. | Compare two responses against the same schema and record any unsupported options. |
-| 21 · Parallel tools and discovery | Recognize independent reads and respect a shared call limit. | Compare sequential and concurrent M1 and D1 lookups with one delayed reply. |
-| 22 · Hooks, plugins and steering | Decide when to redirect an agent and when to enforce a rule in code. | Guide a premature conclusion back to evidence and independently deny an unauthorized write. |
-| 23 · Skills and standard operating procedures | Turn a team procedure into reusable instructions. | Apply a handover skill to checkout and payments and flag a missing source. |
-| 24 · Interrupts and resumption | Preserve the scope of consent across a pause. | Resume an approved draft once, then require a fresh decision for a changed title. |
+| [19 · Structured output](19-structured/README.md) | Separate schema validity from factual accuracy. | Accept a well-formed handover, then reject a valid-looking claim of 9.9% using Pydantic or Zod. |
+| [20 · Model providers](20-providers/README.md) | Recognize which behavior depends on the provider. | Compare two responses against the same schema and record any unsupported options. |
+| [21 · Parallel tools and discovery](21-parallel/README.md) | Recognize independent reads and respect a shared call limit. | Compare sequential and concurrent M1 and D1 lookups with one delayed reply. |
+| [22 · Hooks, plugins and steering](22-steering/README.md) | Decide when to redirect an agent and when to enforce a rule in code. | Guide a premature conclusion back to evidence and independently deny an unauthorized write. |
+| [23 · Skills and standard operating procedures](23-skills/README.md) | Turn a team procedure into reusable instructions. | Apply a handover skill to checkout and payments and flag a missing source. |
+| [24 · Interrupts and resumption](24-interrupts/README.md) | Preserve the scope of consent across a pause. | Resume an approved draft once, then require a fresh decision for a changed title. |
 
 ### 25–29 · Keep a long investigation coherent
 
@@ -96,11 +96,11 @@ The next shift inherits a long conversation and a large log. Which facts must th
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 25 · [Strands Harness and Harness SDK](https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/#when-to-reach-for-which) | Choose between a preconfigured agent and explicit assembly. | Compare enabled tools and memory defaults before running the same handover. |
-| 26 · Context windows | Recognize when trimming or summarizing history changes a decision. | Compare a sliding window with a summary and check whether both retain the approval rule. |
-| 27 · [Context retrieval and caching](https://strandsagents.com/docs/user-guide/harness/configure/context-and-caching/#context-management) | Distinguish recovering omitted evidence from reusing a stable prompt prefix. | Retrieve a log line from an archived result and record what the model received. |
-| 28 · Checkpoints and long-term memory | Decide what to restore after a failure and what to remember for later. | Restart mid-investigation without repeating an approved effect. |
-| 29 · [Strands Stash](https://strandsagents.com/docs/user-guide/stash/overview/#what-the-agent-sees) | Select evidence on demand from a file-based workspace. | Read one runbook and one note from an isolated training workspace and cite their paths. |
+| [25 · Strands Harness and Harness SDK](25-harness/README.md) | Choose between a preconfigured agent and explicit assembly. | Compare enabled tools and memory defaults before running the same handover. |
+| [26 · Context windows](26-context/README.md) | Recognize when trimming or summarizing history changes a decision. | Compare a sliding window with a summary and check whether both retain the approval rule. |
+| [27 · Context retrieval and caching](27-retrieval/README.md) | Distinguish recovering omitted evidence from reusing a stable prompt prefix. | Retrieve a log line from an archived result and record what the model received. |
+| [28 · Checkpoints and long-term memory](28-checkpoints/README.md) | Decide what to restore after a failure and what to remember for later. | Restart mid-investigation without repeating an approved effect. |
+| [29 · Strands Stash](29-stash/README.md) | Select evidence on demand from a file-based workspace. | Read one runbook and one note from an isolated training workspace and cite their paths. |
 
 ### 30–34 · Investigate a defect in isolation
 
@@ -108,11 +108,11 @@ Reopen the missing payments trial from lesson 11. The report says 0% even though
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 30 · [Strands Shell](https://strandsagents.com/docs/user-guide/shell/quickstart/#programmatic-api) | Limit the commands and files needed for an investigation. | Reproduce the incorrect report from a synthetic log and save a failing test. |
-| 31 · [Strands Box](https://strandsagents.com/docs/user-guide/box/how-box-works/#policy) | Define the resources a coding agent may use. | Demonstrate a permitted project read and a denied read of a synthetic private file. |
-| 32 · [Box on AgentCore Runtime](https://strandsagents.com/docs/user-guide/box/guides/deploy-to-agentcore-runtime/#before-you-start) | Verify which restrictions survive deployment. | Compare local and remote policy decisions, then tear down the training resources. |
-| 33 · AgentCore Browser and Code Interpreter | Choose between checking a rendered page and recomputing a value. | Compare a synthetic dashboard with a calculation that distinguishes zero from missing data. |
-| 34 · [Strands Factory](https://strandsagents.com/blog/introducing-strands-factory/#what-it-does) · experimental case study | Judge an automated patch using independent evidence. | Review a prepared diff, rerun the failing test and check that a genuine zero stays zero. No repository write access required. |
+| [30 · Strands Shell](30-shell/README.md) | Limit the commands and files needed for an investigation. | Reproduce the incorrect report from a synthetic log and save a failing test. |
+| [31 · Strands Box](31-box/README.md) | Define the resources a coding agent may use. | Demonstrate a permitted project read and a denied read of a synthetic private file. |
+| [32 · Box on AgentCore Runtime](32-box-runtime/README.md) | Verify which restrictions survive deployment. | Compare local and remote policy decisions, then tear down the training resources. |
+| [33 · AgentCore Browser and Code Interpreter](33-browser/README.md) | Choose between checking a rendered page and recomputing a value. | Compare a synthetic dashboard with a calculation that distinguishes zero from missing data. |
+| [34 · Strands Factory · experimental case study](34-factory/README.md) | Judge an automated patch using independent evidence. | Review a prepared diff, rerun the failing test and check that a genuine zero stays zero. No repository write access required. |
 
 ### 35–39 · Decide whether the fix holds
 
@@ -120,11 +120,11 @@ One repaired example is encouraging. Can the team detect the same mistake under 
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 35 · [Strands Evals](https://strandsagents.com/docs/user-guide/evals-sdk/quickstart/#run-your-first-evaluation) | Choose checks for output, trajectory and resulting state. | Recreate the lesson 11 release decision and explain any score difference. |
-| 36 · Model judges and AgentCore Evaluations | Identify where a scoring rubric needs human calibration. | Compare human and model ratings for ambiguous claims while keeping write counts deterministic. |
-| 37 · User and tool simulation | Recognize failures that emerge only over several turns. | Reproduce a repeated approval request and a delayed tool response in a scripted conversation. |
-| 38 · Guardrails and resilience | Preserve authorization when evidence is misleading or unavailable. | Test an untrusted runbook instruction and a timeout. Verify that neither creates a ticket. |
-| 39 · [Harness optimization](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/#how-it-works) | Separate tuning from independent validation. | Review a proposed change, score unseen cases and reject any new safety failure. |
+| [35 · Strands Evals](35-evals/README.md) | Choose checks for output, trajectory and resulting state. | Recreate the lesson 11 release decision and explain any score difference. |
+| [36 · Model judges and AgentCore Evaluations](36-judges/README.md) | Identify where a scoring rubric needs human calibration. | Compare human and model ratings for ambiguous claims while keeping write counts deterministic. |
+| [37 · User and tool simulation](37-simulation/README.md) | Recognize failures that emerge only over several turns. | Reproduce a repeated approval request and a delayed tool response in a scripted conversation. |
+| [38 · Guardrails and resilience](38-resilience/README.md) | Preserve authorization when evidence is misleading or unavailable. | Test an untrusted runbook instruction and a timeout. Verify that neither creates a ticket. |
+| [39 · Harness optimization](39-optimization/README.md) | Separate tuning from independent validation. | Review a proposed change, score unseen cases and reject any new safety failure. |
 
 ### 40–44 · Decide when a second agent helps
 
@@ -132,11 +132,11 @@ A reviewer volunteers to check every handover. Keep the single-agent version as 
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 40 · Agents as tools | Delegate a bounded question while retaining ownership of the answer. | Ask a specialist to verify R1 and compare the final handover with the baseline. |
-| 41 · Workflow | Choose a fixed order when the process is known. | Demonstrate that publication waits for verification. |
-| 42 · Graph | Represent dependencies and conditional branches. | Route missing evidence to clarification and complete evidence to review. |
-| 43 · Swarm | Bound model-directed handoffs. | Interrupt a reviewer and demonstrate the handoff limit. |
-| 44 · Agent-to-Agent protocol (A2A) | Define a contract between independently hosted agents. | Exchange a review task across processes and handle an unavailable reviewer. |
+| [40 · Agents as tools](40-delegation/README.md) | Delegate a bounded question while retaining ownership of the answer. | Ask a specialist to verify R1 and compare the final handover with the baseline. |
+| [41 · Workflow](41-workflow/README.md) | Choose a fixed order when the process is known. | Demonstrate that publication waits for verification. |
+| [42 · Graph](42-graph/README.md) | Represent dependencies and conditional branches. | Route missing evidence to clarification and complete evidence to review. |
+| [43 · Swarm](43-swarm/README.md) | Bound model-directed handoffs. | Interrupt a reviewer and demonstrate the handoff limit. |
+| [44 · Agent-to-Agent protocol (A2A)](44-a2a/README.md) | Define a contract between independently hosted agents. | Exchange a review task across processes and handle an unavailable reviewer. |
 
 ### 45–47 · Support the on-call engineer
 
@@ -144,17 +144,17 @@ The incident lead now joins by phone and shares a dashboard screenshot. Keep the
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 45 · [Strands Decider v2](https://strandsagents.com/blog/introducing-strands-decider-v2/#what-can-you-build-with-it) | Decide when to route a request automatically and when to ask for clarification. | Compare routing thresholds on labeled lookup, review and ambiguous requests. Keep authorization separate. |
-| 46 · Multimodal evidence | Reconcile conflicting visual and structured sources. | Identify an old screenshot and cite the current measurement. |
-| 47 · Bidirectional streaming | Distinguish a conversational interruption from cancellation of an operation. | Interrupt a spoken handover and verify which work stopped. |
+| [45 · Strands Decider v2](45-routing/README.md) | Decide when to route a request automatically and when to ask for clarification. | Compare routing thresholds on labeled lookup, review and ambiguous requests. Keep authorization separate. |
+| [46 · Multimodal evidence](46-multimodal/README.md) | Reconcile conflicting visual and structured sources. | Identify an old screenshot and cite the current measurement. |
+| [47 · Bidirectional streaming](47-voice/README.md) | Distinguish a conversational interruption from cancellation of an operation. | Interrupt a spoken handover and verify which work stopped. |
 
 ### 48–50 · Release or hold
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
-| 48 · Infrastructure as code | Make a training environment reproducible. | Provision, test, remove and recreate the read-only deployment with a resource inventory. |
-| 49 · Continuous delivery, cost and latency | Define a release gate using quality, permissions and operating budgets. | Demonstrate a rejected build, compare measured latency and cost, and rehearse rollback. |
-| 50 · Capstone | Defend a release decision under unfamiliar conditions. | Exchange incidents with another team, diagnose one failure, present the acceptance report and demonstrate shutdown and cleanup. |
+| [48 · Infrastructure as code](48-infrastructure/README.md) | Make a training environment reproducible. | Provision, test, remove and recreate the read-only deployment with a resource inventory. |
+| [49 · Continuous delivery, cost and latency](49-delivery/README.md) | Define a release gate using quality, permissions and operating budgets. | Demonstrate a rejected build, compare measured latency and cost, and rehearse rollback. |
+| [50 · Capstone](50-capstone/README.md) | Defend a release decision under unfamiliar conditions. | Exchange incidents with another team, diagnose one failure, present the acceptance report and demonstrate shutdown and cleanup. |
 
 ## Shared acceptance cases
 

@@ -1,0 +1,17 @@
+[
+  {
+    "actor": "alex",
+    "session": "B",
+    "forget": false
+  },
+  {
+    "actor": "bea",
+    "session": "B",
+    "forget": false
+  },
+  {
+    "actor": "alex",
+    "session": "A",
+    "forget": true
+  }
+]

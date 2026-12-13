@@ -1,0 +1,19 @@
+[
+  {
+    "op": "A",
+    "ledger": {
+      "A": "T-1"
+    },
+    "approved": true
+  },
+  {
+    "op": "A",
+    "ledger": {},
+    "approved": true
+  },
+  {
+    "op": "A",
+    "ledger": null,
+    "approved": true
+  }
+]

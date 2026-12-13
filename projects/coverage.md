@@ -2,7 +2,7 @@
 
 [Course home](../README.md) · [Syllabus](../syllabus.md) · [Platform project](enterprise-platform/README.md)
 
-**Planning map.** Published starting points are [incident lessons 00–12](../README.md) and [chat workshop C1](support-chat/C1-retrieval/README.md). The additions below are planned. Use each numbered lesson for its original learning goal. Offer the extensions as follow-up workshops when a group needs more depth. A link identifies the official section to inspect before designing the exercise.
+**Planning map.** Published starting points are [incident lessons 00–50](../README.md) and [chat workshop C1](support-chat/C1-retrieval/README.md). Items beyond the exercises in each lesson are optional extension plans. Use each numbered lesson for its original learning goal. Offer the extensions as follow-up workshops when a group needs more depth. A link identifies the official section to inspect before designing the exercise.
 
 ## Incident assistant
 

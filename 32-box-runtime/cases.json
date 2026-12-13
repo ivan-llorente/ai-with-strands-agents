@@ -1,0 +1,35 @@
+[
+  {
+    "local": [
+      true,
+      false
+    ],
+    "remote": [
+      true,
+      false
+    ],
+    "removed": true
+  },
+  {
+    "local": [
+      true,
+      false
+    ],
+    "remote": [
+      true,
+      true
+    ],
+    "removed": true
+  },
+  {
+    "local": [
+      true,
+      true
+    ],
+    "remote": [
+      true,
+      true
+    ],
+    "removed": false
+  }
+]

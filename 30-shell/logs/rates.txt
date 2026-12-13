@@ -1,0 +1,2 @@
+inventory 0
+checkout 4.2

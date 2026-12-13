@@ -20,6 +20,44 @@ DECKS = [
     ("10-approval", "Human approval"),
     ("11-evaluation", "Regression testing"),
     ("12-runtime", "AgentCore Runtime"),
+    ("13-gateway", "AgentCore Gateway"),
+    ("14-identity", "AgentCore Identity and OAuth"),
+    ("15-policy", "AgentCore Policy and Cedar"),
+    ("16-registry", "AWS Agent Registry"),
+    ("17-observability", "AgentCore Observability"),
+    ("18-memory", "AgentCore Memory"),
+    ("19-structured", "Structured output"),
+    ("20-providers", "Model providers"),
+    ("21-parallel", "Parallel tools and discovery"),
+    ("22-steering", "Hooks, plugins and steering"),
+    ("23-skills", "Skills and standard operating procedures"),
+    ("24-interrupts", "Interrupts and resumption"),
+    ("25-harness", "Strands Harness and Harness SDK"),
+    ("26-context", "Context windows"),
+    ("27-retrieval", "Context retrieval and caching"),
+    ("28-checkpoints", "Checkpoints and long-term memory"),
+    ("29-stash", "Strands Stash"),
+    ("30-shell", "Strands Shell"),
+    ("31-box", "Strands Box"),
+    ("32-box-runtime", "Box on AgentCore Runtime"),
+    ("33-browser", "AgentCore Browser and Code Interpreter"),
+    ("34-factory", "Strands Factory · experimental case study"),
+    ("35-evals", "Strands Evals"),
+    ("36-judges", "Model judges and AgentCore Evaluations"),
+    ("37-simulation", "User and tool simulation"),
+    ("38-resilience", "Guardrails and resilience"),
+    ("39-optimization", "Harness optimization"),
+    ("40-delegation", "Agents as tools"),
+    ("41-workflow", "Workflow"),
+    ("42-graph", "Graph"),
+    ("43-swarm", "Swarm"),
+    ("44-a2a", "Agent-to-Agent protocol (A2A)"),
+    ("45-routing", "Strands Decider v2"),
+    ("46-multimodal", "Multimodal evidence"),
+    ("47-voice", "Bidirectional streaming"),
+    ("48-infrastructure", "Infrastructure as code"),
+    ("49-delivery", "Continuous delivery, cost and latency"),
+    ("50-capstone", "Capstone"),
     ("extras/runtime-validation", "Zod and Pydantic"),
     ("extras/async-iteration", "Async iteration"),
     ("extras/local-files", "Local files"),
@@ -46,7 +84,7 @@ def render(page, index, location, topic):
         layout = "cover" if i == 0 else "end" if i == len(blocks)-1 else ""
         side = f"<aside><small>{kind}</small>{number}</aside>" if not i else ""
         html += f"""
-        <section class="{layout}" style="--accent:{COLORS[index % len(COLORS)]}">
+        <section class="{layout}" style="--accent:{COLORS[(index - 38 if extra or location.startswith("projects/") else index) % len(COLORS)]}">
           <header><span>{topic}</span><span>{kind} {number if i else 'series'}</span></header>
           {side}<main>{MD.render(block)}</main>
           <footer>Strands Agents &amp; Amazon Bedrock AgentCore

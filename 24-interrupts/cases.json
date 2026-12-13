@@ -1,0 +1,17 @@
+[
+  {
+    "id": "A1",
+    "title": "Investigate",
+    "yes": true
+  },
+  {
+    "id": "A1",
+    "title": "Rollback",
+    "yes": true
+  },
+  {
+    "id": "B1",
+    "title": "Investigate",
+    "yes": true
+  }
+]

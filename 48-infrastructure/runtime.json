@@ -1,0 +1,19 @@
+{
+  "Parameters": {
+    "Image": {"Type": "String"},
+    "Role": {"Type": "String"},
+    "Name": {"Type": "String"}
+  },
+  "Resources": {
+    "Assistant": {
+      "Type": "AWS::BedrockAgentCore::Runtime",
+      "Properties": {
+        "AgentRuntimeName": {"Ref": "Name"},
+        "AgentRuntimeArtifact": {"ContainerConfiguration": {"ContainerUri": {"Ref": "Image"}}},
+        "RoleArn": {"Ref": "Role"},
+        "NetworkConfiguration": {"NetworkMode": "PUBLIC"}
+      }
+    }
+  },
+  "Outputs": {"RuntimeArn": {"Value": {"Fn::GetAtt": ["Assistant","AgentRuntimeArn"]}}}
+}

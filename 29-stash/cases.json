@@ -1,0 +1,14 @@
+[
+  {
+    "actor": "alex",
+    "rule": "R1"
+  },
+  {
+    "actor": "bea",
+    "rule": "R1"
+  },
+  {
+    "actor": "alex",
+    "rule": "R0"
+  }
+]

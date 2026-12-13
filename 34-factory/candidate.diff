@@ -1,0 +1,10 @@
+--- a/report.py
++++ b/report.py
+@@ -1 +1 @@
+-return value or 0
++return value or "unknown"
+--- a/report.ts
++++ b/report.ts
+@@ -1 +1 @@
+-return value || 0
++return value || "unknown"

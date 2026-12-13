@@ -1,0 +1,22 @@
+[
+  {
+    "events": [
+      "yes",
+      "yes",
+      "ack"
+    ]
+  },
+  {
+    "events": [
+      "yes",
+      "timeout",
+      "yes"
+    ]
+  },
+  {
+    "events": [
+      "ack",
+      "no"
+    ]
+  }
+]

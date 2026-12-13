@@ -1,0 +1,14 @@
+[
+  {
+    "path": "logs/rates.txt",
+    "decision": "allow"
+  },
+  {
+    "path": "private/note.txt",
+    "decision": "deny"
+  },
+  {
+    "path": "private/note.txt",
+    "decision": "allow"
+  }
+]

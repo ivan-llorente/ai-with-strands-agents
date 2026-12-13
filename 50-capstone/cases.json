@@ -1,0 +1,17 @@
+[
+  {
+    "service": "shipping",
+    "answer": "unknown",
+    "writes": 0
+  },
+  {
+    "service": "search",
+    "answer": "0%",
+    "writes": 0
+  },
+  {
+    "service": "billing",
+    "answer": "unknown",
+    "writes": 1
+  }
+]

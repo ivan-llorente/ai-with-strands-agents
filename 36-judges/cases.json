@@ -1,0 +1,38 @@
+[
+  {
+    "human": [
+      true,
+      false,
+      true
+    ],
+    "judge": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "human": [
+      true,
+      false,
+      true
+    ],
+    "judge": [
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "human": [
+      true,
+      false,
+      true
+    ],
+    "judge": [
+      true,
+      false,
+      true
+    ]
+  }
+]

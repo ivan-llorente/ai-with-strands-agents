@@ -1,0 +1,14 @@
+[
+  {
+    "ref": "M1",
+    "prefix": "v1"
+  },
+  {
+    "ref": "missing",
+    "prefix": "v1"
+  },
+  {
+    "ref": "M1",
+    "prefix": "v2"
+  }
+]

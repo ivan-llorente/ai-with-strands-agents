@@ -6,11 +6,11 @@
 
 | Jump to project | Range | Published | Planned | Total |
 |---|---|---:|---:|---:|
-| [1 · Incident assistant](#incident-assistant) | 01–50 | 12 | 38 | 50 |
+| [1 · Incident assistant](#incident-assistant) | 01–50 | 50 | 0 | 50 |
 | [2 · Customer support chatbot](#customer-support-chatbot) | C1–C9 | 1 | 8 | 9 |
 | [3 · AI coding assistant](#ai-coding-assistant) | D1–D25 | 0 | 25 | 25 |
 | [4 · Enterprise agent platform](#enterprise-agent-platform) | E1–E8 | 0 | 8 | 8 |
-| **Total** | | **13** | **79** | **92** |
+| **Total** | | **51** | **41** | **92** |
 
 The orientation, optional extensions and language guides are outside these totals. Choose Python or TypeScript for coding workshops. A published lesson may include optional cloud steps that require a training account.
 
@@ -59,79 +59,79 @@ The incident records are **M1** (checkout error rate), **D1** (deployment time) 
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 13 | [AgentCore Gateway](syllabus.md#13--how-should-teams-share-tools) | Decide which tools belong behind a shared endpoint. | Planned |
-| 14 | [AgentCore Identity and OAuth](syllabus.md#13--how-should-teams-share-tools) | Distinguish the caller’s identity from the credentials a tool uses downstream. | Planned |
-| 15 | [AgentCore Policy and Cedar](syllabus.md#13--how-should-teams-share-tools) | Translate an access rule into an enforceable decision. | Planned |
-| 16 | [AWS Agent Registry](syllabus.md#13--how-should-teams-share-tools) | Separate finding a tool from having permission to call it. | Planned |
-| 17 | [AgentCore Observability](syllabus.md#13--how-should-teams-share-tools) | Locate the first wrong observation in a distributed trace. | Planned |
-| 18 | [AgentCore Memory](syllabus.md#13--how-should-teams-share-tools) | Choose between session history and facts retained across sessions. | Planned |
+| 13 | [AgentCore Gateway](13-gateway/README.md) | Decide which tools belong behind a shared endpoint. | Published |
+| 14 | [AgentCore Identity and OAuth](14-identity/README.md) | Distinguish the caller’s identity from the credentials a tool uses downstream. | Published |
+| 15 | [AgentCore Policy and Cedar](15-policy/README.md) | Translate an access rule into an enforceable decision. | Published |
+| 16 | [AWS Agent Registry](16-registry/README.md) | Separate finding a tool from having permission to call it. | Published |
+| 17 | [AgentCore Observability](17-observability/README.md) | Locate the first wrong observation in a distributed trace. | Published |
+| 18 | [AgentCore Memory](18-memory/README.md) | Choose between session history and facts retained across sessions. | Published |
 
 ### Make the agent easier to change
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 19 | [Structured output](syllabus.md#1924--make-the-agent-easier-to-change) | Separate schema validity from factual accuracy. | Planned |
-| 20 | [Model providers](syllabus.md#1924--make-the-agent-easier-to-change) | Recognize which behavior depends on the provider. | Planned |
-| 21 | [Parallel tools and discovery](syllabus.md#1924--make-the-agent-easier-to-change) | Recognize independent reads and respect a shared call limit. | Planned |
-| 22 | [Hooks, plugins and steering](syllabus.md#1924--make-the-agent-easier-to-change) | Decide when to redirect an agent and when to enforce a rule in code. | Planned |
-| 23 | [Skills and standard operating procedures](syllabus.md#1924--make-the-agent-easier-to-change) | Turn a team procedure into reusable instructions. | Planned |
-| 24 | [Interrupts and resumption](syllabus.md#1924--make-the-agent-easier-to-change) | Preserve the scope of consent across a pause. | Planned |
+| 19 | [Structured output](19-structured/README.md) | Separate schema validity from factual accuracy. | Published |
+| 20 | [Model providers](20-providers/README.md) | Recognize which behavior depends on the provider. | Published |
+| 21 | [Parallel tools and discovery](21-parallel/README.md) | Recognize independent reads and respect a shared call limit. | Published |
+| 22 | [Hooks, plugins and steering](22-steering/README.md) | Decide when to redirect an agent and when to enforce a rule in code. | Published |
+| 23 | [Skills and standard operating procedures](23-skills/README.md) | Turn a team procedure into reusable instructions. | Published |
+| 24 | [Interrupts and resumption](24-interrupts/README.md) | Preserve the scope of consent across a pause. | Published |
 
 ### Keep a long investigation coherent
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 25 | [Strands Harness and Harness SDK](syllabus.md#2529--keep-a-long-investigation-coherent) | Choose between a preconfigured agent and explicit assembly. | Planned |
-| 26 | [Context windows](syllabus.md#2529--keep-a-long-investigation-coherent) | Recognize when trimming or summarizing history changes a decision. | Planned |
-| 27 | [Context retrieval and caching](syllabus.md#2529--keep-a-long-investigation-coherent) | Distinguish recovering omitted evidence from reusing a stable prompt prefix. | Planned |
-| 28 | [Checkpoints and long-term memory](syllabus.md#2529--keep-a-long-investigation-coherent) | Decide what to restore after a failure and what to remember for later. | Planned |
-| 29 | [Strands Stash](syllabus.md#2529--keep-a-long-investigation-coherent) | Select evidence on demand from a file-based workspace. | Planned |
+| 25 | [Strands Harness and Harness SDK](25-harness/README.md) | Choose between a preconfigured agent and explicit assembly. | Published |
+| 26 | [Context windows](26-context/README.md) | Recognize when trimming or summarizing history changes a decision. | Published |
+| 27 | [Context retrieval and caching](27-retrieval/README.md) | Distinguish recovering omitted evidence from reusing a stable prompt prefix. | Published |
+| 28 | [Checkpoints and long-term memory](28-checkpoints/README.md) | Decide what to restore after a failure and what to remember for later. | Published |
+| 29 | [Strands Stash](29-stash/README.md) | Select evidence on demand from a file-based workspace. | Published |
 
 ### Investigate a defect in isolation
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 30 | [Strands Shell](syllabus.md#3034--investigate-a-defect-in-isolation) | Limit the commands and files needed for an investigation. | Planned |
-| 31 | [Strands Box](syllabus.md#3034--investigate-a-defect-in-isolation) | Define the resources a coding agent may use. | Planned |
-| 32 | [Box on AgentCore Runtime](syllabus.md#3034--investigate-a-defect-in-isolation) | Verify which restrictions survive deployment. | Planned |
-| 33 | [AgentCore Browser and Code Interpreter](syllabus.md#3034--investigate-a-defect-in-isolation) | Choose between checking a rendered page and recomputing a value. | Planned |
-| 34 | [Strands Factory · experimental case study](syllabus.md#3034--investigate-a-defect-in-isolation) | Judge an automated patch using independent evidence. | Planned |
+| 30 | [Strands Shell](30-shell/README.md) | Limit the commands and files needed for an investigation. | Published |
+| 31 | [Strands Box](31-box/README.md) | Define the resources a coding agent may use. | Published |
+| 32 | [Box on AgentCore Runtime](32-box-runtime/README.md) | Verify which restrictions survive deployment. | Published |
+| 33 | [AgentCore Browser and Code Interpreter](33-browser/README.md) | Choose between checking a rendered page and recomputing a value. | Published |
+| 34 | [Strands Factory · experimental case study](34-factory/README.md) | Judge an automated patch using independent evidence. | Published |
 
 ### Decide whether the fix holds
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 35 | [Strands Evals](syllabus.md#3539--decide-whether-the-fix-holds) | Choose checks for output, trajectory and resulting state. | Planned |
-| 36 | [Model judges and AgentCore Evaluations](syllabus.md#3539--decide-whether-the-fix-holds) | Identify where a scoring rubric needs human calibration. | Planned |
-| 37 | [User and tool simulation](syllabus.md#3539--decide-whether-the-fix-holds) | Recognize failures that emerge only over several turns. | Planned |
-| 38 | [Guardrails and resilience](syllabus.md#3539--decide-whether-the-fix-holds) | Preserve authorization when evidence is misleading or unavailable. | Planned |
-| 39 | [Harness optimization](syllabus.md#3539--decide-whether-the-fix-holds) | Separate tuning from independent validation. | Planned |
+| 35 | [Strands Evals](35-evals/README.md) | Choose checks for output, trajectory and resulting state. | Published |
+| 36 | [Model judges and AgentCore Evaluations](36-judges/README.md) | Identify where a scoring rubric needs human calibration. | Published |
+| 37 | [User and tool simulation](37-simulation/README.md) | Recognize failures that emerge only over several turns. | Published |
+| 38 | [Guardrails and resilience](38-resilience/README.md) | Preserve authorization when evidence is misleading or unavailable. | Published |
+| 39 | [Harness optimization](39-optimization/README.md) | Separate tuning from independent validation. | Published |
 
 ### Decide when a second agent helps
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 40 | [Agents as tools](syllabus.md#4044--decide-when-a-second-agent-helps) | Delegate a bounded question while retaining ownership of the answer. | Planned |
-| 41 | [Workflow](syllabus.md#4044--decide-when-a-second-agent-helps) | Choose a fixed order when the process is known. | Planned |
-| 42 | [Graph](syllabus.md#4044--decide-when-a-second-agent-helps) | Represent dependencies and conditional branches. | Planned |
-| 43 | [Swarm](syllabus.md#4044--decide-when-a-second-agent-helps) | Bound model-directed handoffs. | Planned |
-| 44 | [Agent-to-Agent protocol (A2A)](syllabus.md#4044--decide-when-a-second-agent-helps) | Define a contract between independently hosted agents. | Planned |
+| 40 | [Agents as tools](40-delegation/README.md) | Delegate a bounded question while retaining ownership of the answer. | Published |
+| 41 | [Workflow](41-workflow/README.md) | Choose a fixed order when the process is known. | Published |
+| 42 | [Graph](42-graph/README.md) | Represent dependencies and conditional branches. | Published |
+| 43 | [Swarm](43-swarm/README.md) | Bound model-directed handoffs. | Published |
+| 44 | [Agent-to-Agent protocol (A2A)](44-a2a/README.md) | Define a contract between independently hosted agents. | Published |
 
 ### Support the on-call engineer
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 45 | [Strands Decider v2](syllabus.md#4547--support-the-on-call-engineer) | Decide when to route a request automatically and when to ask for clarification. | Planned |
-| 46 | [Multimodal evidence](syllabus.md#4547--support-the-on-call-engineer) | Reconcile conflicting visual and structured sources. | Planned |
-| 47 | [Bidirectional streaming](syllabus.md#4547--support-the-on-call-engineer) | Distinguish a conversational interruption from cancellation of an operation. | Planned |
+| 45 | [Strands Decider v2](45-routing/README.md) | Decide when to route a request automatically and when to ask for clarification. | Published |
+| 46 | [Multimodal evidence](46-multimodal/README.md) | Reconcile conflicting visual and structured sources. | Published |
+| 47 | [Bidirectional streaming](47-voice/README.md) | Distinguish a conversational interruption from cancellation of an operation. | Published |
 
 ### Release or hold
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
-| 48 | [Infrastructure as code](syllabus.md#4850--release-or-hold) | Make a training environment reproducible. | Planned |
-| 49 | [Continuous delivery, cost and latency](syllabus.md#4850--release-or-hold) | Define a release gate using quality, permissions and operating budgets. | Planned |
-| 50 | [Capstone](syllabus.md#4850--release-or-hold) | Defend a release decision under unfamiliar conditions. | Planned |
+| 48 | [Infrastructure as code](48-infrastructure/README.md) | Make a training environment reproducible. | Published |
+| 49 | [Continuous delivery, cost and latency](49-delivery/README.md) | Define a release gate using quality, permissions and operating budgets. | Published |
+| 50 | [Capstone](50-capstone/README.md) | Defend a release decision under unfamiliar conditions. | Published |
 
 ## Customer support chatbot
 

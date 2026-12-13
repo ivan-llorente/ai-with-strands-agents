@@ -1,0 +1,17 @@
+[
+  {
+    "trace": "A",
+    "lookup": "R0",
+    "draft": "R0"
+  },
+  {
+    "trace": "A",
+    "lookup": "R1",
+    "draft": "R1"
+  },
+  {
+    "trace": "A",
+    "lookup": "R1",
+    "draft": "R0"
+  }
+]

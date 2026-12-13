@@ -74,9 +74,9 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 
 ## Where the project goes next
 
-[Explore the 50-session project map](syllabus.md#project-1-across-50-sessions). Orientation and sessions 01–12 are available. [Sessions 13–50 are planned](syllabus.md#planned-sessions).
+[Explore the 50-session project map](syllabus.md#project-1-across-50-sessions). Start with [orientation](00-welcome/README.md), follow the first twelve sessions and continue with the [advanced workshops](syllabus.md#advanced-workshops). [Run the project website locally](web/README.md).
 
-One of the reports in lesson 11 says payments had zero errors when the feed was missing. In the planned Shell, Box and Factory workshops, you will reproduce that symptom in a disposable copy, review a proposed fix and bring the regression test back to the incident assistant.
+One of the reports in lesson 11 says payments had zero errors when the feed was missing. In the Shell, Box and Factory workshops, you will reproduce that symptom in a disposable copy, review a proposed fix and bring the regression test back to the incident assistant.
 
 [Instructor guide](instructor/teaching-guide.md)
 

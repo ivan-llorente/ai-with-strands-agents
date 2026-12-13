@@ -1,0 +1,26 @@
+[
+  {
+    "history": [
+      "lead required",
+      "M1",
+      "D1"
+    ],
+    "summary": "lead required"
+  },
+  {
+    "history": [
+      "lead required",
+      "M1",
+      "D1"
+    ],
+    "summary": "investigate"
+  },
+  {
+    "history": [
+      "M1",
+      "lead required",
+      "D1"
+    ],
+    "summary": "investigate"
+  }
+]

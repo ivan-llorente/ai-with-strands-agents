@@ -1,0 +1,11 @@
+[
+  {
+    "service": "payments"
+  },
+  {
+    "service": "inventory"
+  },
+  {
+    "service": "checkout"
+  }
+]

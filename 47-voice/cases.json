@@ -1,0 +1,15 @@
+[
+  [
+    "barge",
+    "created"
+  ],
+  [
+    "barge",
+    "cancel_requested"
+  ],
+  [
+    "barge",
+    "cancel_requested",
+    "cancelled"
+  ]
+]

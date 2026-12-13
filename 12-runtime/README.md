@@ -198,4 +198,4 @@ Repeat the curl tests and compare parsed values. Stop with Ctrl+C. Remove your l
 - [ ] I can distinguish an unknown reading from an invalid request using status and body.
 - [ ] I can explain which checks a local container covers and which require AWS.
 
-[Optional · Deploy and clean up on AWS](aws.md) · [Next in the syllabus · Sharing tools](../syllabus.md#13--how-should-teams-share-tools)
+[Optional · Deploy and clean up on AWS](aws.md) · [Next · Share a lookup through MCP](../13-gateway/README.md)
