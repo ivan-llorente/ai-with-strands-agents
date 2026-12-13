@@ -4,7 +4,9 @@
 
 ## Which files belong in this answer?
 
-The recovered conversation points to a note and a runbook. Loading every file into the prompt would also include retired rules and someone else’s notes. How can we bring in just two passages?
+The resumed investigation refers to a runbook and an engineer’s note. The same workspace also holds retired procedures and private notes from other incidents. Loading the whole folder could put someone else’s information in the handover.
+
+We’ll narrow the assistant’s reading to the two passages the next shift needs and preserve where each came from.
 
 ## Learning goal
 

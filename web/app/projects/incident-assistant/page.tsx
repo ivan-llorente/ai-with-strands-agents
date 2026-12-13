@@ -11,8 +11,9 @@ export default function Course() {
         <div className="tag">PROJECT 01</div>
         <h1>Incident assistant</h1>
         <p>
-          Build, evaluate, and deploy an AI agent with Strands Agents and Amazon
-          Bedrock AgentCore.
+          Join the Checkout Reliability team. Build an assistant that helps the
+          next shift see what failed, what’s been checked and what still needs
+          investigation.
         </p>
         <Resume />
       </div>

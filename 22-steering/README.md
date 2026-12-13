@@ -4,7 +4,9 @@
 
 ## What if advice is ignored?
 
-M1 and D1 arrive together. The assistant jumps from “deployment preceded errors” to “roll back”. A reviewer can correct the draft. What prevents a write if the agent ignores the reviewer?
+The assistant now has both records. Its draft jumps from “the deployment came first” to “roll back”. A reviewer can point out the missing evidence, but the team also needs to prevent an unauthorized change if the assistant ignores that feedback.
+
+We’ll look at where to correct the reasoning and where to stop an action.
 
 ## Learning goal
 

@@ -2,6 +2,10 @@
 
 [Previous · Trustworthy handovers](../05-bedrock/README.md) · 20 min reading + 90 min lab · [Four teaching slides](../slides/06-tools.pdf)
 
+Our checks can catch a draft that cites a missing deployment record. An engineer still has to find that record and copy it into the prompt.
+
+In this lesson you’ll build your first working Strands agent. It can ask for checkout metrics and deployment history as needed. Both tools are read-only, so the team can inspect what the agent does before giving it any ability to change the incident.
+
 ## Learning goal
 
 Learn to design a narrow, read-only tool contract and trace how an agent requests, executes and stops work.

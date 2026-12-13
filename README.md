@@ -1,10 +1,10 @@
 # Building GenAI applications with Strands Agents and Amazon Bedrock AgentCore
 
-> It’s 09:15. Checkout errors are rising. A teammate asks, “Did the latest release cause this? Should we roll back?”
+You’ve joined the Checkout Reliability team at an online store. When an incident spans two shifts, the incoming engineers often repeat the same checks. They have the chat history, but they can’t tell which numbers are current, which procedure applies or what someone has already done.
 
-An assistant can write a convincing answer in seconds. How can an engineer check what it knows, what it guessed and what it can do about it?
+Your first project is to build an assistant that helps the next shift pick up the investigation. You’ll start by checking one measurement, then give a Strands agent access to the records behind a handover. By the end you’ll decide whether the team can rely on it and how to run it on Amazon Bedrock AgentCore.
 
-In this course you will build an incident assistant, starting with a small program that checks a single measurement. Later you will give a model access to that program, evaluate its decisions and deploy the application on AWS.
+The other projects follow the same store. Support needs consistent answers about returns. A missed customer question becomes a bug for the coding assistant to investigate. The platform team then has to share tools across all three applications while keeping private records separate. You can start each project independently.
 
 [All lessons across four projects](COURSE-ROADMAP.md) · **[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
 

@@ -4,7 +4,9 @@
 
 ## Did interrupting the voice stop the ticket?
 
-The engineer speaks over a handover just as a previously approved ticket is being created. Playback goes silent. If the engineer repeats the request, could the system create a duplicate?
+The team is trying spoken handovers so an engineer can listen while watching the dashboard. The engineer interrupts just as the assistant is creating an approved ticket. Playback stops immediately.
+
+If the engineer assumes the ticket was cancelled and asks again, the next shift could receive a duplicate. Which part of the work actually stopped?
 
 ## Learning goal
 

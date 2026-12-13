@@ -4,7 +4,9 @@
 
 ## Did the fix change the release decision?
 
-The local repair preserved genuine zeroes. Now rerun the six acceptance cases from 11. The second version still returns T-1 after a retry. Is the text sufficient evidence of a safe release?
+The team is back at the release review from lesson 11. The payments report now distinguishes a missing reading from a genuine zero in the local test. That covers one failure. The assistant also has to handle retries without creating duplicate tickets.
+
+We’ll rerun the same six cases so the team can compare releases, including what each version actually did behind the scenes.
 
 ## Learning goal
 

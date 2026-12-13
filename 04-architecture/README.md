@@ -2,6 +2,10 @@
 
 [Previous · The agent loop](../03-agent-loop/README.md)
 
+The team wants engineers on different shifts to use the same assistant. The simulation showed how a request for checkout metrics travels through a program on your laptop. What changes when that program runs on AWS?
+
+We’ll map where the code runs, where the model makes a decision and where the team can restrict access to incident records.
+
 ## Learning goal
 
 Learn to separate application logic, model inference, hosting and access control when designing an AI application.

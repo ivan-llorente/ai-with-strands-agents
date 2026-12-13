@@ -4,7 +4,9 @@
 
 ## Does a specialist catch a mistake?
 
-The optimized writer can still cite a retired rule. A runbook specialist offers to check every handover. Before paying for another model call, what specific error must it catch?
+The assistant can still cite a retired rule in an otherwise convincing handover. The team is considering a second agent whose only job is to check the runbook.
+
+This starts our comparison of ways to divide work between agents. We’ll keep the incident fixed and ask whether a specialist catches an error the original assistant missed and what the extra call costs.
 
 ## Learning goal
 

@@ -15,7 +15,7 @@ import { Resume, Progress } from "@/components/progress";
 const projects = [
   [
     "Incident assistant",
-    "Investigate a checkout outage, verify evidence and decide when to escalate.",
+    "Help the next shift investigate checkout failures without repeating the same checks.",
     "activity",
   ],
   [

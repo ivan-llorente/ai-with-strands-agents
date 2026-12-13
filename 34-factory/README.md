@@ -4,7 +4,9 @@
 
 ## Would you accept the automated patch?
 
-The dashboard team proposes changing the fallback from zero to unknown. The payments case passes. An inventory engineer then reports that a genuinely healthy feed also shows unknown. How could both outcomes come from the same fix?
+A proposed change makes the missing payments feed display “unknown”. The original example now passes. Then the inventory team reports that a healthy feed with zero errors also displays “unknown”.
+
+Before accepting the patch, we’ll check both cases side by side. The difference matters to every team that uses the dashboard.
 
 ## Learning goal
 

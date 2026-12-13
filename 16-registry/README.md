@@ -4,7 +4,9 @@
 
 ## Why can I find a tool I cannot call?
 
-The team enforces permissions, but two versions of the runbook lookup now appear in search. The older one ranks first. Choosing the most visible result could restore yesterday’s advice.
+The team has restricted who can call the lookup. Now an engineer setting up a new dashboard finds two versions in the catalog, and the older one appears first. Picking the wrong version could bring back yesterday’s rollback advice.
+
+There are two decisions here. Which version does the team still support? Is this caller allowed to use it?
 
 ## Learning goal
 

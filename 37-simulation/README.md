@@ -4,7 +4,9 @@
 
 ## What if the lead asks twice?
 
-The human and the grader agree on each reply. A slow tool still causes the lead to repeat “yes” before the first result arrives. How many operations are now in progress?
+Each reply in the approval test looks correct in isolation. During a slow lookup, however, the lead repeats “yes” before the first result appears. That changes the conversation the assistant has to handle.
+
+We’ll replay the exchange with the delay included so the team can see whether a repeated answer starts a second operation.
 
 ## Learning goal
 

@@ -4,7 +4,9 @@
 
 ## Did isolation survive deployment?
 
-The local review passes. A second team packages the worker for Runtime. The endpoint is healthy, but no one checked whether the same restrictions still apply. Which evidence would you ask for before enabling it?
+The local test showed that the assistant could read the payments example and could not open the private note. Another team wants to run the same worker on AWS. A successful health check only tells them the worker is responding.
+
+Before sharing it, they need evidence that the file restrictions still hold in the new environment.
 
 ## Learning goal
 

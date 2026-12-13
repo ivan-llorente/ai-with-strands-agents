@@ -4,7 +4,9 @@
 
 ## How much of the project should the agent see?
 
-We reproduced the bug with two log lines. The coding assistant now asks to explore the entire working directory. Should a debugging task also expose a private synthetic note?
+Two log lines were enough to reproduce the payments bug. The assistant helping with the diagnosis now wants to search the project directory, which also contains a private training note.
+
+The engineer reviewing the request needs a way to let the assistant inspect the example while keeping unrelated files out of reach.
 
 ## Learning goal
 

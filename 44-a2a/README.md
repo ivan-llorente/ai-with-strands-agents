@@ -4,7 +4,9 @@
 
 ## Can a different team own the reviewer?
 
-The reviewer now runs in a separate service. The handover waits for task A, but the reply belongs to a previous task B. A network success alone could attach the wrong decision.
+Another team now runs the review service. Two handovers are waiting for decisions. A reply arrives successfully, but it belongs to the earlier request. Attaching it to the latest report could publish a draft nobody reviewed.
+
+We’ll look at how the two services can match a decision to its request and what the writer should do if the reviewer is unavailable.
 
 ## Learning goal
 

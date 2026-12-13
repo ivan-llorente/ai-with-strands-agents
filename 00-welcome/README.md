@@ -2,6 +2,14 @@
 
 **Orientation · 10 minutes · No installation required**
 
+## Welcome to the Checkout Reliability team
+
+Your team keeps checkout running so customers can place orders. Incidents are frequent, and the team has spotted a recurring delay. At each shift change, engineers spend time reconstructing what their colleagues already checked. Error counts live on a dashboard, release times in a separate log and decisions in a busy chat channel.
+
+**Your project is to build an incident assistant** that gives the next shift a short handover. It should summarize what the team has observed, cite the records and flag open questions. The incident lead decides whether to restore the previous version of the software.
+
+At 09:15 UTC, a teammate reports that checkout errors are rising and asks whether the latest release caused them. Before we automate the handover, you’ll write one yourself. That gives you a standard for judging the assistant’s work later.
+
 ## Learning goal
 
 Learn to distinguish observations, interpretations and unsupported claims when evaluating text produced by a generative AI system.

@@ -4,7 +4,9 @@
 
 ## What if verification is mandatory?
 
-The coordinator skipped review on a stale claim. Operations now requires verification before every publication. Where should the order of those steps be enforced?
+The runbook specialist can catch stale advice, but the assistant writing the report sometimes skips the review. Operations now requires every published handover to pass verification.
+
+The team needs to decide where to enforce that order so a draft cannot go straight to the next shift.
 
 ## Learning goal
 

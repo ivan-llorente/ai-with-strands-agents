@@ -4,7 +4,9 @@
 
 ## Which instruction fell out of view?
 
-The assistant remembers how to investigate. After a dozen dashboard updates it stops mentioning lead approval. Can a rule still exist in storage while being absent from the model request?
+During a long incident the dashboard sends a dozen updates. The assistant still quotes the latest reading but stops mentioning that rollback needs lead approval. The rule is visible in the saved conversation.
+
+To diagnose the omission, we need to see which parts of that conversation actually reached the model on its latest turn.
 
 ## Learning goal
 

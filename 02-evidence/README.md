@@ -2,6 +2,10 @@
 
 [Previous · Your first program](../01-first-program/README.md)
 
+The team wants to include payments in the checkout handover. Your first script worked because you had both numbers. The payments dashboard has no current reading. Entering zero would let the calculation run and could send the next shift looking in the wrong place.
+
+We’ll turn the calculation into a reusable function that can report when the evidence is missing.
+
 ## Learning goal
 
 Learn to turn a calculation into a reusable function and validate its inputs so that a language model receives reliable evidence.

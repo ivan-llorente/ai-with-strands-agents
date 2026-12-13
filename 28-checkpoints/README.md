@@ -4,7 +4,9 @@
 
 ## Did the write survive the crash?
 
-The archived result is back. The lead approves an investigation ticket and a worker crashes before saving the reply. A checkpoint says the call was pending. Does that prove the ticket was never created?
+The lead approves an investigation ticket. The worker handling the request crashes before saving the reply. Its last saved state says “pending”, but the on-call engineer may already have received the ticket.
+
+The next shift must resume the investigation without creating a duplicate. Which record can tell us whether the write took effect?
 
 ## Learning goal
 

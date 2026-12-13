@@ -4,7 +4,9 @@
 
 ## Which number did the customer see?
 
-The policy checks passed, yet a screenshot still shows a healthy payments feed. Is the dashboard calculation wrong or is the incoming data actually zero?
+The worker passed its access checks. Support still has a screenshot showing zero payment errors when the feed was unavailable. The dashboard might have received a zero, or it might have turned an empty value into one.
+
+We’ll compare what a customer could see in the browser with what we can calculate from the underlying data. That tells the team where to look for the defect.
 
 ## Learning goal
 

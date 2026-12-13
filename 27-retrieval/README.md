@@ -4,7 +4,9 @@
 
 ## Can we recover a line the summary dropped?
 
-The latest summary keeps R1 but drops the line containing the raw counts. The lead wants to verify 4.2%. Can reusing a cached prompt prefix recover those counts?
+The shorter handover kept the active rule and the 4.2% error rate. It dropped the counts behind that percentage. When the lead asks how many requests failed, the engineer has to reopen the logs.
+
+We’ll investigate how to recover the original line and check that the model actually received it.
 
 ## Learning goal
 

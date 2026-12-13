@@ -2,6 +2,10 @@
 
 [Previous · Evidence for a language model](../02-evidence/README.md) · [Agent loop slides](../slides/03-agent-loop.pdf) · [Framework, SDK and harness slides](../slides/03-framework-sdk-harness.pdf)
 
+The handover now has a checked measurement. The incident lead also wants to know what changed before the errors were reported. The deployment log you saw in orientation is still missing from the prompt.
+
+So far, you’ve chosen every record yourself. This is the first time we’ll consider letting a model choose what to look up next. We’ll use a simulation to see which decisions the application must still control.
+
 ## Learning goal
 
 Learn to distinguish decisions made by a model from actions controlled by the application that runs it.

@@ -4,7 +4,9 @@
 
 ## Where does an incomplete report go?
 
-Stopping the workflow prevents a bad publication. The incident lead now wants incomplete evidence routed to a person instead of a dead end. Which step should run when M1 is missing?
+Mandatory review stopped an unsupported handover from reaching the next shift. It also left a report with a missing checkout reading sitting in the queue. Nobody knew who was supposed to supply it.
+
+We’ll give incomplete reports a route to someone who can clarify the evidence, while complete reports continue to review.
 
 ## Learning goal
 

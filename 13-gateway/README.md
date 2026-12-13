@@ -4,7 +4,9 @@
 
 ## Can two teams trust the same lookup?
 
-The dashboard can now call the service from 12. A second team copies the runbook into its own application. At 09:20 the original changes and the copy still recommends rollback. If both teams could call one lookup, what should remain identical?
+A second team has connected its dashboard to the read-only service from lesson 12. To explain the numbers, it keeps a copy of the checkout procedure. At 09:20 the procedure changes. One dashboard now says to investigate while the other still recommends an immediate rollback.
+
+The teams want a single place to look up the current rule. We’ll check whether a caller using the shared service gets the same answer as the team that owns the lookup.
 
 ## Learning goal
 

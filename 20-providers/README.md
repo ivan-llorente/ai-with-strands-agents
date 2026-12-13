@@ -4,7 +4,9 @@
 
 ## Can we switch models without changing the report?
 
-The dashboard now rejects invented readings. Procurement asks whether another model can generate the same handover. The second provider uses a different response envelope and may lack tool support.
+The team is considering a second model for handovers. The dashboard still expects the same fields, and engineers still need the same evidence checks. The new provider packages replies differently and may support different tools.
+
+We’ll use the same incident to see what the team would have to change and which guarantees it can keep.
 
 ## Learning goal
 

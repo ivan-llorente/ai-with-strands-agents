@@ -4,7 +4,9 @@
 
 ## Which tools did we just give the agent?
 
-After adding approval logic the team wants a shorter setup. A preassembled agent saves configuration work, but a new tool could silently expand the review scope. Can we tell which capabilities are present before the first prompt?
+After adding approval checks, the team wants to simplify how it sets up new assistants. A preconfigured agent could save work, but the read-only dashboard would need another review if the defaults included tools that can change records.
+
+Before adopting the shorter setup, we’ll compare what each assistant can do and what it remembers.
 
 ## Learning goal
 

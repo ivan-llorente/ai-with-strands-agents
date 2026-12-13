@@ -4,7 +4,9 @@
 
 ## Whose permission reaches the service?
 
-Both dashboards can discover the same lookup. Bea signs out of the downstream service, yet her dashboard session still works. Can a successful sign-in prove that the agent may fetch a private incident note?
+Both dashboards can find the shared lookup. Bea signs out of the service that stores incident notes, yet her dashboard session still works. If the assistant fetches a private note now, whose permission will it use?
+
+We’ll follow the request from the signed-in engineer to the service holding the record. That’s where we can tell whether revoking access actually worked.
 
 ## Learning goal
 

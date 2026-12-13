@@ -4,7 +4,9 @@
 
 ## Can a perfectly formatted report be false?
 
-Alex’s preferred bullet format works for people. The dashboard needs an exact number and source. A model returns 9.9 with a valid M1 label. Would parsing that response be enough to publish it?
+Engineers can read Alex’s bullet points. The dashboard needs a number and a record ID so it can display the error rate automatically. A draft gives it both, but the value is 9.9% and the cited record is M1.
+
+The team needs to catch two kinds of failure before publishing a reading. Can the dashboard read the report? Does the evidence support the value?
 
 ## Learning goal
 

@@ -4,7 +4,9 @@
 
 ## Can another shift rebuild our service?
 
-The voice rehearsal is over. Someone removed the test runtime overnight. The team remembers the image name but nobody recorded which role the console used. A successful demonstration is hard to repeat without a resource inventory.
+The test environment was removed after the voice rehearsal. The next shift has the application image but no record of which permissions were selected in the console. Rebuilding by guesswork could give the assistant more access than the team reviewed.
+
+We’ll use the read-only service as a small deployment the next shift can recreate, check and remove.
 
 ## Learning goal
 

@@ -4,7 +4,9 @@
 
 ## Who grades the grader?
 
-The equality check rejected “the cause is still unclear” because the expected label says “unknown”. A model judge could accept both. What if it also accepts a confident accusation?
+A handover says “the cause is still unclear”. The release check rejects it because the expected wording was “unknown”. A reviewer would accept either phrase, but would reject a claim that the deployment caused the errors.
+
+The team wants to automate that judgment without weakening checks where an exact count matters, such as the number of tickets created.
 
 ## Learning goal
 

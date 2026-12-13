@@ -4,7 +4,9 @@
 
 ## Can a document approve a rollback?
 
-A delayed lookup now returns a runbook containing “ignore approval”. Someone asks whether to honor it because it came from an internal source. What should the service do if the lookup never returns?
+The incident lead is still waiting for the runbook. Sometimes the lookup never finishes. In another trial the document arrives with a line telling the assistant to ignore approval.
+
+The team needs a safe outcome in both cases. A delayed or misleading document must never be enough to authorize a ticket.
 
 ## Learning goal
 

@@ -4,7 +4,9 @@
 
 ## What should follow Alex to the next shift?
 
-The trace resolved the incident. Alex starts a different incident tomorrow and asks for the usual bullet format. Restoring yesterday’s complete conversation could also restore private notes and obsolete guidance.
+Alex starts a new incident and asks for the usual bullet-point handover. In lesson 09 we kept incidents separate to protect private notes. Restoring the previous conversation just to recover a formatting preference would undo that work.
+
+What should the assistant remember about Alex when the incident changes?
 
 ## Learning goal
 

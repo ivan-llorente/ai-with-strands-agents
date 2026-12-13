@@ -4,7 +4,9 @@
 
 ## Can you defend the release to the next shift?
 
-At 09:30 the incoming lead asks to see what the assistant actually did. A perfect transcript could hide a second ticket. Bring the tool ledger, the test results and a plan to shut down the service.
+At 09:30 the incoming lead asks whether the next shift can rely on the assistant. In orientation you wrote a handover yourself because engineers were repeating the same investigation. Now another team will bring an incident your assistant hasn’t seen.
+
+A clear summary is only part of the decision. The lead also needs to know what the assistant did, whether it created a duplicate ticket and how the team can stop it if something goes wrong.
 
 ## Learning goal
 

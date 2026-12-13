@@ -4,7 +4,9 @@
 
 ## Did the new prompt learn the examples?
 
-A candidate fixes every classroom conversation. Another team tries a fresh incident and the assistant again reports zero when the feed is missing. Which examples did the optimizer see?
+A revised prompt passes every conversation the team used to improve it. Another shift tries a different incident with a missing feed and gets the old “zero errors” report.
+
+Before adopting the change, we need to see how it handles cases the team kept out of the revision process.
 
 ## Learning goal
 

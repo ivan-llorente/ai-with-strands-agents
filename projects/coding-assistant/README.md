@@ -4,6 +4,8 @@
 
 **Planning status.** D1–D25 are proposed workshops. The runnable starting material is [Project 2’s C1 chatbot](../support-chat/C1-retrieval/README.md). No coding assistant is required to begin planning.
 
+You’re on the engineering team that maintains the store’s support chatbot. The team wants an assistant that can investigate incoming bug reports and suggest fixes for review. Giving it access to the live chatbot could disrupt customers, so you’ll start with a disposable copy and a report from Support.
+
 > “Customers who type ‘return’ find the current policy. Customers who type ‘send back’ get referred to a person. Can you find out why?”
 
 That report is reproducible today. Compare Q1 and Q7 in the [customer cases](../support-chat/cases.json). Before trusting a coding agent with a change, what would persuade you that it understood the defect?

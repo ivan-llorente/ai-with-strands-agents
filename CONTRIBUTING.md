@@ -9,6 +9,12 @@ Apply these principles to every lesson, lab, slide deck and instructor guide, in
 
 Use the [lesson template](instructor/lesson-template.md). In slides, put the skill before the demonstration. In labs, give learners a chance to predict before revealing the answer. In teaching notes, explain what a successful demonstration of understanding looks like.
 
+## Give the work a purpose
+
+Introduce each project through the team the learner joins, the recurring problem, who is affected and what the team wants to build. Keep each project understandable on its own.
+
+Before a lesson’s objectives, explain which part of the project already works, what still gets in the way and why this lesson matters. A short paragraph may be enough. Keep dialogue only when it reveals a real decision or misunderstanding. Cut details that add reading time without helping someone understand the work. When reviewing context, leave the exercise, inputs, success criteria and solutions intact.
+
 ## Teach the concept before showing the answer
 
 - Open each lesson in the instructor’s voice. Connect the first new term to a previous result and ask learners to predict something they can observe.

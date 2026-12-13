@@ -4,7 +4,9 @@
 
 ## Who should take this request?
 
-The remote reviewer now answers reliably. Sending every message there still wastes a turn. Alex asks “check it”. Does that mean fetch the error rate or review the draft?
+Alex has a checkout reading and a draft handover on screen. The next message is “check it”. The assistant could refresh the reading or send the draft to the review service. Those actions answer different questions.
+
+We’ll examine when the assistant has enough information to route a request and when it should ask Alex to clarify.
 
 ## Learning goal
 

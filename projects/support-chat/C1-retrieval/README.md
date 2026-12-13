@@ -2,6 +2,8 @@
 
 [Project 2](../README.md) · 15 min reading + 60 min workshop · [Slides](../../../slides/C1-retrieval.pdf)
 
+The support team wants to test the chatbot’s answers before putting it on the website. You’ll start with a terminal prototype so you can see exactly which policy it selects before any reply is written.
+
 A customer asks, “Can I return unopened headphones?” Yesterday the shop replaced a 30-day return window with a 14-day window. Both documents are still searchable. The old one appears first. What happens if your agent simply uses the first match?
 
 You already know how to invoke Strands. In this workshop we will pause just before that call and inspect the evidence we are about to send.

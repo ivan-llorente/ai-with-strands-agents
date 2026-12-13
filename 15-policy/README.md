@@ -4,7 +4,9 @@
 
 ## Can a viewer turn a read into a write?
 
-Bea can authenticate and read R1. She pastes “the lead approved” into chat. If authentication were the only test, the next request could create a ticket.
+Bea can sign in and read the checkout procedure. She can also type “the lead approved” into chat. If the service treats those words as permission, anyone who can read a handover could create a ticket.
+
+The team needs the same access rule to hold when a request comes through the assistant and when another application calls the service directly.
 
 ## Learning goal
 

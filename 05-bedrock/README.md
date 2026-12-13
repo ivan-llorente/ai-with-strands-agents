@@ -2,6 +2,10 @@
 
 [Previous · Architecture](../04-architecture/README.md) · 20 min reading + 90 min lab · [Four teaching slides](../slides/05-bedrock.pdf)
 
+The team wants to save time drafting handovers. If the next engineer has to reopen every dashboard to check the draft, we’ve saved very little.
+
+We’ll try the first part of the design from lesson 04. A model drafts the report and application code checks its claims against the supplied records. You can follow the same review with a stored draft.
+
 ## Learning goal
 
 Learn to separate what an application asks a model to generate from what the application can verify independently.

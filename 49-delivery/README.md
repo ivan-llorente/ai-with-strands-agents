@@ -4,7 +4,9 @@
 
 ## Would you release a slower assistant?
 
-Both deployments now return the right answer. During an incident, though, one slow request can delay the handover. The team agrees on release criteria before looking at the candidate.
+The team can now recreate both versions of the service. They return the same reading, but one sometimes keeps the incident lead waiting longer. A slower response can prompt another engineer to start the same investigation.
+
+Before comparing the measurements, the team needs to agree on acceptable wait times, running costs and when to restore the previous version.
 
 ## Learning goal
 

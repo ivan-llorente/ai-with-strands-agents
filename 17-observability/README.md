@@ -4,7 +4,9 @@
 
 ## Where did the stale advice enter?
 
-The approved endpoint answered quickly but the handover recommends immediate rollback. Did the model invent that advice, or did an earlier step hand it the wrong rule?
+The dashboard is using the approved lookup, yet the handover still recommends immediate rollback. Changing the prompt might help if the model invented that advice. It won’t fix a lookup that supplied an obsolete rule.
+
+Before deciding which team should fix the problem, we’ll trace the advice back to the first place it appeared.
 
 ## Learning goal
 

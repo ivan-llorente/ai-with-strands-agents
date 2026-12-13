@@ -4,7 +4,9 @@
 
 ## Is yesterday’s yes still valid?
 
-The handover is complete but the lead closes the laptop during review. A queued task resumes with a different title. What exactly did the lead approve?
+The incident lead approves a ticket and closes the laptop. When the task resumes, the proposed title has changed. The approval history still says “yes”.
+
+The next shift needs to know exactly which version was approved before it lets the assistant submit the ticket.
 
 ## Learning goal
 

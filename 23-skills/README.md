@@ -4,7 +4,9 @@
 
 ## What should every handover contain?
 
-The guard blocked a write, but different shifts still omit different facts. A long system prompt containing every team procedure makes even a simple question expensive. Which instructions belong only to handovers?
+The team has blocked unauthorized changes, but the incoming shift still repeats work. One handover omits the source of the reading. Another leaves out what still needs checking.
+
+The team already has a procedure for writing handovers. How can the assistant use it when drafting a report without loading it for every quick metrics question?
 
 ## Learning goal
 

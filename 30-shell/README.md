@@ -4,7 +4,9 @@
 
 ## Why does an absent feed look healthy?
 
-Reopen the failed payments trial from 11. The report shows zero errors. The next shift wants to inspect the log without giving the agent the whole repository. Which observation would distinguish a real zero from a lost reading?
+The team reopens a failed payments test from lesson 11. The report said “zero errors” while the feed was unavailable. That’s the exact distinction we protected in lesson 02. Somewhere between the log and the report, it was lost.
+
+Over the next five lessons we’ll investigate this defect in a small test workspace. First we need a repeatable example that shows the failure without exposing the whole repository.
 
 ## Learning goal
 

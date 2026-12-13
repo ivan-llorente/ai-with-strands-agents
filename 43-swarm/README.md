@@ -4,7 +4,9 @@
 
 ## Who ends a chain of handoffs?
 
-Our graph handled known cases. A new incident crosses team boundaries and the reviewer wants to choose the next owner. What happens when the writer and reviewer keep sending the task back?
+The team knows where to send a missing measurement. A new incident spans several services, and the right specialist depends on what the previous reviewer discovers.
+
+Letting reviewers choose the next owner could help. It could also leave the writer and reviewer passing the same report back and forth while the next shift waits. Who should end the exchange?
 
 ## Learning goal
 

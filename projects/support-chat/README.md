@@ -2,6 +2,10 @@
 
 [All lessons across four projects](../../COURSE-ROADMAP.md) · [Course home](../../README.md) · [First workshop](C1-retrieval/README.md) · [Support cases](cases.json)
 
+You’re joining the store’s customer support team. The returns window recently changed from 30 days to 14. Both versions still appear in search, so two colleagues can give different answers while each quotes a real document.
+
+Your team wants a chatbot that can show customers the current rule and pass exceptions to a person. The incident team faced a similar problem with outdated procedures. Here the consequences are personal to the shopper.
+
 > “My headphones arrived damaged. The box is open. Can I still return them?”
 
 The shop has a return policy and a damaged-item procedure. Neither says whether the second overrides the first. A confident yes could promise a refund the support team cannot honor. A confident no could turn away a customer who needs help.

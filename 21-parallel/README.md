@@ -4,7 +4,9 @@
 
 ## Can the agent start two reads at once?
 
-The provider can request both metrics and deployments. Waiting for a slow metrics read delays the incident lead. Starting both blindly could spend two calls when only one remains.
+The incident lead needs both the error rate and the latest deployment time. When the metrics service is slow, the assistant leaves the deployment history waiting even though it already knows which service to check.
+
+Starting both reads together could save time. What should happen if the assistant has only one call left?
 
 ## Learning goal
 

@@ -4,7 +4,9 @@
 
 ## Which timestamp belongs to the chart?
 
-Bea attaches a dashboard image to the review. The green badge reads 0%. The current feed says 4.2%. Before asking a model to reconcile them, identify the service and capture time on the image.
+Bea attaches a dashboard screenshot to the handover. Its green badge reads 0%. The current feed says 4.2%. If the team trusts the wrong reading, it could close an investigation too early.
+
+Before asking a model to reconcile the two, we need to establish which service the image shows and when it was captured.
 
 ## Learning goal
 

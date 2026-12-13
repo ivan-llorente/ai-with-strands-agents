@@ -4,7 +4,9 @@
 
 **Advanced specialization · E1–E8 planned.** The design exercise below is available now. Deployment labs and sample applications are still to come.
 
-The incident team, customer support and engineering all want to use the same policy lookup. Support needs public policies. The on-call team needs internal runbooks. Engineering needs a test copy. All three teams can find the lookup in a catalog. What should happen when a support session requests an internal runbook?
+You’re joining the store’s platform team. Three applications maintain their own copies of the same lookup logic. Every policy change means coordinating three updates, and one stale copy can undo the work of the other teams.
+
+The teams want to share a lookup service while keeping different access rules. Support needs public policies. The on-call team needs internal runbooks. Engineering needs a test copy. All three teams can find the lookup in a catalog. What should happen when a support session requests an internal runbook?
 
 ## Learning goal
 

@@ -2,6 +2,10 @@
 
 [Previous · Incident brief](../00-welcome/README.md)
 
+Every checkout handover needs the same first check. What fraction of requests failed, and does the team’s rule call for an investigation?
+
+The team needs a consistent answer even when a reading falls exactly on the threshold. Your first program will calculate the error rate. You’ll decide what the result means. Later, the assistant will be able to request that same calculation.
+
 ## Learning goal
 
 Learn to read, modify and run a small program independently. Use the relationship between inputs, calculations and outputs to predict what the program will do and explain unexpected results.
