@@ -10,7 +10,7 @@ In lesson 06 you saw `REQUEST metrics` and `RESULT metrics 4.2% M1` almost toget
 
 ## Learning goal
 
-Learn to design feedback for a slow operation so that a person can decide whether to wait, cancel or act on a result.
+Show users when a lookup has started, when it has finished and when a result is safe to use.
 
 ## What you will learn
 
@@ -104,7 +104,7 @@ The lab compresses the timings. Each attempt gets 150 ms. A normal read needs 60
 ```mermaid
 flowchart TD
     Start["Start read"] --> Wait{"What happens first?"}
-    Wait -->|Data| V["Record M1"]
+    Wait -->|Data| V["Save checkout metrics (M1)"]
     Wait -->|Cancellation| C["Cancel and suppress success"]
     Wait -->|Deadline| B{"One attempt left?"}
     B -->|Yes| Wait

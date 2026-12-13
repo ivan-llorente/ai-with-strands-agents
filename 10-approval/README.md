@@ -2,7 +2,7 @@
 
 [Previous · Restoring the right conversation](../09-sessions/README.md) · 20 min reading + 90 min workshop · [Slides](../slides/10-approval.pdf)
 
-Bea opens a handover that says “Investigate checkout M1 under R1”. She asks the assistant to create a ticket. The incident lead reads the proposed title and clicks approve. The screen freezes. Bea clicks again.
+The checkout metrics (M1) show 4.2% errors. The runbook (R1) calls for an investigation. Bea asks the assistant to create a ticket. The incident lead reads the proposed title and clicks approve. The screen freezes. Bea clicks again.
 
 By now our assistant can find a rule, remember the incident and retry a slow read. If we reuse that retry behavior here, the on-call team could receive two tickets. If we trust the words “lead approved” in a saved message, anyone who can write a message could approve one.
 
@@ -10,13 +10,13 @@ By now our assistant can find a rule, remember the incident and retry a slow rea
 
 ## Learning goal
 
-Learn to separate an agent’s proposal from the application’s authority to act and make repeated submissions safe.
+Check that the right person approved the exact ticket being submitted. Make a second click safe even if the first reply never arrives.
 
 ## What you will learn
 
 - Distinguish instructions, identity, authorization and human consent.
 - Intercept a proposed tool call and compare it with the exact approved action.
-- Reuse the result of a repeated operation and prove how many effects occurred.
+- Reuse the result of a repeated operation and count the tickets actually created.
 
 ## Exercise outcome
 
@@ -30,7 +30,7 @@ Read [what skills do](https://strandsagents.com/docs/user-guide/sdk/plugins/skil
 
 | Question | Owner in this lab |
 |---|---|
-| What should the ticket say? | The reviewer follows the skill and checks M1 and R1. |
+| What should the ticket say? | The reviewer follows the skill and checks the checkout metrics (M1) and runbook (R1). |
 | Who is making the request? | A fixture selects viewer or lead. A real service must authenticate the user. |
 | Is the role permitted to approve? | Application code permits a lead only. |
 | Did the lead approve this exact preview? | A local prompt records an explicit yes before invoking the agent. |

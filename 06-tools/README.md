@@ -2,13 +2,13 @@
 
 [Previous · Trustworthy handovers](../05-bedrock/README.md) · 20 min reading + 90 min lab · [Four teaching slides](../slides/06-tools.pdf)
 
-Our checks can catch a draft that cites a missing deployment record. An engineer still has to find that record and copy it into the prompt.
+Until now, an engineer had to copy the checkout metrics (M1) and deployment log (D1) into the prompt. Here the agent can ask for either one.
 
-In this lesson you’ll build your first working Strands agent. It can ask for checkout metrics and deployment history as needed. Both tools are read-only, so the team can inspect what the agent does before giving it any ability to change the incident.
+You’ll build your first Strands agent with two read-only tools. Open `metrics` in the solution after your attempt and look for the formula from lesson 01. The agent requests a service by name. Your code checks the counts and calculates the percentage.
 
 ## Learning goal
 
-Learn to design a narrow, read-only tool contract and trace how an agent requests, executes and stops work.
+Give an agent a specific way to read data, then use the execution log to check what it actually did.
 
 ## What you will learn
 
@@ -17,7 +17,7 @@ Learn to design a narrow, read-only tool contract and trace how an agent request
 - Bound the number of turns and interpret incomplete work.
 
 > [!TIP]
-> In lesson 05 a missing record forced us to reject a draft. Today we’ll instantiate our first working Strands Agent. Before reading the code, describe a tool that could retrieve D1. What should happen if the service has never been deployed?
+> Before reading the code, describe what the deployment tool needs as input to retrieve the deployment log (D1). What should happen if the service has never been deployed?
 
 ## Exercise outcome
 

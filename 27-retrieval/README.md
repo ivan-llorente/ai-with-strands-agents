@@ -14,14 +14,12 @@ Distinguish recovering omitted evidence from reusing a stable prompt prefix.
 
 ## What you will learn
 
-- Resolve archive reference and explain how the result affects the next decision.
-- Check live evidence using the evidence in a changed case.
+- Recover the original counts using a source reference.
+- Test whether reusing a prompt prefix changes which evidence is available.
 
 ## Exercise outcome
 
-Retrieve a log line from an archived result and record what the model received.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Report the archived counts and whether the start of the prompt matches the previous request.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **resolve archive reference**. Which tool retrieves archived content, and which part of the prompt is eligible for caching? Use the official sections below to find the answer before you implement the check.
+> Which tool retrieves archived content, and which part of the prompt is eligible for caching?
 
 - [Strands · context and caching · context management](https://strandsagents.com/docs/user-guide/harness/configure/context-and-caching/#context-management)
 - [Strands · context and caching · prompt caching](https://strandsagents.com/docs/user-guide/harness/configure/context-and-caching/#prompt-caching)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Resolve the source reference against a local archive. Print the selected counts and whether the prefix matches the previous request. Repeat with a missing reference and a changed prefix.
+**Your task.** Use the source reference to find the original counts in the local archive. Print the counts and whether the start of the prompt matches the previous request. Try a missing reference, then change only the start of the prompt.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -118,10 +116,9 @@ Inspect the Harness guide for retrieve_context and prompt caching. In a saved re
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **resolve archive reference** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can show why a matching prompt prefix cannot recover a missing archive entry.
+- [ ] I can recover the counts even when the beginning of the prompt changes.
 
-**Review question.** What should the assistant say when a summary mentions M1 but the archive has expired?
+**Review question.** What should the assistant say when a summary cites the checkout metrics (M1) but the archive has expired?
 
 [Next · Did the write survive the crash?](../28-checkpoints/README.md)

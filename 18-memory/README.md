@@ -14,14 +14,12 @@ Choose between session history and facts retained across sessions.
 
 ## What you will learn
 
-- Select memory scope and explain how the result affects the next decision.
-- Reopen the conversation using the evidence in a changed case.
+- Decide which settings belong to a person and which facts belong to an incident.
+- Check what survives after a preference is deleted.
 
 ## Exercise outcome
 
-Recall Alex’s format in a new session, verify Bea’s isolation and delete the preference.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Show what Alex and Bea see in a new incident and what Alex can still recover from the original one.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **select memory scope**. Which strategy fits a format preference, and what identifiers must be supplied when recording and retrieving it? Use the official sections below to find the answer before you implement the check.
+> Which strategy fits a format preference, and what identifiers must be supplied when recording and retrieving it?
 
 - [AWS · memory strategies · memory built in strategies desc](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-strategies.html#memory-built-in-strategies-desc)
 - [AWS · memory get started · memory write events](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-get-started.html#memory-write-events)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Store Alex’s preference and incident A separately. Open B as Alex and Bea. Delete the preference and return to A. Explain which observation remained reachable.
+**Your task.** Save Alex’s preferred format separately from the notes for incident A. Open incident B as Alex and then as Bea. Delete Alex’s preference and reopen incident A. Which information can Alex still see?
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -125,9 +123,8 @@ Use the Memory event and retrieval guides. Create a test store with a preference
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **select memory scope** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why forgetting a format preference leaves the original checkout measurement intact.
+- [ ] I can show which of Alex’s preferences Bea can see.
 
 **Review question.** If extraction runs again from retained events, how could a deleted preference return?
 

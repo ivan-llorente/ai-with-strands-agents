@@ -14,14 +14,12 @@ Choose between checking a rendered page and recomputing a value.
 
 ## What you will learn
 
-- Recompute from counts and explain how the result affects the next decision.
-- Compare representations using the evidence in a changed case.
+- Read the percentage shown to a customer.
+- Recalculate the rate when the underlying counts are available.
 
 ## Exercise outcome
 
-Compare a synthetic dashboard with a calculation that distinguishes zero from missing data.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare the captured dashboard labels with the supplied data and identify a misleading zero.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **recompute from counts**. Which managed tool can inspect a rendered page and which can execute a calculation on the underlying data? Use the official sections below to find the answer before you implement the check.
+> Which managed tool can inspect a rendered page and which can execute a calculation on the underlying data?
 
 - [AWS · browser tool](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html#browser-tool)
 - [AWS · code interpreter tool · code interpreter overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html#code-interpreter-overview)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Compare a captured dashboard label with an independent calculation. Handle a missing feed and an actual zero separately. Retain the mismatch as evidence for the patch reviewer.
+**Your task.** Compare the percentage on the dashboard with the rate you calculate from the supplied counts. Record what you see when both counts are missing and when there are zero failures in 500 requests. Keep the mismatch for the patch review.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -124,9 +122,8 @@ Open dashboard.html locally and compare each row with cases.json. For managed pr
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **recompute from counts** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why the same 0.0% label is valid for inventory and unsupported for payments.
+- [ ] I can identify the counts I would need to verify the payments label.
 
 **Review question.** If the dashboard and raw file cover different minutes, can their disagreement prove a calculation defect?
 

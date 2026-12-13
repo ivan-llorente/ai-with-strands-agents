@@ -42,7 +42,7 @@ For engineers new to generative AI. No previous Python, TypeScript or AWS experi
 | Lesson | What you will produce |
 |---|---|
 | [00 · The incident brief](00-welcome/README.md) | A first handover and a list of claims to verify |
-| [01 · Your first program](01-first-program/README.md) | A working Python or TypeScript environment and a measured error rate |
+| [01 · Your first program](01-first-program/README.md) | A Python or TypeScript script that calculates the checkout error rate and a recommendation for the next shift |
 | [02 · Evidence for a language model](02-evidence/README.md) | A reusable check that handles missing data and a prompt grounded in its output |
 | [03 · Who decides the next step?](03-agent-loop/README.md) | A trace of a simulated agent, including a forced stop |
 | [04 · Strands and AgentCore](04-architecture/README.md) | An architecture diagram showing where the application runs and who controls access |

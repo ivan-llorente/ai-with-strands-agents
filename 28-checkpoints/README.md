@@ -10,18 +10,16 @@ The next shift must resume the investigation without creating a duplicate. Which
 
 ## Learning goal
 
-Decide what to restore after a failure and what to remember for later.
+Resume an interrupted task without creating a second ticket when the first request already succeeded.
 
 ## What you will learn
 
-- Check target receipt and explain how the result affects the next decision.
-- Reuse or pause using the evidence in a changed case.
+- Check whether an interrupted operation already has a receipt.
+- Decide when to resume, create a ticket or wait for confirmation.
 
 ## Exercise outcome
 
-Restart mid-investigation without repeating an approved effect.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Recover a pending ticket request using a saved checkpoint and a simulated ticket history.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **check target receipt**. Which state resumes a particular conversation and which state follows a user? Use the official sections below to find the answer before you implement the check.
+> Which state resumes a particular conversation and which state follows a user?
 
 - [Strands · checkpoints and memory · checkpoints resume one conversation](https://strandsagents.com/docs/user-guide/harness/configure/checkpoints-and-memory/#checkpoints-resume-one-conversation)
 - [Strands · checkpoints and memory · long term memory carry facts across conversations](https://strandsagents.com/docs/user-guide/harness/configure/checkpoints-and-memory/#long-term-memory-carry-facts-across-conversations)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Serialize and reload a checkpoint. Look up its operation in the target snapshot. Distinguish an existing receipt, a confirmed absence with valid approval and an unavailable ledger.
+**Your task.** Convert the worker’s progress to JSON and read it back. Look for the operation in the ticket history. Decide what to do if you find a receipt, confirm there is no ticket but approval is valid, or cannot read the history at all.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -137,9 +135,8 @@ Compare the restored operation with the replay in lesson 10. Run a second proces
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **check target receipt** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why an unavailable ticket history is different from an empty one.
+- [ ] I can show how a receipt prevents a duplicate ticket after a crash.
 
 **Review question.** If the target created the ticket after the check but before retry, what operation must it implement atomically?
 

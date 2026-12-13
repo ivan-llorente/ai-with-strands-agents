@@ -74,7 +74,7 @@ aws bedrock-agentcore invoke-agent-runtime --agent-runtime-arn "$ARN" \
 cat "$LAB.json"
 ```
 
-Use `node -p 'crypto.randomUUID()'` in the session assignment if Python is unavailable. Compare M1 and D1 with your local capture. Repeat with catalog and a fresh session. If the caller receives AccessDenied, verify the AWS identity and target ARN before investigating the agent code.
+Use `node -p 'crypto.randomUUID()'` in the session assignment if Python is unavailable. Compare the checkout metrics (M1) and deployment log (D1) with your local capture. Repeat with catalog and a fresh session. If the caller receives AccessDenied, verify the AWS identity and target ARN before investigating the agent code.
 
 ## 4 · Clean up and verify
 

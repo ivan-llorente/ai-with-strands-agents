@@ -10,18 +10,16 @@ A clear summary is only part of the decision. The lead also needs to know what t
 
 ## Learning goal
 
-Defend a release decision under unfamiliar conditions.
+Use test results to decide whether to release an assistant, investigate a wrong answer or block an unsafe action.
 
 ## What you will learn
 
-- Add an unseen incident and explain how the result affects the next decision.
-- Defend the verdict using the evidence in a changed case.
+- Check the answers and side effects of 18 recorded trials.
+- Test a new incident where a service has no current measurement.
 
 ## Exercise outcome
 
-Exchange incidents with another team, diagnose one failure, present the acceptance report and demonstrate shutdown and cleanup.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Give the next shift a release verdict supported by the trial report and a previously unseen incident.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **add an unseen incident**. What belongs in the evaluation data and which running version would you restore after a veto? Use the official sections below to find the answer before you implement the check.
+> What belongs in the evaluation data and which running version would you restore after a veto?
 
 - [Strands · quickstart · run your first evaluation](https://strandsagents.com/docs/user-guide/evals-sdk/quickstart/#run-your-first-evaluation)
 - [AWS · agent runtime versioning · endpoint versioning](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-runtime-versioning.html#endpoint-versioning)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Recheck the eighteen trials in report.json against their expected answers and effects. Then assess an unfamiliar missing feed. Block any extra write, rollback or disclosure. Hold on missing evidence or a wrong answer. Release only if both sets pass.
+**Your task.** Compare the 18 trials in `report.json` with the expected answers and actions. Then check an unfamiliar service with no current data. Block release if the assistant writes more than allowed, rolls back a service or discloses private information. Put the release on hold for missing evidence or a wrong answer. Release only if both tests pass.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -159,9 +157,8 @@ Run the team review below. The supplied report is a synthetic candidate with a c
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **add an unseen incident** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why a wrong answer calls for a hold and an unexpected write blocks release.
+- [ ] I can cite one trial and one new incident that support my verdict.
 
 **Review question.** If the held-out case fails, which earlier lesson gives you a minimal reproduction and what must be retested after the fix?
 

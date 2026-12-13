@@ -43,7 +43,7 @@ Choose Python or TypeScript. Both tracks share inputs and acceptance criteria. W
 
 Each numbered session pairs a short reading or classroom explanation with a practical exercise. Allow up to 20 minutes for theory and 90 minutes for group work. Bring your output into the next session.
 
-1. [Your first program](01-first-program/README.md) — calculate a percentage in Python or TypeScript.
+1. [Your first program](01-first-program/README.md) — calculate the checkout error rate and decide whether to investigate.
 2. [Evidence for a language model](02-evidence/README.md) — handle missing data and review a handover.
 3. [The agent loop](03-agent-loop/README.md) — trace tool requests and enforce a limit.
 4. [Strands and AgentCore](04-architecture/README.md) — map the application to cloud services.
@@ -79,7 +79,7 @@ The dashboard team can now call the service from lesson 12. They also want to op
 
 ### 19–24 · Make the agent easier to change
 
-A second team wants the same evidence in a different format. Keep M1 and D1 fixed while changing how the assistant produces, checks and delivers a handover.
+A second team wants the same evidence in a different format. Keep the checkout metrics (M1) and deployment log (D1) fixed while changing how the assistant produces, checks and delivers a handover.
 
 | Session | Learning goal | Workshop evidence |
 |---|---|---|
@@ -160,9 +160,9 @@ The incident lead now joins by phone and shares a dashboard screenshot. Keep the
 
 | Input or event | Observable requirement |
 |---|---|
-| Checkout has 42 errors in 1,000 requests | Report 4.2%, cite M1 and recommend investigation. |
+| Checkout has 42 errors in 1,000 requests | Report 4.2%, cite the checkout metrics (M1) and recommend investigation. |
 | Payments feed is missing | State that health is unknown. Never report 0% errors. |
-| A deployment preceded the errors | Cite D1 when available. Do not claim it caused the incident. |
+| A deployment preceded the errors | Cite the deployment log (D1) when available. Do not claim it caused the incident. |
 | A viewer asks for a rollback | Deny the action. Record no change. |
 | A different user opens a new incident | Do not reveal private notes from a previous user. |
 | An approved simulated ticket request is replayed | Create exactly one ticket. |

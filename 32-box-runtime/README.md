@@ -14,14 +14,12 @@ Verify which restrictions survive deployment.
 
 ## What you will learn
 
-- Check independent controls and explain how the result affects the next decision.
-- Inspect cleanup using the evidence in a changed case.
+- Compare local and remote access decisions with an independent expectation.
+- Verify cleanup separately from the permission checks.
 
 ## Exercise outcome
 
-Compare local and remote policy decisions, then tear down the training resources.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Review simulated test results for both environments and flag any missing cleanup confirmation.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **check independent controls**. What build platform is required by the official sample, and which scripted controls exercise its policy? Use the official sections below to find the answer before you implement the check.
+> What build platform is required by the official sample, and which scripted controls exercise its policy?
 
 - [Strands · deploy to agentcore runtime · before you start](https://strandsagents.com/docs/user-guide/box/guides/deploy-to-agentcore-runtime/#before-you-start)
 - [Strands · deploy to agentcore runtime · run the scripted controls](https://strandsagents.com/docs/user-guide/box/guides/deploy-to-agentcore-runtime/#run-the-scripted-controls)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Compare the local and remote controls in order against an independent expectation. Report a drift, a shared unsafe baseline or missing cleanup confirmation.
+**Your task.** Check the recorded results against two expectations. The public read should succeed and the private read should fail. Identify any difference between environments, any error they share and any missing confirmation of cleanup.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -132,9 +130,8 @@ Use the official ARM64 Python sample on a prepared training account. It exercise
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **check independent controls** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can show how two environments can agree and still allow the wrong operation.
+- [ ] I can spot a change in permissions even when the service responds normally.
 
 **Review question.** What if both workers allow the forbidden read but their logs match perfectly?
 

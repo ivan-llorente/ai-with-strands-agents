@@ -153,7 +153,7 @@ run(process.argv.includes("--missing"), process.argv.includes("--limit") ? 1 : 2
 <details>
 <summary>Expected output · the modified chooser</summary>
 
-Run `python solution.py --missing` or `node solution.ts --missing`. The new branch requests D1 once. On the next turn the deployments key is present, so the chooser reports unknown health.
+Run `python solution.py --missing` or `node solution.ts --missing`. The new branch requests the deployment log (D1) once. On the next turn the deployments key is present, so the chooser reports unknown health.
 
 Now run `python solution.py --missing --limit` or `node solution.ts --missing --limit`. Both tracks should print the following trace.
 

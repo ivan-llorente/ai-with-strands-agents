@@ -14,14 +14,12 @@ Translate an access rule into an enforceable decision.
 
 ## What you will learn
 
-- Evaluate the exact request and explain how the result affects the next decision.
-- Count simulated writes using the evidence in a changed case.
+- Check the caller’s role, requested action and approval together.
+- Verify that a refused request leaves the ticket store unchanged.
 
 ## Exercise outcome
 
-Show an allowed read, a denied write and an unchanged store. Test the direct path too.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare the ticket count after an allowed read, a refused write and an approved write.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **evaluate the exact request**. Which verified fields should a policy use, and what must you test before enforcing it? Use the official sections below to find the answer before you implement the check.
+> Which verified fields should a policy use, and what must you test before enforcing it?
 
 - [AWS · policy core concepts · concept cedar](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html#concept-cedar)
 - [AWS · policy validate policies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-validate-policies.html#policy-validate-policies)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Allow known roles to read checkout. Allow only a lead with a matching approved proposal to create a simulated ticket. Start with an empty store and count changes after each independent request.
+**Your task.** Start each case with an empty ticket list. Viewers and leads can read checkout data. Only a lead with approval for the proposed ticket can create it. Print the decision and the number of tickets after each request.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -129,9 +127,8 @@ Use the Policy tutorial with a disposable gateway. Inspect the generated Cedar s
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **evaluate the exact request** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can show why permission to read checkout data does not authorize creating a ticket.
+- [ ] I can show the ticket count before and after a viewer tries to create a ticket.
 
 **Review question.** If the target also accepts direct requests, where else must the same restriction hold?
 

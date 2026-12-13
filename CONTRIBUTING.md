@@ -15,6 +15,14 @@ Introduce each project through the team the learner joins, the recurring problem
 
 Before a lesson’s objectives, explain which part of the project already works, what still gets in the way and why this lesson matters. A short paragraph may be enough. Keep dialogue only when it reveals a real decision or misunderstanding. Cut details that add reading time without helping someone understand the work. When reviewing context, leave the exercise, inputs, success criteria and solutions intact.
 
+## Write for a first-time reader
+
+- Open with a question the learner can answer by the end. Explain who needs the answer and what they will do with it.
+- Use concrete nouns and active verbs. Name the person, program or service that makes each decision. Describe technical terms in plain English when they first matter.
+- Give a source its everyday name before its identifier, such as “checkout metrics (M1)”. Keep exact identifiers in code, data and output. Use the name alone when the reader already knows the source.
+- Show a small example before asking learners to generalize. Explain what changes when one input changes. Say which parts run locally, which are simulated and which require a live service.
+- Read each objective and completion check without the lesson title. If it could fit an unrelated lesson, name the specific skill or evidence. Remove repeated instructions and sentences that merely announce the next heading.
+
 ## Teach the concept before showing the answer
 
 - Open each lesson in the instructor’s voice. Connect the first new term to a previous result and ask learners to predict something they can observe.

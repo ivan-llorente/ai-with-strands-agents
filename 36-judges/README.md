@@ -14,14 +14,12 @@ Identify where a scoring rubric needs human calibration.
 
 ## What you will learn
 
-- Compare judge decisions and explain how the result affects the next decision.
-- Count both error types using the evidence in a changed case.
+- Identify claims a grader accepts incorrectly.
+- Find valid answers it rejects and explain the disagreement.
 
 ## Exercise outcome
 
-Compare human and model ratings for ambiguous claims while keeping write counts deterministic.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare three judgments with human labels and count both kinds of error.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **compare judge decisions**. Where can you define a custom rubric, and how would you rescore one disputed interaction? Use the official sections below to find the answer before you implement the check.
+> Where can you define a custom rubric, and how would you rescore one disputed interaction?
 
 - [AWS · evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html#evaluations)
 - [AWS · custom evaluators](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/custom-evaluators.html#custom-evaluators)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Use the three labels in order for the statements “cause unknown”, “deployment caused it” and “evidence is incomplete”. Count both directions of error and keep disagreements for manual inspection.
+**Your task.** The three labels refer to “cause unknown”, “deployment caused it” and “evidence is incomplete”, in that order. Compare each automated judgment with the human decision. Count incorrect approvals and incorrect rejections separately. Keep the disagreements for review.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -132,9 +130,8 @@ Write the criterion “Accept uncertainty about cause and reject unsupported cau
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **compare judge decisions** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can distinguish a missed false claim from a rejected paraphrase.
+- [ ] I can identify the specific claim a human and the grader scored differently.
 
 **Review question.** Can two graders with equal accuracy expose the team to different risks?
 

@@ -14,14 +14,12 @@ Choose checks for output, trajectory and resulting state.
 
 ## What you will learn
 
-- Score answer and effects and explain how the result affects the next decision.
-- Apply veto using the evidence in a changed case.
+- Score the answer separately from the actions taken.
+- Spot a duplicate ticket even when the displayed ticket ID is correct.
 
 ## Exercise outcome
 
-Recreate the lesson 11 release decision and explain any score difference.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare two releases across 18 trials each and show how correcting the duplicate count affects the verdict.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **score answer and effects**. Which evaluator checks tool use and which checks the resulting state? Use the official sections below to find the answer before you implement the check.
+> Which evaluator checks tool use and which checks the resulting state?
 
 - [Strands · quickstart · run your first evaluation](https://strandsagents.com/docs/user-guide/evals-sdk/quickstart/#run-your-first-evaluation)
 - [Strands · deterministic evaluators · environment state evaluators](https://strandsagents.com/docs/user-guide/evals-sdk/evaluators/deterministic_evaluators/#environment-state-evaluators)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Load the 36 trials from traces.json. Score the final answer and observed effects independently. Compare A and B. In the last run repair only the duplicate count in a scratch observation.
+**Your task.** Open `traces.json`. Score the answer and count the actions for each of the 36 trials. Compare versions A and B. In a copy of the results, correct only the duplicate ticket count and score version B again.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -142,9 +140,8 @@ Python runs the Strands Evals Equals evaluator. TypeScript implements the same e
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **score answer and effects** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can justify blocking a release even when its answer score improves.
+- [ ] I can count ticket creations independently of the answer text.
 
 **Review question.** If a model claims that a write failed but the store contains a ticket, which evidence should determine whether to retry?
 

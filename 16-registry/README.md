@@ -14,14 +14,12 @@ Separate finding a tool from having permission to call it.
 
 ## What you will learn
 
-- Select one active version and explain how the result affects the next decision.
-- Check caller access using the evidence in a changed case.
+- Identify the active version before checking access.
+- Stop a lookup when two versions claim to be current.
 
 ## Exercise outcome
 
-Select the active runbook tool from two versions and demonstrate a denied invocation.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Report which version was selected and whether the caller could use it.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **select one active version**. Which metadata helps find a resource, and who authorizes its invocation? Use the official sections below to find the answer before you implement the check.
+> Which metadata helps find a resource, and who authorizes its invocation?
 
 - [AWS · registry key capabilities · registry hybrid search](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-key-capabilities.html#registry-hybrid-search)
 - [AWS · registry get started](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-get-started.html#registry-get-started)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Filter two versions by lifecycle before looking at caller access. Fail closed if there are two active records. Print the selected version even when its call is denied.
+**Your task.** Find the active version first. If two versions are active, stop. If only one is active, report which one you selected, then check whether the caller can use it. Show the version even when access is denied.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -125,9 +123,8 @@ Use the current AWS Agent Registry quick start and its agent-registry namespace.
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **select one active version** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can distinguish an ambiguous catalog entry from a denied call.
+- [ ] I can explain why the client stops if two versions are active.
 
 **Review question.** What should happen if the catalog still lists a version after its endpoint has been retired?
 

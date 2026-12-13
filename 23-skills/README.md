@@ -14,14 +14,12 @@ Turn a team procedure into reusable instructions.
 
 ## What you will learn
 
-- Load reviewed procedure and explain how the result affects the next decision.
-- Check cited evidence using the evidence in a changed case.
+- Identify the source required to report a measured rate.
+- Decide when to report uncertainty and when to request review.
 
 ## Exercise outcome
 
-Apply a handover skill to checkout and payments and flag a missing source.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Apply the same handover instructions to checkout and payments. Flag any rate that lacks a source.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **load reviewed procedure**. How does the agent discover the description before loading the full skill? Use the official sections below to find the answer before you implement the check.
+> How does the agent discover the description before loading the full skill?
 
 - [Strands · skills · what are skills](https://strandsagents.com/docs/user-guide/sdk/plugins/skills/#what-are-skills)
 - [Strands · skills · how skills work](https://strandsagents.com/docs/user-guide/sdk/plugins/skills/#how-skills-work)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Read the handover skill in this folder. Require M1 for a measured rate. When evidence is unavailable, state uncertainty. A friendly number with no source must trigger review.
+**Your task.** Read the handover instructions in this folder. If the rate is missing, report that it’s unknown. If the draft includes a rate, check it against the checkout metrics (M1). Send any unsupported number for review.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -123,9 +121,8 @@ Inspect the supplied skills/handover/SKILL.md. Compare it with the ticket skill 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **load reviewed procedure** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can distinguish missing payments data from an unsupported checkout claim.
+- [ ] I can explain what the assistant should report when payments data is missing.
 
 **Review question.** Should a skill that mentions approval be allowed to grant it?
 

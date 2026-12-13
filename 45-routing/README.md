@@ -14,14 +14,12 @@ Decide when to route a request automatically and when to ask for clarification.
 
 ## What you will learn
 
-- Apply threshold and explain how the result affects the next decision.
-- Route or clarify using the evidence in a changed case.
+- Apply a confidence threshold to a proposed destination.
+- Measure how often the assistant asks for clarification as the threshold changes.
 
 ## Exercise outcome
 
-Compare routing thresholds on labeled lookup, review and ambiguous requests. Keep authorization separate.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare correct routes and clarification counts at three thresholds without executing an action.
 
 ## Before the workshop
 
@@ -34,12 +32,12 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **apply threshold**. Which use case fits routing, and what input would you send to Decider v2? Use the official sections below to find the answer before you implement the check.
+> Which use case fits routing, and what input would you send to Decider v2?
 
 - [Strands · introducing strands decider v2 · what can you build with it](https://strandsagents.com/blog/introducing-strands-decider-v2/#what-can-you-build-with-it)
 - [Strands · introducing strands decider v2 · how do i run it](https://strandsagents.com/blog/introducing-strands-decider-v2/#how-do-i-run-it)
 
-Use these (text, proposal, score, correct route) rows for every run.
+In the first request, the user wants to see the checkout metrics (M1). Each row lists the user’s words, the proposed destination, its confidence score and the correct response.
 
 - Show M1, lookup, 0.9, lookup
 - Check the draft, review, 0.8, review
@@ -47,13 +45,13 @@ Use these (text, proposal, score, correct route) rows for every run.
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** For each threshold count exact matches and clarification requests. Route scores at or above the threshold to the proposed destination. Otherwise ask. Never execute the proposal.
+**Your task.** For each confidence threshold, choose the suggested destination if the score reaches the threshold. Otherwise ask the user to clarify. Count correct decisions and requests for clarification. Stop before calling any tool.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -136,9 +134,8 @@ Use the Decider example to classify the three texts with your own route descript
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **apply threshold** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain the cost of asking too often and the risk of guessing.
+- [ ] I can compare the number of correct routes at two confidence thresholds.
 
 **Review question.** What cost would you assign to a needless clarification compared with a wrong referral?
 

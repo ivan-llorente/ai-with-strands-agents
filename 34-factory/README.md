@@ -14,14 +14,12 @@ Judge an automated patch using independent evidence.
 
 ## What you will learn
 
-- Replay boundary cases and explain how the result affects the next decision.
-- Reject regression using the evidence in a changed case.
+- Test a proposed fix against both missing and zero values.
+- Identify which service breaks under each version.
 
 ## Exercise outcome
 
-Review a prepared diff, rerun the failing test and check that a genuine zero stays zero. No repository write access required.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare three versions of the fallback and record the first failing example for each.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **replay boundary cases**. Who determines completion in the Factory example, and what evidence should remain independent of the author? Use the official sections below to find the answer before you implement the check.
+> Who determines completion in the Factory example, and what evidence should remain independent of the author?
 
 - [Strands · introducing strands factory · what it does](https://strandsagents.com/blog/introducing-strands-factory/#what-it-does)
 - [Strands · introducing strands factory · the agent doesnt decide when its done](https://strandsagents.com/blog/introducing-strands-factory/#the-agent-doesnt-decide-when-its-done)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Compare the original fallback, the proposed truthiness patch and the explicit missing-value patch on identical data. Record the failed input for each candidate and review the supplied diff.
+**Your task.** Run the same inputs through the original code and both proposed fixes. One fix treats zero as missing. The other checks explicitly for missing data. Compare their first failures with the proposed change shown in the file.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -133,9 +131,8 @@ Read candidate.diff and identify the line that changes zero. Use a scratch copy 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **replay boundary cases** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why treating every zero as missing breaks a healthy service.
+- [ ] I can name the example that rules out each faulty patch.
 
 **Review question.** If the change also updated the expected outputs, how would you recover an independent verdict?
 

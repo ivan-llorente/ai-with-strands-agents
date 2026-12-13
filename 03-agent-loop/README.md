@@ -8,7 +8,7 @@ So far, you’ve chosen every record yourself. This is the first time we’ll co
 
 ## Learning goal
 
-Learn to distinguish decisions made by a model from actions controlled by the application that runs it.
+Read a sequence of events and tell which action the model requested, which action the application ran and why it stopped.
 
 ## What you will learn
 
@@ -41,7 +41,7 @@ For this course, an agent is a system in which a model can choose the next step 
 
 ## Read the trace
 
-Open the official [Strands agent loop guide](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#how-the-loop-works). Locate the transition from a tool result back to the model. In the diagram below, find the arrow that carries M1 across that boundary.
+Open the official [Strands agent loop guide](https://strandsagents.com/docs/user-guide/sdk/agents/agent-loop/#how-the-loop-works). Locate the transition from a tool result back to the model. In the diagram below, find the arrow that carries the checkout metrics (M1) across that boundary.
 
 ```mermaid
 sequenceDiagram
@@ -54,16 +54,16 @@ sequenceDiagram
     M-->>H: Request checkout metrics
     H->>T: Read metrics
     T-->>H: 4.2% errors (M1)
-    H->>M: Add M1 to the conversation
+    H->>M: Add the checkout metrics (M1) to the conversation
     M-->>H: Request deployment history
     alt Tool budget remains
         H->>T: Read deployments
         T-->>H: Release at 08:55 UTC (D1)
-        H->>M: Add D1 to the conversation
+        H->>M: Add the deployment log (D1) to the conversation
         M-->>H: Investigate, cause unknown
         H-->>U: Report both observations
     else Budget exhausted
-        H-->>U: Stop before reading D1
+        H-->>U: Stop before reading the deployment log (D1)
     end
 ```
 
@@ -110,7 +110,7 @@ A limit on tool calls alone cannot bound the duration of a slow request. In a de
 
 ## Try it
 
-[Run the lab](lab.md). Predict which rows disappear when M1 is unavailable. Then explain whether a confident answer could compensate for missing evidence.
+[Run the lab](lab.md). Predict which rows disappear when the checkout metrics (M1) are unavailable. Then explain whether a confident answer could compensate for missing evidence.
 
 <details>
 <summary>Worked example · trace a missing reading</summary>

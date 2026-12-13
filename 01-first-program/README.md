@@ -2,48 +2,60 @@
 
 [Previous · Incident brief](../00-welcome/README.md)
 
-Every checkout handover needs the same first check. What fraction of requests failed, and does the team’s rule call for an investigation?
+**Should the next shift investigate checkout?** The checkout metrics (M1) show that 42 of the last 1,000 requests failed. The checkout runbook (R1) is the team’s guide for handling incidents. It says to investigate when **more than 2%** of requests fail.
 
-The team needs a consistent answer even when a reading falls exactly on the threshold. Your first program will calculate the error rate. You’ll decide what the result means. Later, the assistant will be able to request that same calculation.
+You’ll use Python or TypeScript to calculate the percentage. You’ll then apply the rule yourself and write one sentence for the next shift.
 
 ## Learning goal
 
-Learn to read, modify and run a small program independently. Use the relationship between inputs, calculations and outputs to predict what the program will do and explain unexpected results.
+Learn to write and test a small program that calculates a percentage. Use the result to decide whether to investigate, and recognize when there’s too little information to decide.
+
+## Why this belongs in an AI assistant
+
+When someone asks the assistant “How often is checkout failing?”, you want an answer you can verify. Put the formula in code so the same counts always give the same result.
+
+- **Today** you’ll run that calculation and test its limits.
+- **[Lesson 02](../02-evidence/README.md)** turns it into a function that checks the inputs before dividing.
+- **[Lesson 06](../06-tools/README.md)** lets a Strands agent request the rate through a tool. The model chooses when to ask. The tool does the arithmetic.
 
 ## What you will learn
 
-- Run and edit a script from the course folder using Python or TypeScript.
-- Identify the input variables, explain the formula and predict the printed output after an edit.
-- Recognize when a calculation cannot produce a meaningful result.
-
-> [!TIP]
-> In this section we’ll run our first program. Before typing any commands, point to the two numbers in M1. Which number belongs below the division sign? Keep that prediction beside you as you read the script.
+- Run a script, change its inputs and predict how the result will change.
+- Explain why you divide failures by the total number of requests.
+- Distinguish a rate above the threshold, a rate exactly at it and a rate you cannot calculate.
 
 ## Exercise outcome
 
-Run the supplied script to produce a one-line checkout report. Use the rate to decide whether the next shift should investigate under rule R1. You can complete this exercise without AWS credentials or a model. Later, the assistant will use a tool to retrieve this measurement.
+Test the supplied script with four pairs of numbers. Then write your own version from memory and give the next shift a one-sentence recommendation. Cite the measurement and the rule you used. Everything runs locally without AWS or a model.
 
-![M1 records 42 errors in 1,000 requests. The program calculates 4.2%. Under R1, a rate above 2% calls for investigation.](checkout-rate.webp)
+## How to read the calculation
+
+The **error rate** is the percentage of all requests that failed. Divide the number of failures by the total number of requests, then multiply by 100.
+
+`42 / 1000 = 0.042`. That means 4.2 failures per 100 requests on average. The calculation gives you **4.2%**. The rule tells you to **investigate**. Neither tells you what caused the failures.
+
+![Checkout metrics (M1) show 42 errors in 1,000 requests. The program calculates 4.2%. Under the runbook (R1), a rate above 2% calls for investigation.](checkout-rate.webp)
 
 <details>
 <summary>Compare both outcomes of the 2% rule</summary>
 
 ```mermaid
 flowchart TD
-    M["M1 · 42 errors in 1,000 requests"] --> C["Calculate 100 × errors / requests"]
+    M["Checkout metrics (M1) · 42 errors in 1,000 requests"] --> C["Calculate 100 × errors / requests"]
     C --> R["Report 4.2%"]
-    R --> Q{"Above 2% under R1?"}
+    R --> Q{"Above the 2% threshold in the runbook (R1)?"}
     Q -->|Yes| I["Investigate"]
-    Q -->|No| N["R1 does not require investigation"]
+    Q -->|No| N["The rule does not require an investigation"]
 ```
 
 </details>
 
-The script calculates and displays the percentage. You apply the rule. Only the original counts belong to M1. Treat changes to those counts as experiments.
+> [!TIP]
+> Keep the total at 1,000 and change the error count to 20. Would the team still have to investigate? Decide before you run the program.
 
 ## Before you start
 
-A source file holds instructions. A runtime executes them. An editor lets you change the file, and a terminal lets you run it. The terminal has a current folder, so a correct command can fail if you run it from the wrong place.
+Choose one language. You’ll **edit** a file in a code editor, **run** it from a terminal and **read** the result in that terminal. Python or Node.js executes the instructions in the file. The terminal displays the result so you can check your prediction.
 
 ## Clone the course repository
 
@@ -63,13 +75,15 @@ Run the commands below from this top-level folder. Choose one track.
 
 ### Option A · Python
 
-Choose **one** setup below. Both create a private `.venv` directory for this repository. If you already have a working environment, keep it and skip creation. What matters is which Python runs the file. The result should be the same on both paths.
+A virtual environment keeps this course’s Python packages separate from other projects. This script uses only Python’s built-in features. We’ll create the environment now so it’s ready when the first package is needed.
+
+Choose **uv** or **the standard library**. Both create a folder called `.venv`. If it already exists, skip the creation commands and use the run command for your setup.
 
 #### With uv
 
 [Install uv for your operating system](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and reopen your terminal. uv is a tool that can install Python, create an isolated environment and run commands inside it. Python still executes your script.
 
-From the course root, use the same commands in PowerShell, macOS or Linux.
+From the course root, run these commands in PowerShell, macOS or Linux. **You can skip activation** because `uv run` selects the environment for this command. To use `python` directly instead, [activate it in your terminal](../extras/README.md#python-with-uv).
 
 ```bash
 uv --version
@@ -79,7 +93,7 @@ uv run --no-project python -c "import sys; print(sys.executable)"
 uv run --no-project python 01-first-program/report.py
 ```
 
-Which command [installs Python 3.12](https://docs.astral.sh/uv/guides/install-python/#installing-a-specific-version) and which [creates the environment](https://docs.astral.sh/uv/pip/environments/#creating-a-virtual-environment)? Look for `.venv` in the printed path. [The --no-project option](https://docs.astral.sh/uv/reference/cli/#uv-run--no-project) lets us run a standalone script without synchronizing a uv project. From the repository root, repeat only the last command after editing the program. No activation or `uv init` is needed.
+Which command [installs Python 3.12](https://docs.astral.sh/uv/guides/install-python/#installing-a-specific-version) and which [creates the environment](https://docs.astral.sh/uv/pip/environments/#creating-a-virtual-environment)? Look for `.venv` in the printed path. [The --no-project option](https://docs.astral.sh/uv/reference/cli/#uv-run--no-project) lets us run a standalone script without synchronizing a uv project. From the repository root, repeat only the last command after editing the program.
 
 In later lessons, see [installing course packages with uv](../SETUP.md#using-uv). The [uv quick reference](../extras/README.md#python-with-uv) covers changes of directory and interpreter checks.
 
@@ -107,7 +121,10 @@ python3.12 -m venv .venv
 
 #### Read the program on either Python path
 
-Open [report.py](report.py). A variable gives a value a name. The expression inside braces computes a percentage. The format specifier `.1f` displays one decimal place.
+Open [report.py](report.py). Read the two lines in order.
+
+1. `errors, requests = 42, 1000` gives names to the two counts. These names are **variables**. Changing the values lets you test another reading without changing the formula.
+2. Inside the braces, `100 * errors / requests` calculates the percentage. The `:.1f` displays one decimal place. `print` sends the finished line to the terminal.
 
 In the [Python tutorial on numbers](https://docs.python.org/3.12/tutorial/introduction.html#numbers), find the division operator. Predict the result of `42 / 1000` before multiplying by 100.
 
@@ -121,7 +138,11 @@ npm --version
 node 01-first-program/report.ts
 ```
 
-Open [report.ts](report.ts). The word `const` gives a value a name that cannot be reassigned. The annotation `: number` tells a type checker what belongs there. The method `toFixed(1)` displays one decimal place.
+Open [report.ts](report.ts). Read the three lines in order.
+
+1. `const errors: number = 42` names the failure count. The `: number` annotation tells a type checker what kind of value belongs here.
+2. `const requests: number = 1000` names the total. `const` prevents reassignment during a run. You can edit either value before the next run.
+3. `100 * errors / requests` calculates the percentage. `toFixed(1)` displays one decimal place. `console.log` sends the finished line to the terminal.
 
 Compare [TypeScript’s everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-annotations-on-variables) with [Node.js 24 type stripping](https://nodejs.org/docs/latest-v24.x/api/typescript.html#type-stripping). Identify the annotation that Node removes and the arithmetic that it actually executes.
 
@@ -129,17 +150,19 @@ Compare [TypeScript’s everyday types](https://www.typescriptlang.org/docs/hand
 
 ## Workshop · Make a decision from the output
 
-Run the original script. The three fields identify the service, the percentage of failed requests and the source record.
+Run the original script. Read the three fields from left to right. The service is checkout, its error rate is 4.2%, and the source is the checkout metrics (M1).
 
 ```text
 checkout | 4.2% | M1
 ```
 
-Open the file for your track in your editor. For each row, predict the result, edit the two numbers, save and repeat the run command. Decide whether R1 requires investigation. If you have a partner, compare your reasoning before opening the answers.
+Only the first row is the incident record. The other rows are experiments. The script always prints the source label `M1` because that label is fixed in the code.
+
+For each row, predict the percentage, edit the counts, save the file and rerun it. Compare your prediction with the output. Choose **investigate**, **threshold not exceeded** or **insufficient data**. If you have a partner, compare decisions before opening the answers.
 
 | Test | Errors | Requests |
 |---|---:|---:|
-| Original M1 | 42 | 1,000 |
+| Checkout metrics (M1) | 42 | 1,000 |
 | Exactly at the threshold | 20 | 1,000 |
 | No failures | 0 | 1,000 |
 | No traffic | 0 | 0 |
@@ -177,24 +200,24 @@ console.log(`checkout | ${(100 * errors / requests).toFixed(1)}% | M1`)
 <summary>Expected output · compare all four runs</summary>
 
 - **4.2%** exceeds 2%. Investigate. The number alone cannot establish the cause.
-- **2.0%** equals the threshold. R1 applies only above it.
+- **2.0%** equals the threshold. The runbook (R1) requires investigation only above 2%.
 - **0.0%** means the sample contained 1,000 requests and no failures.
 - **Zero requests** gives Python a `ZeroDivisionError`. Node.js prints `NaN`, meaning “not a number”. The team needs an unknown status because there was no traffic to measure.
 
-**Example recommendation.** “Investigate checkout because 42 of 1,000 requests failed (4.2%, M1), exceeding the 2% threshold in R1.”
+**Example recommendation.** “The checkout metrics (M1) show that 4.2% of requests failed, so we should investigate under the runbook’s 2% rule (R1).”
 
 If you got 0.042, you calculated the fraction. Multiply by 100 to express it as a percentage. Compare the original [Python](report.py) or [TypeScript](report.ts) script with your edited copy.
 
 </details>
 
-Restore 42 and 1000. Save, reopen the terminal in the course folder and run the script again. Write a one-sentence recommendation that cites M1 and R1.
+Restore the original counts, save the file and rerun it from a new terminal at the course root. Write your recommendation using the measured rate, the rule and the action it calls for.
 
 ## Completion checklist
 
-- [ ] I can reopen the terminal and reproduce the original output without reinstalling anything.
+- [ ] I can run my own script and explain how 42 failures in 1,000 requests become 4.2%.
 - [ ] I can explain why 42 and 20 errors in 1,000 requests lead to different decisions.
 - [ ] I can explain why zero requests cannot establish that checkout is healthy.
 
-Save the command for your track and your one-sentence recommendation. Lesson 02 turns this calculation into a function that can check several services.
+Keep your run command and recommendation. In lesson 02, you’ll make the program handle the zero-requests case before it tries to divide.
 
 [Next · Handle missing evidence](../02-evidence/README.md)

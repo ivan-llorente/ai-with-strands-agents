@@ -8,11 +8,11 @@ In this section we will put the [lesson 06 Strands agent](../06-tools/README.md)
 
 ## Learning goal
 
-Learn to expose a tested agent through a stable interface and verify its behavior independently of where it runs.
+Make an agent available to another application and test that it returns the expected data. A server can be online even when the lookup fails.
 
 ## What you will learn
 
-- Distinguish application readiness from evidence that a specific invocation worked.
+- Explain why the server’s health check and a real lookup need separate tests.
 - Translate a limited JSON request into a read-only agent run and handle invalid input.
 - Compare local and packaged behavior and identify what a cloud deployment adds.
 

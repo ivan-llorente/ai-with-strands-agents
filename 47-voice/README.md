@@ -14,14 +14,12 @@ Distinguish a conversational interruption from cancellation of an operation.
 
 ## What you will learn
 
-- Interrupt playback and explain how the result affects the next decision.
-- Check operation receipt using the evidence in a changed case.
+- Track playback and ticket creation independently.
+- Distinguish a cancellation request from a confirmed cancellation.
 
 ## Exercise outcome
 
-Interrupt a spoken handover and verify which work stopped.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Replay the interruption and report what happened to the voice and the pending ticket.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **interrupt playback**. What changes when the speaker talks over the agent? Which channel carries the interruption? Use the official sections below to find the answer before you implement the check.
+> What changes when the speaker talks over the agent? Which channel carries the interruption?
 
 - [Strands · quickstart · talk over the agent](https://strandsagents.com/docs/user-guide/sdk/bidi/quickstart/#talk-over-the-agent)
 - [AWS · runtime bidirectional streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-bidirectional-streaming.html#runtime-bidirectional-streaming)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
 
-**Your task.** Replay a single approved request. Start with speech playing and work pending. Stop playback on barge-in. A cancel request alone leaves work pending. Preserve the first terminal acknowledgement.
+**Your task.** Start with the assistant speaking and an approved ticket request in progress. Stop playback when the engineer interrupts. Keep the ticket pending until the service confirms creation or cancellation. Keep the first final reply.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 [
@@ -126,9 +124,8 @@ Use the Python voice quick start with a read-only time lookup. Speak over playba
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **interrupt playback** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can name the event that confirms whether the ticket was created or cancelled.
+- [ ] I can show when playback stopped and when the ticket service replied.
 
 **Review question.** If connectivity drops immediately after barge-in, what must you check before retrying?
 

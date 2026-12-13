@@ -8,7 +8,7 @@ We’ll map where the code runs, where the model makes a decision and where the 
 
 ## Learning goal
 
-Learn to separate application logic, model inference, hosting and access control when designing an AI application.
+Identify where a model chooses a tool, where code runs it and where the application checks permission. Use that map to diagnose a failed request.
 
 ## What you will learn
 
@@ -41,12 +41,12 @@ flowchart TD
     M -->|Tool request or answer| H
     H -->|Metrics lookup| G["AgentCore Gateway"]
     G -->|Allowed request| T["Metrics service"]
-    T -->|Observation M1| G
+    T -->|Checkout metrics M1| G
     G -->|Tool result| H
     H -->|Handover| U
 ```
 
-Follow M1 back to the application. The metrics service calculates the rate. The Strands application sends that observation to the model on the next turn.
+Follow the checkout metrics (M1) back to the application. The metrics service calculates the rate. The Strands application sends that observation to the model on the next turn.
 
 Read the [AgentCore Runtime hosting guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-agent-runtime) and locate the part of your drawing that you would deploy. In the [AgentCore service overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html#core-services-in-agentcore), compare Runtime and Harness. Which option keeps your own loop in charge?
 
@@ -58,7 +58,7 @@ Before drawing, read [Runtime sessions](https://docs.aws.amazon.com/bedrock-agen
 |---|---|
 | The next shift needs to resume an investigation. | Use Memory with separate user and incident identifiers. Define who may read each record. |
 | A viewer can read metrics but cannot approve changes. | Use Identity for credentials and Policy for calls through Gateway. Check permissions on any direct path too. |
-| An engineer needs to investigate a wrong answer. | Use Observability to trace the lookup and Evaluations to check that the response cites M1. |
+| An engineer needs to investigate a wrong answer. | Use Observability to trace the lookup and Evaluations to check that the response cites the checkout metrics (M1). |
 
 **Failure drill.** Draw a direct connection from the application to a tool that bypasses Gateway. Which rule still protects it?
 
@@ -79,7 +79,7 @@ flowchart TB
     R -.->|Direct path to review| S
 ```
 
-On the laptop, the function returns M1 to the local loop. On AWS, the metrics service returns M1 through Gateway to the hosted loop. The formula stays the same. In both cases the loop supplies the observation to the model on the next turn.
+On the laptop, the function returns the checkout metrics (M1) to the local loop. On AWS, the metrics service returns the same measurement through Gateway to the hosted loop. The formula stays the same. In both cases the loop supplies the observation to the model on the next turn.
 
 The dotted path skips Gateway. Remove direct access or enforce equivalent authorization at the service. In a managed Harness design, AWS coordinates the loop. The team still defines the tools, evidence requirements and access rules.
 
@@ -88,7 +88,7 @@ The dotted path skips Gateway. Remove direct access or enforce equivalent author
 ## Completion checklist
 
 - [ ] My diagrams show where the loop executes and where model inference happens.
-- [ ] I can trace M1 through the application and identify who calculates the rate.
+- [ ] I can trace the checkout metrics (M1) through the application and identify who calculates the rate.
 - [ ] I can mark a path that bypasses Gateway and explain how to restrict it.
 
 Keep both diagrams. In the next lab, use them to identify which data leaves the application when it requests a handover.

@@ -14,14 +14,12 @@ Recognize when trimming or summarizing history changes a decision.
 
 ## What you will learn
 
-- Trim or summarize and explain how the result affects the next decision.
-- Recover approval condition using the evidence in a changed case.
+- Identify which instruction disappears when older messages are dropped.
+- Check whether a summary preserves the original approval requirement.
 
 ## Exercise outcome
 
-Compare a sliding window with a summary and check whether both retain the approval rule.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare the last two messages with a summary and the latest message. Mark where lead approval is still explicit.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **trim or summarize**. When will the context manager reduce history and how does it estimate remaining space? Use the official sections below to find the answer before you implement the check.
+> When will the context manager reduce history and how does it estimate remaining space?
 
 - [Strands · built in modes · automatic context management](https://strandsagents.com/docs/user-guide/sdk/context-management/built-in-modes/#automatic-context-management)
 - [Strands · context estimation · token estimation](https://strandsagents.com/docs/user-guide/sdk/context-management/context-estimation/#token-estimation)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Keep the last two messages, then compare with a trusted summary plus the latest message. Look for the full approval condition in each representation. Change only the summary to demonstrate lossy compression.
+**Your task.** Compare the last two messages with a summary plus the latest message. Look for the full instruction requiring lead approval. Then change only the summary. Can the assistant still see who must approve a rollback?
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -124,9 +122,8 @@ The two-message limit is a teaching stand-in for a token budget. Compare the aut
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **trim or summarize** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why “investigate” loses information from “lead required”.
+- [ ] I can point to the original instruction that disappeared from the recent messages.
 
 **Review question.** If a user writes the same words as a policy, what provenance check is still necessary?
 

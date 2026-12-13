@@ -14,14 +14,12 @@ Bound model-directed handoffs.
 
 ## What you will learn
 
-- Choose handoff and explain how the result affects the next decision.
-- Inspect visit budget using the evidence in a changed case.
+- Limit how many steps agents can take.
+- Check which agents actually ran before the limit was reached.
 
 ## Exercise outcome
 
-Interrupt a reviewer and demonstrate the handoff limit.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare a local answer, a completed handoff and a handoff interrupted by the step limit.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **choose handoff**. How do handoff mechanisms differ across the SDKs and what bounds the work? Use the official sections below to find the answer before you implement the check.
+> How do handoff mechanisms differ across the SDKs and what bounds the work?
 
 - [Strands · swarm · how swarms work](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/#how-swarms-work)
 - [Strands · swarm · safety mechanisms](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/#safety-mechanisms)
@@ -44,13 +42,13 @@ Python returns a status at the iteration limit. TypeScript throws a step-limit e
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
 
-**Your task.** Use a real two-agent swarm with scripted routing. First finish locally, then delegate once. Finally interrupt the review by exhausting the step budget before it can begin. Record observed nodes rather than inferring them from the request.
+**Your task.** Give two agents scripted choices. First let the writer finish alone. Then let it ask the reviewer for help. Finally allow only enough steps for the writer to run. Use the execution history to see whether the reviewer started.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -215,9 +213,8 @@ Compare the SDK-specific termination status and node history. In the final case 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **choose handoff** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can show why asking for a reviewer does not prove the reviewer ran.
+- [ ] I can identify the last agent that ran before the step limit.
 
 **Review question.** How would you distinguish a paused reviewer awaiting input from a swarm stopped by its budget?
 

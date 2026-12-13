@@ -14,14 +14,12 @@ Locate the first wrong observation in a distributed trace.
 
 ## What you will learn
 
-- Compare spans with R1 and explain how the result affects the next decision.
-- Locate first stale value using the evidence in a changed case.
+- Follow one request through lookup and drafting.
+- Identify the first step that used the retired runbook (R0).
 
 ## Exercise outcome
 
-Trace a stale recommendation to R0, restore R1 and replay the request.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare traces where the lookup or the writer introduces the retired rule. Use the active runbook (R1) as your reference.
 
 ## Before the workshop
 
@@ -29,12 +27,12 @@ A trace groups the work for one request. A span records one operation within it,
 
 ```mermaid
 flowchart LR
-    A["Request ID"] --> B["Compare spans with R1"]
+    A["Request ID"] --> B["Check each step against the active runbook (R1)"]
     B --> C["Locate first stale value"]
 ```
 
 > [!TIP]
-> Pause at **compare spans with r1**. How do trace and session identifiers differ, and which span would you inspect before changing a prompt? Use the official sections below to find the answer before you implement the check.
+> How do trace and session identifiers differ, and which span would you inspect before changing a prompt?
 
 - [AWS · observability telemetry · traces](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-telemetry.html#traces)
 - [Strands · traces · understanding traces in strands](https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/traces/#understanding-traces-in-strands)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Filter by request ID and scan the ordered spans. Expect R1 at retrieval and drafting. Report the first divergent step. Replay after fixing the lookup, then inject an error only in drafting.
+**Your task.** Follow one request by its ID. Check the runbook returned by the lookup, then the one cited in the draft. Where did the retired rule (R0) first appear? Fix the lookup, run again, then change only the draft. Both steps should use the current rule (R1).
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -120,7 +118,7 @@ CONSISTENT
 draft R0
 ```
 
-If retrieval returns R1 and drafting emits R0, changing the index misses the failure.
+If the lookup returns the active runbook (R1) but the draft cites the retired one (R0), changing the index misses the failure.
 
 </details>
 
@@ -131,9 +129,8 @@ Follow the Observability setup in a training account. Enable tracing on a dispos
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **compare spans with r1** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can point to the first incorrect result and name the component to fix.
+- [ ] I can show how the trace changes when the writer introduces the error.
 
 **Review question.** What would a missing retrieval span let you conclude about the cause?
 

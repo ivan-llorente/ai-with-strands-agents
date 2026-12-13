@@ -14,14 +14,12 @@ Recognize which behavior depends on the provider.
 
 ## What you will learn
 
-- Check required features and explain how the result affects the next decision.
-- Normalize evidence using the evidence in a changed case.
+- Map two providers’ field names to one report format.
+- Detect unsupported tools and unfinished replies before comparing values.
 
 ## Exercise outcome
 
-Compare two responses against the same schema and record any unsupported options.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare two simulated provider replies and report whether the dashboard can use them interchangeably.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **check required features**. Where would you check whether your chosen model can stream or use tools? Use the official sections below to find the answer before you implement the check.
+> Where would you check whether your chosen model can stream or use tools?
 
 - [Strands · model providers · provider capabilities](https://strandsagents.com/docs/user-guide/sdk/model-providers/#provider-capabilities)
 - [Strands · model providers · supported providers](https://strandsagents.com/docs/user-guide/sdk/model-providers/#supported-providers)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Normalize two fictional provider envelopes to the M1 contract. Reject unsupported tool requests before accepting a candidate. Compare both values and completion flags.
+**Your task.** Both providers report checkout metrics (M1). One uses `source` and `rate`, the other uses `id` and `percent`. Check that the provider supports the requested tools and finished its reply. Then map the fields to the same names and compare their values.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -133,9 +131,8 @@ Pick two real rows from the provider table. Record the model IDs, region and sup
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **check required features** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can identify which provider difference a field rename cannot fix.
+- [ ] I can identify the provider fields that refer to the same measurement.
 
 **Review question.** If one provider truncates a valid-looking JSON object, which signal should prevent publication?
 

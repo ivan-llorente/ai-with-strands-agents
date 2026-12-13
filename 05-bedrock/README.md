@@ -8,7 +8,7 @@ We’ll try the first part of the design from lesson 04. A model drafts the repo
 
 ## Learning goal
 
-Learn to separate what an application asks a model to generate from what the application can verify independently.
+Check a generated report against its sources before sending it to the next shift. Catch both invented values and references to missing evidence.
 
 ## What you will learn
 
@@ -17,7 +17,7 @@ Learn to separate what an application asks a model to generate from what the app
 - Compare output quality and token usage across repeated requests.
 
 > [!TIP]
-> In this section we’ll make our first model request. Take out the diagram from lesson 04. Trace what leaves the laptop. If we leave D1 out, how could we detect a deployment claim that slipped back in?
+> In this section we’ll make our first model request. Take out the diagram from lesson 04. Trace what leaves the laptop. If we leave the deployment log (D1) out, how could we detect a deployment claim that slipped back in?
 
 ## Exercise outcome
 
@@ -29,7 +29,7 @@ A **client** is code that calls a service. Bedrock’s **Converse** operation ta
 
 ```mermaid
 flowchart LR
-    A["M1 and optional D1"] --> P["Build prompt"]
+    A["Checkout metrics (M1) and optional deployment log (D1)"] --> P["Build prompt"]
     P --> M["Converse or stored draft"]
     M --> V{"Matches supplied facts?"}
     A --> V
@@ -50,7 +50,7 @@ A **schema** defines the shape and types of the fields. Our tiny report has an o
 From the repository root, edit [starter.py](starter.py) or [starter.ts](starter.ts). The starter initially rejects every draft. Work solo by writing predictions first, or pair a developer with a reviewer who tries to pass a false claim.
 
 1. Run `python 05-bedrock/starter.py` or `node 05-bedrock/starter.ts`. Find the supplied observations and the separate draft. Replace the TODO with a check for exactly the supplied IDs and values, no extra fields, and a cause of “unknown”. Reject invalid JSON.
-2. Rerun, then append `--omit`. This removes D1 from the prompt only. Predict whether the validator will catch the stale draft. Next, change 4.2% to 9.9% in the draft alone. Restore the original after testing.
+2. Rerun, then append `--omit`. This removes the deployment log (D1) from the prompt only. Predict whether the validator will catch the stale draft. Next, change 4.2% to 9.9% in the draft alone. Restore the original after testing.
 3. Save three runs with columns **mode, input IDs, raw draft, stop reason, input tokens, output tokens, verdict**. For offline runs record “synthetic” and leave token counts blank. Replaying a fixture cannot measure model variability.
 4. Optional live experiment after [account setup](../SETUP.md#optional-live-bedrock-requests). Run the solution below with `--live` three times, then once with `--live --omit` if the training budget permits. Read [usage](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html#bedrock-runtime_Converse-response-usage). Compare token totals and decisions. A live model might correctly omit D1 or add Markdown fences that break parsing. Save that difference for evaluation.
 
@@ -157,7 +157,7 @@ console.log(validate(raw) ? "ACCEPT" : "REJECT")
 <details>
 <summary>Expected output and explanation</summary>
 
-The stored draft passes with both records. With `--omit`, it still mentions D1 and fails. A changed value also fails even when every ID exists. A response that reaches its token limit is incomplete and the live path stops. Neither path establishes causality.
+The stored draft passes with both records. With `--omit`, it still cites the deployment log (D1) and fails. A changed value also fails even when every ID exists. A response that reaches its token limit is incomplete and the live path stops. Neither path establishes causality.
 
 </details>
 

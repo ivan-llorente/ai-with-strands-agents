@@ -10,7 +10,7 @@ There’s a second puzzle. Alex likes handovers in bullet points. When Alex star
 
 ## Learning goal
 
-Learn to decide who owns information, how long it should survive and when it belongs in a model request.
+Decide which details to restore when someone returns, switches incidents or shares a computer with a colleague.
 
 ## What you will learn
 
@@ -24,12 +24,12 @@ Produce a table showing what Alex and Bea see after restarts. Use [the workshop 
 
 ## Start with the information, then choose the storage
 
-Imagine the assistant has room for only one sticky note. You might write “M1 was 4.2%, investigate under R1. Cause unknown.” That is a useful **summary**. If it says “the release caused it”, the summary has invented a conclusion. Keeping history and choosing what to show a model are separate decisions.
+Imagine the assistant has room for only one sticky note. You might write “Checkout metrics (M1) show 4.2% errors. The runbook (R1) calls for investigation. Cause unknown.” That is a useful **summary**. If it says “the release caused it”, the summary has invented a conclusion. Keeping history and choosing what to show a model are separate decisions.
 
 | Information | Needed by | Lifetime | How we handle it |
 |---|---|---|---|
 | The next request and relevant earlier messages | The model for this turn | Current input | Context |
-| Alex’s M1 note | Alex in incident A | Across restarts | Session snapshot |
+| Alex’s checkout note (M1) | Alex in incident A | Across restarts | Session snapshot |
 | Bullet format | Alex across incidents | Until removed | Separate preference file |
 | Current runbook | Authorized readers | Until replaced | Retrieve it again as in 08 |
 
@@ -53,7 +53,7 @@ New to reading and writing files? Try [one persistent setting](../extras/local-f
 
 ## Watch a restart without guessing what the model remembers
 
-The supplied Replay provider examines the messages the SDK passes to it. It excludes the current input before searching for the exact M1 note. Otherwise the first save would look like successful recall. `PRIOR empty` means that note was absent, even if other messages exist. FORMAT reports a separate application setting. The lab tests its storage, without asking a model to format prose.
+The supplied Replay provider examines the messages the SDK passes to it. It excludes the current input before searching for the exact text of the checkout note (M1). Otherwise the first save would look like successful recall. `PRIOR empty` means that note was absent, even if other messages exist. FORMAT reports a separate application setting. The lab tests its storage, without asking a model to format prose.
 
 - Open [single-agent sessions](https://strandsagents.com/docs/user-guide/sdk/agents/session-management/#single-agent-sessions) in your language. Find Python’s SnapshotSessionManager or TypeScript’s SessionManager and the LocalFileStorage path. Read [one agent per conversation](https://strandsagents.com/docs/user-guide/sdk/agents/session-management/#create-an-agent-per-conversation). Why can a newly constructed agent still see an earlier message?
 - For the preference, locate Python [write_text](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.write_text), [read_text](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.read_text) and [unlink](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.unlink), or Node [writeFileSync](https://nodejs.org/docs/latest-v24.x/api/fs.html#fswritefilesyncfile-data-options), [readFileSync](https://nodejs.org/docs/latest-v24.x/api/fs.html#fsreadfilesyncpath-options) and [rmSync](https://nodejs.org/docs/latest-v24.x/api/fs.html#fsrmsyncpath-options). Which file should disappear when Alex asks to forget the format?
@@ -182,7 +182,7 @@ console.log("SAVED", key)
 
 After `--save`, run without flags. Expect `FORMAT bullets`, `PRIOR M1 4.2% | R1 investigate` and `SAVED alex-a`. The first save itself can show a previous note if you ran this lab before.
 
-Alex B has bullets and no M1 note. Both Bea sessions show default and no M1 note. After forgetting, Alex A shows default and still contains M1. If B sees M1, inspect the incident part of the key. If Bea sees bullets, inspect the preference filename.
+Alex B has bullets and no checkout note. Both Bea sessions show default and no checkout note. After forgetting, Alex A shows default and still contains the checkout note (M1). If the note appears in incident B, inspect the incident part of the key. If Bea sees bullets, inspect the preference filename.
 
 </details>
 

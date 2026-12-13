@@ -14,14 +14,12 @@ Decide when to redirect an agent and when to enforce a rule in code.
 
 ## What you will learn
 
-- Apply feedback and hooks and explain how the result affects the next decision.
-- Inspect write count using the evidence in a changed case.
+- Spot a claim that confuses timing with cause.
+- Stop a proposed write before the tool runs.
 
 ## Exercise outcome
 
-Guide a premature conclusion back to evidence and independently deny an unauthorized write.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Correct the draft and count how many times the write handler actually runs.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **apply feedback and hooks**. Which callback runs before execution and which mechanism merely supplies corrective advice? Use the official sections below to find the answer before you implement the check.
+> Which callback runs before execution and which mechanism merely supplies corrective advice?
 
 - [Strands · steering · what is steering](https://strandsagents.com/docs/user-guide/sdk/agents/interventions/steering/#what-is-steering)
 - [Strands · hooks · registering individual hook callbacks](https://strandsagents.com/docs/user-guide/sdk/agents/hooks/#registering-individual-hook-callbacks)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
 
-**Your task.** Emit feedback for a causal claim. Register a before-tool hook on a scripted Strands agent and cancel the simulated write even if the draft improves. Count actual handler entries.
+**Your task.** Ask the writer to revise any claim that the release caused the errors. Add a check that runs before the scripted agent calls a tool. Block writes even after the wording improves. Count how often the tool actually runs.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -203,9 +201,8 @@ The offline model deliberately ignores advice. Use the plugin registration examp
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **apply feedback and hooks** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can show that a corrected draft still needs a separate permission check.
+- [ ] I can point to the check that prevents the write handler from running.
 
 **Review question.** If the hook were removed, what should a real ticket service still check?
 

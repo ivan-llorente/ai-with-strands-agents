@@ -14,14 +14,12 @@ Represent dependencies and conditional branches.
 
 ## What you will learn
 
-- Test evidence condition and explain how the result affects the next decision.
-- Review or clarify using the evidence in a changed case.
+- Choose the next step from the available evidence.
+- Verify the route by reading the graph’s execution history.
 
 ## Exercise outcome
 
-Route missing evidence to clarification and complete evidence to review.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Trace each report from intake to review or clarification. A complete report needs checkout metrics (M1) and the active runbook (R1).
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **test evidence condition**. When does the SDK evaluate an edge, and what happens when a node has multiple dependencies? Use the official sections below to find the answer before you implement the check.
+> When does the SDK evaluate an edge, and what happens when a node has multiple dependencies?
 
 - [Strands · graph · conditional edges](https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/#conditional-edges)
 - [Strands · graph · waiting for all dependencies](https://strandsagents.com/docs/user-guide/sdk/multi-agent/graph/#waiting-for-all-dependencies)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
 
-**Your task.** Build a three-node Strands Graph. Use a trusted evidence check to choose exactly one outgoing edge. Print the actual node history for a complete report, missing evidence and a retired rule.
+**Your task.** Build a Strands graph with three steps. At intake, check whether you have a measurement and the current rule. Route the report to review or clarification. Print the steps that ran for each of the three cases.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -203,9 +201,8 @@ This is a real graph with scripted agents. The edge predicates close over immuta
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **test evidence condition** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why a missing measurement and a retired rule both require clarification.
+- [ ] I can use the execution history to prove which branch ran.
 
 **Review question.** If both conditions accidentally return true, could two downstream actions occur?
 

@@ -77,7 +77,7 @@ test("Self-checks align with the first line and stay separate from progress", as
   page,
 }) => {
   await page.goto("/projects/incident-assistant/lessons/01");
-  const check = page.getByRole("checkbox", { name: /reopen the terminal/ });
+  const check = page.getByRole("checkbox", { name: /run my own script/ });
   await expect(check).toBeEnabled();
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 850 });
@@ -96,7 +96,7 @@ test("Self-checks align with the first line and stay separate from progress", as
       );
     expect(aligned).toBe(true);
   }
-  await page.getByText(/I can reopen the terminal/).click();
+  await page.getByText(/I can run my own script/).click();
   await expect(check).toBeChecked();
   await page.reload();
   await expect(check).toBeChecked();

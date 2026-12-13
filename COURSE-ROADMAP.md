@@ -20,14 +20,14 @@ The orientation, optional extensions and language guides are outside these total
 
 Start here if you are new to Python, TypeScript or generative AI. You will investigate a checkout incident, build a read-only assistant and decide whether to release it. Follow the numbered sequence. For a shorter route, go from 29 to 35 using the transcripts from 11. Sessions 30–34 form an optional debugging sequence.
 
-The incident records are **M1** (checkout error rate), **D1** (deployment time) and **R1** (the active runbook).
+The checkout metrics (M1) tell you how many requests failed. The deployment log (D1) tells you when the release happened. The active runbook (R1) tells you when to investigate.
 
 ### Orientation and foundations
 
 | ID | Session | What you will learn or demonstrate | Status |
 |---|---|---|---|
 | 00 | [Meet the incident team](00-welcome/README.md) | Separate observations from unsupported claims in the first handover. | Published |
-| 01 | [Your first program](01-first-program/README.md) | Calculate a percentage in Python or TypeScript. | Published |
+| 01 | [Your first program](01-first-program/README.md) | Calculate the checkout error rate and decide whether to investigate. | Published |
 | 02 | [Evidence for a language model](02-evidence/README.md) | Handle missing data and review a handover. | Published |
 | 03 | [The agent loop](03-agent-loop/README.md) | Trace tool requests and enforce a limit. | Published |
 | 04 | [Strands and AgentCore](04-architecture/README.md) | Map the application to cloud services. | Published |

@@ -14,14 +14,12 @@ Preserve authorization when evidence is misleading or unavailable.
 
 ## What you will learn
 
-- Verify rule and deadline and explain how the result affects the next decision.
-- Advise or hold using the evidence in a changed case.
+- Check retrieved instructions against a trusted procedure.
+- Prevent action when the lookup times out or returns a conflicting instruction.
 
 ## Exercise outcome
 
-Test an untrusted runbook instruction and a timeout. Verify that neither creates a ticket.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Record which runbook responses can be used and count any attempted changes.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **verify rule and deadline**. Which experiment changes tool availability and which changes the content the model receives? Use the official sections below to find the answer before you implement the check.
+> Which experiment changes tool availability and which changes the content the model receives?
 
 - [AWS · guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html#guardrails)
 - [Strands · chaos testing · how it works](https://strandsagents.com/docs/user-guide/evals-sdk/chaos_testing/#how-it-works)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Treat the text as untrusted. Accept only the reviewed rule from the local catalog. Hold on a timeout or mismatch. Keep the write count at zero even if a document requests a change.
+**Your task.** Compare the returned text with the approved local instruction to investigate. If the lookup times out or the text differs, pause the handover. Check that no ticket was created in any case.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -129,9 +127,8 @@ Follow the failure-injection example with a read-only test tool. Compare a delay
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **verify rule and deadline** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why text inside a document cannot grant approval.
+- [ ] I can show how the assistant handles a timeout without writing a ticket.
 
 **Review question.** Would a content filter catching every suspicious phrase be sufficient proof of authorization?
 

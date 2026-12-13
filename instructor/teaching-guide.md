@@ -44,7 +44,7 @@ Open the [incident brief](../00-welcome/README.md). Ask learners to keep their f
 
 ### 01 · Run your first program
 
-Use the [setup guide](../01-first-program/README.md). Spend 10 minutes locating the files, 25 verifying one runtime, 20 running the script, 20 changing the numbers and 15 troubleshooting with a partner. Check that everyone can reproduce 4.2% before moving on.
+Use the [setup guide](../01-first-program/README.md). Spend 10 minutes locating the files, 25 verifying one runtime, 20 running the script, 20 changing the numbers and 15 troubleshooting with a partner. Ask learners to point to the calculation and explain who decides whether to investigate. Then change 42 failures to 20 with the same traffic. Listen for “exactly 2%” and “the rule says above 2%”. Return to this calculation when the agent calls the metrics tool in lesson 06.
 
 ### 02 · Evidence for a language model
 

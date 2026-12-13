@@ -8,14 +8,14 @@ You search for checkout and find two instructions.
 
 | Document | Status | Instruction |
 |---|---|---|
-| R0 | Retired | Roll back immediately. |
-| R1 | Active | Above 2%, investigate. Rollback requires lead approval. |
+| Previous runbook (R0) | Retired | Roll back immediately. |
+| Current runbook (R1) | Active | Above 2%, investigate. Rollback requires lead approval. |
 
 Both match the search. If the assistant quotes the first one, it could recommend an unnecessary rollback and cite a real document to justify it. **What should we check before either paragraph reaches a model?**
 
 ## Learning goal
 
-Learn to select authoritative evidence before generating a recommendation and separate that decision from the mechanism used to fetch it.
+Check that a document applies to the service and is still in force before letting an assistant quote it.
 
 ## What you will learn
 
@@ -25,11 +25,11 @@ Learn to select authoritative evidence before generating a recommendation and se
 
 ## Exercise outcome
 
-Expose a read-only runbook lookup and prepare a two-sentence recommendation citing M1 and R1. Refresh [the course dependencies](../SETUP.md) first. The default exercise is local. It starts and closes a child process. No AWS credentials or open network port are needed.
+Expose a read-only runbook lookup and prepare a two-sentence recommendation citing the checkout metrics (M1) and active runbook (R1). Refresh [the course dependencies](../SETUP.md) first. The default exercise is local. It starts and closes a child process. No AWS credentials or open network port are needed.
 
 ## First solve the evidence problem
 
-In lesson 05, we could check a draft against the evidence we supplied. That check would happily accept an exact quotation from R0 if we gave it the wrong document. We need an earlier decision.
+In lesson 05, we could check a draft against the evidence we supplied. That check would happily accept an exact quotation from the retired runbook (R0) if we gave it the wrong document. We need an earlier decision.
 
 **Retrieval** means finding evidence for a question. Here the service name selects candidates and a status field identifies the approved version. We require exactly one active match. Zero means missing guidance. Two means the records disagree. In both cases the assistant should ask a person to resolve the gap.
 
@@ -52,9 +52,9 @@ sequenceDiagram
     S-->>App: lookup with service input
     App->>S: Call lookup for checkout
     S->>Docs: Select checkout and active
-    Docs-->>S: R1
-    S-->>App: R1 and its rule
-    Note over App: Combine with M1 before drafting
+    Docs-->>S: Active runbook (R1)
+    S-->>App: Current rule from the runbook (R1)
+    Note over App: Combine with checkout metrics (M1) before drafting
 ```
 
 The same file plays two roles. With no flags it runs the client. The client launches another copy with `--server`. Standard input and output carry protocol messages between the processes. Keep diagnostic prints on the client. A stray server print can corrupt that exchange.
@@ -213,7 +213,7 @@ The client lists lookup, prints `EVIDENCE M1 | checkout 4.2%` and returns `GUIDA
 ## Completion checklist
 
 - [ ] Reordering the documents leaves my recommendation unchanged.
-- [ ] I can explain how tool discovery succeeded when the lookup chose R0.
+- [ ] I can explain how tool discovery succeeded when the lookup chose the retired runbook (R0).
 - [ ] I can cite both records and demonstrate a case where drafting must stop.
 
 Close the program. The server exits with the client. Keep your handover. What happens when the next shift opens a fresh terminal?

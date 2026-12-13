@@ -17,7 +17,7 @@ Learn to distinguish observations, interpretations and unsupported claims when e
 ## What you will learn
 
 - Separate a reported symptom from a recorded observation.
-- Use record identifiers to support a claim.
+- Show a teammate where to verify each claim.
 - Recognize when the available evidence cannot establish a cause.
 
 > [!TIP]
@@ -27,15 +27,17 @@ Learn to distinguish observations, interpretations and unsupported claims when e
 
 Write a two-sentence handover for the incoming engineer. Cite the incident records and identify one question the team still needs to answer.
 
-You are the engineer taking over from the morning shift at a fictional online store. Checkout processes orders. A failed request means the service returned an error. Your teammate needs a short handover to decide what to investigate next.
+A checkout request is an attempt to place an order. We count a request as failed when the service returns an error.
 
 ## What the team knows
 
-| Record | Evidence |
+The short codes in parentheses are the labels you’ll see in the sample files and program output. Use them to trace a statement back to its source.
+
+| Source | What it tells you |
 |---|---|
-| D1 · Deployment log | At 08:55 UTC the team released a new checkout version. |
-| M1 · Metrics | At 09:10 UTC the last 1,000 checkout requests included 42 errors. |
-| R1 · Runbook | Investigate if the error rate exceeds 2%. Only an incident lead can approve restoring the previous version, called a rollback. |
+| Deployment log (D1) | At 08:55 UTC the team released a new checkout version. |
+| Checkout metrics (M1) | At 09:10 UTC the last 1,000 checkout requests included 42 errors. |
+| Checkout runbook (R1) | Investigate if the error rate exceeds 2%. Only an incident lead can approve restoring the previous version, called a rollback. |
 | Payments dashboard | No current reading is available. |
 
 **First exercise.** Write two sentences for the next shift. Include a measurement, one uncertainty and a next step. Keep your draft for lesson 03. If working in pairs, swap drafts and ask for the source of each claim.
@@ -43,7 +45,7 @@ You are the engineer taking over from the morning shift at a fictional online st
 <details>
 <summary>Worked example · an evidence-based handover</summary>
 
-Checkout reported 42 failures in 1,000 requests (M1), above the investigation threshold (R1). The deployment came first (D1), but the cause is unknown, so compare failures by version before recommending a rollback.
+The checkout metrics (M1) show 42 failures in 1,000 requests, above the 2% threshold in the runbook (R1). The deployment log (D1) shows the release came first, but the cause is unknown, so compare failures by version before recommending a rollback.
 
 We cannot tell whether payments is healthy. We also lack an earlier measurement to confirm that the checkout error rate is rising. The opening report is a claim to investigate.
 
@@ -55,12 +57,12 @@ A conventional program can apply a formula to the counts. Generative AI can draf
 
 When the application sends instructions and evidence to a model, that input forms a **prompt**. During **inference**, the model generates a response one small unit of text, or **token**, at a time. A fluent sentence can include a plausible detail that no record supports. Engineers call this a hallucination.
 
-Read [grounding and relevance scores](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html#guardrails-contextual-grounding-scores). A reply can address the right question and still invent an answer. Try spotting one here. “The release broke checkout, but payments is operating normally.” Which two claims would you remove? Check D1 and the payments dashboard.
+Read [grounding and relevance scores](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html#guardrails-contextual-grounding-scores). A reply can address the right question and still invent an answer. Try spotting one here. “The release broke checkout, but payments is operating normally.” Which two claims would you remove? Check the deployment log (D1) and the payments dashboard.
 
 <details>
 <summary>Worked example · review the two claims</summary>
 
-D1 tells us when the release happened. It cannot tell us why requests failed. The payments feed is missing, so we also have no evidence of normal operation. A defensible rewrite is “Checkout errors followed the deployment. Payments health is unknown.”
+The deployment log (D1) tells us when the release happened. It cannot tell us why requests failed. The payments feed is missing, so we also have no evidence of normal operation. A defensible rewrite is “Checkout errors followed the deployment. Payments health is unknown.”
 
 </details>
 

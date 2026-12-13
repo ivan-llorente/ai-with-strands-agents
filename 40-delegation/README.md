@@ -14,14 +14,12 @@ Delegate a bounded question while retaining ownership of the answer.
 
 ## What you will learn
 
-- Ask scoped specialist and explain how the result affects the next decision.
-- Verify review result using the evidence in a changed case.
+- Give a specialist only the rule identifier it needs.
+- Distinguish a skipped review from a rejection.
 
 ## Exercise outcome
 
-Ask a specialist to verify R1 and compare the final handover with the baseline.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare the same retired runbook (R0) with and without review, then try the active runbook (R1).
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **ask scoped specialist**. Which agent regains control after the tool call, and how much history reaches the specialist? Use the official sections below to find the answer before you implement the check.
+> Which agent regains control after the tool call, and how much history reaches the specialist?
 
 - [Strands · agents as tools · the concept agents as tools](https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/#the-concept-agents-as-tools)
 - [Strands · agents as tools · creating custom agent tools](https://strandsagents.com/docs/user-guide/sdk/multi-agent/agents-as-tools/#creating-custom-agent-tools)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/async-iteration/README.md) if you need a refresher.
 
-**Your task.** Wrap a scripted reviewer in a real Strands tool. Pass only the rule ID. Compare a coordinator that skips the tool with one that delegates the same R0 claim. Print the observed review separately from the draft.
+**Your task.** Expose a scripted reviewer as a Strands tool. Send it only the runbook ID. Try the retired runbook (R0) twice, first without review and then with review. Print the reviewer’s decision separately so you can see whether it ran.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -200,7 +198,7 @@ R0 REJECT
 R1 VERIFIED
 ```
 
-An unchecked draft and a rejected draft can both contain R0. Inspect the review.
+An unchecked draft and a rejected draft can both cite the retired runbook (R0). Inspect the review.
 
 </details>
 
@@ -211,9 +209,8 @@ The two SDK agents use deterministic model events. Inspect the specialist input 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **ask scoped specialist** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can identify the review result even when the draft text stays the same.
+- [ ] I can show what the specialist receives and who decides what to publish.
 
 **Review question.** What happens to accuracy if the specialist uses the same stale source as the writer?
 

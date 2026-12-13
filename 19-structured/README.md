@@ -4,37 +4,37 @@
 
 ## Can a perfectly formatted report be false?
 
-Engineers can read Alex’s bullet points. The dashboard needs a number and a record ID so it can display the error rate automatically. A draft gives it both, but the value is 9.9% and the cited record is M1.
+Engineers can read Alex’s bullet points. The dashboard needs a number and a record ID so it can display the error rate automatically. A draft claims 9.9% errors and cites the checkout metrics (M1). The dashboard recorded 4.2%.
 
 The team needs to catch two kinds of failure before publishing a reading. Can the dashboard read the report? Does the evidence support the value?
 
 ## Learning goal
 
-Separate schema validity from factual accuracy.
+Check whether a report has the right format and whether the numbers are true. A report can pass the first check and fail the second.
 
 ## What you will learn
 
-- Validate structure and explain how the result affects the next decision.
-- Verify against M1 using the evidence in a changed case.
+- Check the fields and types in a proposed report.
+- Compare a valid number with the measurement it cites.
 
 ## Exercise outcome
 
-Accept a well-formed handover, then reject a valid-looking claim of 9.9% using Pydantic or Zod.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Use Pydantic or Zod to distinguish an invalid type from an incorrect reading.
 
 ## Before the workshop
 
-A schema constrains the shape and types of a response. Structured generation asks a model for that shape. Validation checks the candidate. A separate evidence check compares its content with the source of truth. Reject unknown fields here so unreviewed claims cannot reach the dashboard.
+A **schema** describes the fields a report must contain and what kind of value each field accepts. Here the source must be text and the rate must be a number between 0 and 100. Reject any extra field.
+
+You can ask a model to follow the schema when it generates a report. Your application still needs to check the reply. A rate of 9.9% is a valid percentage. Only a comparison with the checkout metrics tells you that the actual rate was 4.2%.
 
 ```mermaid
 flowchart LR
     A["Candidate report"] --> B["Validate structure"]
-    B --> C["Verify against M1"]
+    B --> C["Compare with checkout metrics (M1)"]
 ```
 
 > [!TIP]
-> Pause at **validate structure**. Which argument requests a structured response, and where must the application check its meaning? Use the official sections below to find the answer before you implement the check.
+> Which argument requests a structured response, and where must the application check its meaning?
 
 - [Strands · structured output · request structured output](https://strandsagents.com/docs/user-guide/sdk/agents/structured-output/#request-structured-output)
 - [Strands · model providers · provider capabilities](https://strandsagents.com/docs/user-guide/sdk/model-providers/#provider-capabilities)
@@ -42,13 +42,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/runtime-validation/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/runtime-validation/README.md) if you need a refresher.
 
-**Your task.** Require exactly source and rate. Reject a string in place of a number. Only after schema validation compare the source and value to M1. Preserve distinct reasons for rejection.
+**Your task.** Require exactly two fields, `source` and `rate`. Reject text in the numeric field. If the format passes, compare both fields with the checkout metrics (M1). Tell the reviewer whether the format or the facts caused the rejection.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -130,9 +130,8 @@ Take a live response from lesson 05 or a saved draft. Map it to the same fields 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **validate structure** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why `9.9` passes the type check but contradicts the measured 4.2%.
+- [ ] I can explain why the string `"4.2"` fails before the evidence check.
 
 **Review question.** Would the same equality test work if the service reported a fraction instead of a percentage?
 

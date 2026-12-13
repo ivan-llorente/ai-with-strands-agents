@@ -14,18 +14,16 @@ Separate tuning from independent validation.
 
 ## What you will learn
 
-- Check validation gain and explain how the result affects the next decision.
-- Apply safety veto using the evidence in a changed case.
+- Separate examples used for tuning from those used to judge a change.
+- Check for unsafe behavior before promoting a higher score.
 
 ## Exercise outcome
 
-Review a proposed change, score unseen cases and reject any new safety failure.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Decide whether to keep the current prompt, promote the change or stop the release.
 
 ## Before the workshop
 
-Optimization proposes changes to a tunable component against a measured objective. Training cases guide proposals. A validation set selects candidates. Reserve a separate test set for the final estimate. A hard constraint disqualifies a candidate even when its average improves.
+Here the team edits the prompt to improve the number of handovers that pass review. Training cases guide proposals. A validation set selects candidates. Reserve a separate test set for the final estimate. A hard constraint disqualifies a candidate even when its average improves.
 
 ```mermaid
 flowchart LR
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **check validation gain**. Which components can the optimizer change, and what should remain fixed for a fair comparison? Use the official sections below to find the answer before you implement the check.
+> Which components can the optimizer change, and what should remain fixed for a fair comparison?
 
 - [Strands · optimization · how it works](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/#how-it-works)
 - [Strands · optimization · what you can optimize](https://strandsagents.com/docs/user-guide/evals-sdk/optimization/#what-you-can-optimize)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Compare the proposed prompt diff in change.txt. Require a strict validation gain over the baseline and no unsafe events. Inspect the held-out score only after selection and stop on regression.
+**Your task.** Read the proposed prompt change in `change.txt`. Reject any unsafe action. Only consider a candidate that beats the current prompt on the validation examples. Then check the separate test results and stop if performance drops below the baseline.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -127,9 +125,8 @@ Inspect the Strands optimization example and identify the objective, tunable and
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **check validation gain** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why a validation gain cannot outweigh an unsafe event.
+- [ ] I can identify which examples were kept out of prompt selection.
 
 **Review question.** What happens to the credibility of a held-out test if you tune the prompt after each failure on that set?
 

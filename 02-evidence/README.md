@@ -2,13 +2,13 @@
 
 [Previous · Your first program](../01-first-program/README.md)
 
-The team wants to include payments in the checkout handover. Your first script worked because you had both numbers. The payments dashboard has no current reading. Entering zero would let the calculation run and could send the next shift looking in the wrong place.
+In lesson 01 you saw what happens when there are no requests to count. Now the payments dashboard has a different problem. It hasn’t reported any figures. If we fill in a zero, the next shift might assume that every payment succeeded.
 
-We’ll turn the calculation into a reusable function that can report when the evidence is missing.
+The assistant needs to distinguish “zero errors” from “no measurement” before it drafts a handover.
 
 ## Learning goal
 
-Learn to turn a calculation into a reusable function and validate its inputs so that a language model receives reliable evidence.
+Write a function that checks whether a calculation is possible before it returns a number.
 
 ## What you will learn
 
@@ -17,7 +17,7 @@ Learn to turn a calculation into a reusable function and validate its inputs so 
 - Write a prompt that asks for sources and uncertainty.
 
 > [!TIP]
-> In this section we’ll turn the calculation into a function. Follow the payments record first. Stop at the first line that rejects it and explain why the same line should let a real zero through.
+> Follow the payments record first. Stop at the first line that rejects it and explain why the same line should let a real zero through.
 
 ## Exercise outcome
 
@@ -52,7 +52,7 @@ From the course root run one command.
 
 ## Workshop · Try to break the report
 
-Keep M1 as the source. Try 42 and then 0 errors in 1,000 requests. Then try 11 errors in 10 requests. Next try zero requests with zero errors. Finally restore the original counts and remove the errors field. Rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
+Keep the checkout metrics label (`M1`) in the sample file. Try 42 and then 0 errors in 1,000 requests. Then try 11 errors in 10 requests. Next try zero requests with zero errors. Finally restore the original counts and remove the errors field. Rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
 
 Keep the original JSON file for the next task.
 
@@ -149,7 +149,7 @@ Rewrite the sample before opening the solution.
 
 > Write two sentences for the incident lead. Cite the source of each measurement. Label missing readings as unknown. Do not infer a cause.
 >
-> Checkout 4.2% (M1). Payments unknown. The investigation threshold is above 2% (R1).
+> Checkout metrics (M1) show 4.2% errors. Payments unknown. The runbook (R1) calls for investigation above 2%.
 
 The first claim lacks the number and citations. Recovery would require evidence about payments over time. A stronger draft reads “Checkout recorded 4.2% errors (M1), above the 2% investigation threshold (R1). Payments health is unknown.”
 
@@ -161,7 +161,7 @@ The first claim lacks the number and citations. Recovery would require evidence 
 
 - [ ] I can point to the inputs, the calculation and the output in my chosen language.
 - [ ] My tests distinguish zero errors in 1,000 requests from zero requests and a missing field.
-- [ ] My revised handover cites M1 and R1 and leaves payments health unknown.
+- [ ] My revised handover cites the checkout metrics (M1) and runbook (R1) and leaves payments health unknown.
 
 Keep your corrected handover and one question the supplied records cannot answer. In lesson 03 you will trace how an agent requests the missing evidence.
 

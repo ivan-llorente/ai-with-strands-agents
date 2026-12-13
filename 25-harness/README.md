@@ -14,18 +14,16 @@ Choose between a preconfigured agent and explicit assembly.
 
 ## What you will learn
 
-- Inspect harness tools and explain how the result affects the next decision.
-- Compare with allowlist using the evidence in a changed case.
+- Inspect the tools available to an agent before invoking it.
+- Compare the registered tools with the capabilities the team approved.
 
 ## Exercise outcome
 
-Compare enabled tools and memory defaults before running the same handover.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Compare a bare agent with a configured harness and flag an unapproved file reader.
 
 ## Before the workshop
 
-The Harness SDK provides the agent loop and building blocks. Strands Harness composes an SDK Agent with defaults for context, tools and persistence. Inspect the returned agent. Restrict its built-in tools explicitly and examine the actual registry. AgentCore Harness is a separate AWS-managed option.
+With the Strands Agents SDK you can create an agent and choose its tools yourself. Strands Harness sets up an agent with defaults for tools, conversation history and storage. Check the list of registered tools before the first request. For example, enabling a file reader lets the agent request files even if nobody mentioned files in the prompt. Amazon Bedrock AgentCore Harness is a separate managed service.
 
 ```mermaid
 flowchart LR
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **inspect harness tools**. Which factory option selects built-in tools and what type does the factory return? Use the official sections below to find the answer before you implement the check.
+> Which factory option selects built-in tools and what type does the factory return?
 
 - [Strands · composing with sdk · the composition model](https://strandsagents.com/docs/user-guide/harness/composing-with-sdk/#the-composition-model)
 - [Strands · tools and instructions · select or disable built in tools](https://strandsagents.com/docs/user-guide/harness/configure/tools-and-instructions/#select-or-disable-built-in-tools)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Build one bare agent and one configured harness. Inspect registration of the read tool without executing it. Compare the full lists on standard error. Disable persistent features so each run starts clean.
+**Your task.** Create one agent directly and another with Strands Harness. Disable persistence so each run starts fresh. Compare the tool lists printed to the terminal’s error stream. Is the file reader available? Check its name without running it.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -133,9 +131,8 @@ These are real SDK and Harness objects. The lab checks only the named capability
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **inspect harness tools** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can identify which setting exposes the read tool without opening a file.
+- [ ] I can compare the available tools with and without the harness.
 
 **Review question.** If both versions register read, does that prove they enforce the same workspace boundary?
 

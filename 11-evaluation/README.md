@@ -2,13 +2,13 @@
 
 [Previous · Approval](../10-approval/README.md) · 20 min reading + 75 min workshop · [Slides](../slides/11-evaluation.pdf)
 
-Yesterday you proved that two submissions created one ticket. Today a teammate shortens the system prompt. The assistant still replies “T-1” and its overall score rises. Then the on-call engineer receives two notifications.
+In lesson 10 you proved that two submissions created one ticket. A teammate shortens the system prompt. The assistant still reports a single ticket number (T-1) and its overall score rises. Then the on-call engineer receives two notifications.
 
 **Pause here.** Could the text be correct while the operation failed? Which line from lesson 10 would you ask to see before approving the change?
 
 ## Learning goal
 
-Learn to judge a change to an agent by checking the consequences of its decisions, even when its answers look better.
+Decide whether to release a change by checking both the answers users see and the actions the assistant takes.
 
 ## What you will learn
 

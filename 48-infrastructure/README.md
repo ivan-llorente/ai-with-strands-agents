@@ -14,14 +14,12 @@ Make a training environment reproducible.
 
 ## What you will learn
 
-- Deploy and probe twice and explain how the result affects the next decision.
-- Compare inventories using the evidence in a changed case.
+- Compare two resource inventories against a deployment template.
+- Check that the service responded and that cleanup removed the managed resources.
 
 ## Exercise outcome
 
-Provision, test, remove and recreate the read-only deployment with a resource inventory.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Audit two simulated deployments and identify the first failed check. The exercise creates no AWS resources.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **deploy and probe twice**. Which properties describe a runtime, and which supplied resources outlive the stack? Use the official sections below to find the answer before you implement the check.
+> Which properties describe a runtime, and which supplied resources outlive the stack?
 
 - [AWS · aws resource bedrockagentcore runtime · aws resource bedrockagentcore runtime syntax.json](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrockagentcore-runtime.html#aws-resource-bedrockagentcore-runtime-syntax.json)
 - [AWS · using cfn cli creating stack · deploy sdk](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-cli-creating-stack.html#deploy-sdk)
@@ -44,13 +42,13 @@ Each row contains two triples. Each triple contains the managed resource names, 
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Read runtime.json. Compare its logical resource names with two simulated inventories taken after creation. Require successful probes on both deployments and an empty managed inventory after each deletion. Stop on the first failure.
+**Your task.** Read the resource names in `runtime.json`. Check both simulated deployments against that list. Each service must respond after creation and leave no managed resources after removal. Stop at the first failed check.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 [
@@ -173,9 +171,8 @@ Check the runtime inventory in your training region. Recreate with the same imag
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **deploy and probe twice** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can identify a leftover resource even after a successful service check.
+- [ ] I can show which resource names changed between deployments.
 
 **Review question.** Why could two deployments from the same template use different code if a tag is reused?
 

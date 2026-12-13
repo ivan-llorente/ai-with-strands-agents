@@ -14,14 +14,12 @@ Decide which tools belong behind a shared endpoint.
 
 ## What you will learn
 
-- Discover and call lookup and explain how the result affects the next decision.
-- Compare both payloads using the evidence in a changed case.
+- List the tools a client can discover before calling one.
+- Check that a lookup returns the same rule locally and through MCP.
 
 ## Exercise outcome
 
-Discover a read-only lookup over MCP and compare its result with the local call.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Call the same function directly and through a local MCP client. Compare the active checkout rule (R1) and the response for a service without a rule. This lab runs locally without an AWS gateway.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **discover and call lookup**. How does a target become a tool, and which part of the call identifies the target? Use the official sections below to find the answer before you implement the check.
+> How does a target become a tool, and which part of the call identifies the target?
 
 - [AWS · gateway core concepts · gateway core concepts key concepts](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html#gateway-core-concepts-key-concepts)
 - [AWS · gateway quick start](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-quick-start.html#gateway-quick-start)
@@ -44,13 +42,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Compare a direct lookup with the same function reached through a real local MCP client. List the tools first. Call only lookup and require exact equality, including the missing-service result.
+**Your task.** Ask the local MCP server which tools it offers. Call only `lookup`. Compare its reply with a direct call to the same function for each service. The replies must match even when there’s no rule.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -165,9 +163,8 @@ Use the Gateway quick start in a training account to register one read-only targ
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **discover and call lookup** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why a successful call can still return `UNKNOWN`.
+- [ ] I can compare the rule returned by a direct call with the one returned through MCP.
 
 **Review question.** Two targets advertise similar names. What should the client do if it cannot identify the intended source?
 

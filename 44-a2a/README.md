@@ -14,14 +14,12 @@ Define a contract between independently hosted agents.
 
 ## What you will learn
 
-- Correlate completion and explain how the result affects the next decision.
-- Accept or hold using the evidence in a changed case.
+- Match a completed review to the request that started it.
+- Keep a draft on hold when a reply is unrelated or missing.
 
 ## Exercise outcome
 
-Exchange a review task across processes and handle an unavailable reviewer.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Send a review to a second local process and decide whether its reply belongs to the waiting task.
 
 ## Before the workshop
 
@@ -34,7 +32,7 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **correlate completion**. Where does the client find a remote agent and which response represents completed work? Use the official sections below to find the answer before you implement the check.
+> Where does the client find a remote agent and which response represents completed work?
 
 - [Strands · agent to agent · what is agent to agent a2a](https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/#what-is-agent-to-agent-a2a)
 - [Strands · agent to agent · consuming remote agents](https://strandsagents.com/docs/user-guide/sdk/multi-agent/agent-to-agent/#consuming-remote-agents)
@@ -42,13 +40,13 @@ flowchart LR
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Send a JSON review request to a second local process. Accept only a matching completed task. Keep the report on hold for an unavailable worker or unrelated reply.
+**Your task.** Send a review request as JSON to a second local process. Check that its reply names the same task and rule and says the review is complete. Keep the report on hold if the process is unavailable or the reply belongs to another request.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -142,9 +140,8 @@ The subprocess is a contract test using simplified JSON, not an A2A server. Use 
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **correlate completion** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain why a reply for task B cannot authorize task A.
+- [ ] I can name the fields that tie a completed review to the waiting task.
 
 **Review question.** When is polling an existing task safer than submitting a new one?
 

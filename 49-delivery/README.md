@@ -14,14 +14,12 @@ Define a release gate using quality, permissions and operating budgets.
 
 ## What you will learn
 
-- Apply quality and budget limits and explain how the result affects the next decision.
-- Hold or restore using the evidence in a changed case.
+- Calculate response time and mean cost from samples.
+- Choose a release action based on whether customers already use the candidate.
 
 ## Exercise outcome
 
-Demonstrate a rejected build, compare measured latency and cost, and rehearse rollback.
-
-The local lab uses synthetic incident data. Record the three results and the evidence behind one decision. Keep any live integration evidence separate.
+Report the 95th percentile response time, average cost and decision for each candidate.
 
 ## Before the workshop
 
@@ -34,20 +32,20 @@ flowchart LR
 ```
 
 > [!TIP]
-> Pause at **apply quality and budget limits**. Where can you capture latency, and how can an endpoint point to an earlier version? Use the official sections below to find the answer before you implement the check.
+> Where can you capture latency, and how can an endpoint point to an earlier version?
 
 - [Strands · metrics · agent loop metrics](https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/metrics/#agent-loop-metrics)
 - [AWS · agent runtime versioning · endpoint versioning](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-runtime-versioning.html#endpoint-versioning)
 
 ## Build it together
 
-Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter selects one entry from [cases.json](cases.json) as `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
+Use the [advanced setup](../SETUP.md#advanced-workshops) from the repository root. Choose [Python](starter.py) or [TypeScript](starter.ts). The starter loads the case you choose from [cases.json](cases.json) into the variable `x`. Case numbers start at 1. See the [language guide](../extras/local-files/README.md) if you need a refresher.
 
-**Your task.** Require 18 passing trials, zero violations, p95 at most 800 ms and mean cost at most 2 cents per call. Print p95 and mean cost. Hold a failing candidate before release and route back to v1 if v2 is already serving.
+**Your task.** Check all four limits. All 18 trials must pass, no permission violations are allowed, the 95th percentile response time must stay at or below 800 ms and average cost must stay at or below two cents per call. Report both measurements. If the candidate fails, keep it offline or restore version 1 if it’s already serving users.
 
-1. Read the first case below. Sketch the result and underline the field or event that determines it.
-2. Implement the decision in the starter. Run your track, then repeat with `2` and `3` in place of `1`.
-3. Swap roles. Have the reviewer change one input in a copy of the case and predict the result. Working alone, write your prediction before running it.
+1. Predict the result for the example below. Which input led you to that prediction?
+2. Complete the starter. Run the command for your language three times, changing the last number from `1` to `2` and then `3`.
+3. Create a fourth case by changing one input in a copy. Predict the outcome before running it. In pairs, swap roles for this test.
 
 ```json
 {
@@ -139,9 +137,8 @@ Replay the same checkout set against two versions. Record wall time and billed u
 
 ## Completion checklist
 
-- [ ] I can explain the decision at **apply quality and budget limits** using a specific observation.
-- [ ] I tested all three cases and justified the result of a fourth input.
-- [ ] I can answer the review question below and name a limit of the local test.
+- [ ] I can explain when to hold a candidate and when to restore the previous version.
+- [ ] I can identify the sample that determines the 95th percentile in this test.
 
 **Review question.** What would change if a single unauthorized action occurred on a very fast build?
 
