@@ -35,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 Strands Academy
               </Link>
               <Projects />
+              <Link className="extras-link" href="/extras">Extras</Link>
               <SearchBox />
               <a href={repo} aria-label="Course repository on GitHub">
                 <svg viewBox="0 0 24 24" width="24" fill="currentColor">

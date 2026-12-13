@@ -8,16 +8,19 @@ import {
 } from "lucide-react";
 import { lessons, project, type Page } from "@/lib/course";
 import { LessonTools, Mark } from "./progress";
+import { extras, extraId } from "@/lib/extras";
 import { Enhance } from "./enhance";
 export function Reader({ page }: { page: Page }) {
   const { html, toc }: { html: string; toc: { id: string; text: string }[] } =
     JSON.parse(readFileSync("generated/" + page.id + ".json", "utf8"));
+  const guide = page.source.startsWith("extras/");
+  const related = extras.filter((item) => item.lessons.includes(page.id));
   const next = lessons[Number(page.id) + 1];
   return (
     <div className="reader">
       <article>
-        <Link className="back" href={project}>
-          <ArrowLeft /> Incident assistant
+        <Link className="back" href={guide ? "/extras" : project}>
+          <ArrowLeft /> {guide ? "Extras" : "Incident assistant"}
         </Link>
         <div className="tag">
           {page.lesson ? "LESSON " + page.id : "RESOURCE"}
@@ -56,6 +59,20 @@ export function Reader({ page }: { page: Page }) {
             </a>
           )}
         </section>
+        {related.length > 0 && (
+          <section className="related-extras">
+            <h3>Extras</h3>
+            {related.map((item) => (
+              <Link
+                key={item.title}
+                href={item.guide ?? "/extras#" + extraId(item)}
+              >
+                {item.title}
+                <ArrowRight />
+              </Link>
+            ))}
+          </section>
+        )}
       </aside>
     </div>
   );

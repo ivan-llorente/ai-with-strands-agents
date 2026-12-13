@@ -59,6 +59,7 @@ test("Mobile pages fit the viewport", async ({ page }) => {
   for (const url of [
     "/",
     "/projects/incident-assistant",
+    "/extras",
     ...pages
       .filter((p) => ["01", "13", "43", "50"].includes(p.id))
       .map((p) => p.url),
@@ -101,4 +102,24 @@ test("Self-checks align with the first line and stay separate from progress", as
   await expect(check).toBeChecked();
   await expect(page.locator("#mark")).toHaveAttribute("aria-pressed", "false");
   await check.uncheck();
+});
+
+test("Find an extra by language, package or lesson", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Extras", exact: true }).click();
+  await expect(page).toHaveURL(/\/extras$/);
+  await page.getByRole("button", { name: "Python", exact: true }).click();
+  await expect(page.locator("#extra-zod")).toHaveCount(0);
+  await page.getByLabel("Search extras").fill("pydantic");
+  await expect(page.locator(".catalog section")).toHaveCount(1);
+  await page.getByRole("link", { name: "Read guide" }).click();
+  await expect(page).toHaveURL(/runtime-validation#python--pydantic$/);
+  await expect(page.locator("#python--pydantic")).toBeInViewport();
+  await page.goto("/projects/incident-assistant/lessons/06");
+  await page.locator(".related-extras").getByText("Zod").click();
+  await expect(page.locator("#typescript--zod")).toBeInViewport();
+  await page.locator("#search").click();
+  await page.locator("dialog[open] input").fill("boto3");
+  await page.getByText("Extras · Bedrock Runtime").click();
+  await expect(page.locator("#extra-bedrock-runtime")).toBeInViewport();
 });

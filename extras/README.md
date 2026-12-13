@@ -45,7 +45,9 @@ A callback is a function you supply for the library to call later. In this examp
 
 [Back to the first program](../01-first-program/README.md#with-uv) · [Workshop dependencies](../SETUP.md#using-uv)
 
-A learner runs the first script successfully, opens a new terminal and sees a missing package error in a later lesson. Before reinstalling anything, compare the interpreter paths. The executable selected by plain `python` can change with shell activation.
+**Do I need to activate the environment in lesson 01?** Once you have created `.venv` at the repository root, you can run `uv run --no-project python 01-first-program/report.py` from that folder without activating it. uv selects the environment for that command. Your shell keeps its previous settings.
+
+If you prefer typing `python` directly, activate the environment in each new terminal. On macOS or Linux with bash or zsh, run `source .venv/bin/activate`. In Windows PowerShell, run `.venv\Scripts\Activate.ps1`. If a later workshop reports a missing package, compare the two interpreter paths below before reinstalling anything.
 
 | Task | Command at the repository root |
 |---|---|

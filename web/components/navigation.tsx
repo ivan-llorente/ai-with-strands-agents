@@ -9,6 +9,7 @@ import {
   Presentation,
   ChevronRight,
 } from "lucide-react";
+import { extras, extraId, matchesExtra } from "@/lib/extras";
 import { pages, project } from "@/lib/course";
 
 export function Projects() {
@@ -61,6 +62,10 @@ export function SearchBox({ pdf = false }: { pdf?: boolean }) {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [pdf, text]);
+  const extraResults =
+    !pdf && query.trim()
+      ? extras.filter((item) => matchesExtra(item, query)).slice(0, 4)
+      : [];
   const results = pages.filter(
     (p, i) =>
       (!pdf || p.pdf) &&
@@ -99,23 +104,30 @@ export function SearchBox({ pdf = false }: { pdf?: boolean }) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <div>
-          {results.length ? (
-            results.map((p) => (
-              <Link
-                key={p.id}
-                prefetch={false}
-                href={pdf ? p.pdf! : p.url}
-                target={pdf ? "_blank" : undefined}
-                onClick={() => ref.current?.close()}
-              >
-                {p.lesson ? p.id + " · " : ""}
-                {p.title}
-                {pdf ? " ↗" : ""}
-              </Link>
-            ))
-          ) : (
-            <p>No results</p>
-          )}
+          {extraResults.map((item) => (
+            <a
+              key={item.title}
+              href={item.guide ?? "/extras#" + extraId(item)}
+              onClick={() => ref.current?.close()}
+            >
+              Extras · {item.title}
+            </a>
+          ))}
+          {results.length
+            ? results.map((p) => (
+                <Link
+                  key={p.id}
+                  prefetch={false}
+                  href={pdf ? p.pdf! : p.url}
+                  target={pdf ? "_blank" : undefined}
+                  onClick={() => ref.current?.close()}
+                >
+                  {p.lesson ? p.id + " · " : ""}
+                  {p.title}
+                  {pdf ? " ↗" : ""}
+                </Link>
+              ))
+            : !extraResults.length && <p>No results</p>}
         </div>
       </dialog>
     </>

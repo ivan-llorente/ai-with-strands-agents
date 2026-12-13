@@ -31,9 +31,9 @@ export default function Course() {
               Environment setup
               <ChevronRight />
             </Link>
-            <Link href="/resources/languages">
+            <Link href="/extras">
               <BookOpen />
-              Language guides
+              Extras · Libraries and guides
               <ChevronRight />
             </Link>
             <SearchBox pdf />
