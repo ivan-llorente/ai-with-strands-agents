@@ -6,7 +6,7 @@ An assistant can write a convincing answer in seconds. How can an engineer check
 
 In this course you will build an incident assistant, starting with a small program that checks a single measurement. Later you will give a model access to that program, evaluate its decisions and deploy the application on AWS.
 
-**[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
+[All lessons across four projects](COURSE-ROADMAP.md) · **[Start here · Meet the incident team](00-welcome/README.md)** · [Full syllabus](syllabus.md) · [Extras · Python and TypeScript](extras/README.md) · [Slide gallery and PDFs](slides/README.md)
 
 **Already comfortable with Strands?** Start [Project 2 · Customer support chat](projects/support-chat/README.md). [C1](projects/support-chat/C1-retrieval/README.md) is a working terminal prototype in both languages. The planned workshops add a web interface, conversational retrieval and a controlled comparison of multi-agent designs.
 

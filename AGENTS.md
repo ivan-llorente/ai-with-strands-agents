@@ -13,3 +13,5 @@ When introducing Python or TypeScript concepts, follow the optional language gui
 When changing a Marp deck, rebuild and inspect the PDFs and gallery as described in CONTRIBUTING.md. Publish them together with the source.
 
 Keep the four projects independently teachable. Number incident lessons 00–50, support workshops C1–C9, coding workshops D1–D25 and enterprise platform workshops E1–E8. Consult the [capability map](projects/coverage.md) before adding a topic. Distinguish planned extensions, classroom simulations and tested cloud labs. Read [the applied project handoff](instructor/applied-projects.md) before continuing C, D or E. Use a frozen disposable chatbot copy for D and preserve the original C1 behavior. For the support track, preserve the shared customer cases and distinguish offline retrieval, live generation and planned architecture experiments. Update both language tracks and the instructor guide together.
+
+Keep [the complete course roadmap](COURSE-ROADMAP.md) synchronized with the four project plans. When adding, renaming or publishing a session, update its row, destination and totals. Count orientation 00 separately.

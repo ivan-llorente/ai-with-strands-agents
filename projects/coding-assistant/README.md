@@ -1,6 +1,6 @@
 # Project 3 · Build an AI coding assistant
 
-[Course home](../../README.md) · [Project 2](../support-chat/README.md) · [Instructor handoff](../../instructor/applied-projects.md)
+[All lessons across four projects](../../COURSE-ROADMAP.md) · [Course home](../../README.md) · [Project 2](../support-chat/README.md) · [Instructor handoff](../../instructor/applied-projects.md)
 
 **Planning status.** D1–D25 are proposed workshops. The runnable starting material is [Project 2’s C1 chatbot](../support-chat/C1-retrieval/README.md). No coding assistant is required to begin planning.
 

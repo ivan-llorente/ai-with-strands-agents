@@ -1,6 +1,6 @@
 # Project 2 · Build a customer support chatbot
 
-[Course home](../../README.md) · [First workshop](C1-retrieval/README.md) · [Support cases](cases.json)
+[All lessons across four projects](../../COURSE-ROADMAP.md) · [Course home](../../README.md) · [First workshop](C1-retrieval/README.md) · [Support cases](cases.json)
 
 > “My headphones arrived damaged. The box is open. Can I still return them?”
 

@@ -1,6 +1,6 @@
 # Project 4 · Operate an enterprise agent platform
 
-[Course syllabus](../../syllabus.md) · [Capability map](../coverage.md) · [Instructor handoff](../../instructor/applied-projects.md)
+[All lessons across four projects](../../COURSE-ROADMAP.md) · [Course syllabus](../../syllabus.md) · [Capability map](../coverage.md) · [Instructor handoff](../../instructor/applied-projects.md)
 
 **Advanced specialization · E1–E8 planned.** The design exercise below is available now. Deployment labs and sample applications are still to come.
 
