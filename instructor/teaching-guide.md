@@ -48,7 +48,7 @@ Use the [setup guide](../01-first-program/README.md). Spend 10 minutes locating 
 
 ### 02 · Evidence for a language model
 
-Use the [evidence exercise](../02-evidence/README.md). Spend 15 minutes reading JSON, 25 tracing the function, 20 testing invalid data, 20 reviewing the sample handover and 10 comparing drafts. Ask why zero errors and missing data require different outputs.
+Show the [two dashboards](../02-evidence/README.md). Ask what the incoming engineer would do differently after reading “zero payment errors” and “no payment data”. Spend 15 minutes reading the file and tracing the loop, 20 completing the function, 15 testing the inputs, 15 writing the prompt and 10 comparing handovers. Ask which fact comes from the program and which comes from the runbook. No model is called.
 
 ### 03 · What makes an application agentic?
 

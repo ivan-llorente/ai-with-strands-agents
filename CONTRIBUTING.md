@@ -15,6 +15,12 @@ Introduce each project through the team the learner joins, the recurring problem
 
 Before a lesson’s objectives, explain which part of the project already works, what still gets in the way and why this lesson matters. A short paragraph may be enough. Keep dialogue only when it reveals a real decision or misunderstanding. Cut details that add reading time without helping someone understand the work. When reviewing context, leave the exercise, inputs, success criteria and solutions intact.
 
+### Open each lesson with a team decision and an illustration
+
+For every new or revised lesson, place a wide original illustration after the navigation and before the opening paragraph. Use the [monitoring handover](02-evidence/header.webp) as the visual reference. Aim for a 3:1 composition, pale mint background, navy ink outlines, teal accents, restrained amber highlights and subtle halftone shading. Show the problem the team faces. Keep labels short, verify every value against the exercise and check legibility on a phone. Keep the title in Markdown. Save the image alongside the lesson as `header.webp` and include meaningful alt text. Use Mermaid for technical flows that benefit from exact steps.
+
+In Project 1, introduce each lesson through the Checkout Reliability team’s monitoring work. Name the previous result, the gap the team now faces and the decision the learner will help make. For the other projects, use their respective teams and products. Avoid repeating the team biography.
+
 ## Write for a first-time reader
 
 - Open with a question the learner can answer by the end. Explain who needs the answer and what they will do with it.

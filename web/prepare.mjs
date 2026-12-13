@@ -73,6 +73,13 @@ for (const page of pages) {
         search = toString(tree).replace(/\s+/g, " ");
         visit(tree, "element", (node) => {
           const props = node.properties;
+          if (node.tagName === "img" && props.src === "header.webp") {
+            if (!props.alt?.trim()) throw Error("Describe the illustration in " + page.source);
+            const image = path.join(path.dirname(page.source), "header.webp");
+            fs.mkdirSync("public/headers", { recursive: true });
+            props.src = "/headers/" + page.id + ".webp";
+            fs.copyFileSync("../" + image, "public" + props.src);
+          }
           if (node.tagName === "h2")
             toc.push({ id: props.id, text: toString(node) });
           if (

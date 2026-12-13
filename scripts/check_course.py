@@ -96,10 +96,13 @@ def test(path, language, code):
             file.write_text(code.replace("42", "20"), encoding="utf-8")
             require(run() == "checkout | 2.0% | M1", file)
         elif lesson == "02":
+            require("Worked example · Complete prompt" in path.read_text(), "Missing worked prompt")
+            require("Worked example · Corrected handover" in path.read_text(), "Missing worked handover")
             records = json.loads((path.parent / "metrics.json").read_text())
             for errors, requests, rate in [(42, 1000, "4.2%"), (0, 1000, "0.0%"),
                                            (0, 0, "unknown"), (11, 10, "unknown"),
-                                           (None, 1000, "unknown")]:
+                                           (-1, 1000, "unknown"), (0.5, 1000, "unknown"),
+                                           ("42", 1000, "unknown"), (None, 1000, "unknown")]:
                 records[0].update(errors=errors, requests=requests)
                 if errors is None:
                     del records[0]["errors"]

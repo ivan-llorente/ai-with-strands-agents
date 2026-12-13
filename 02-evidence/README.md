@@ -1,60 +1,115 @@
 # 02 · Give the model evidence it can use
 
-[Previous · Your first program](../01-first-program/README.md)
+[Previous · Your first program](../01-first-program/README.md) · 15 minutes of reading · 75 minutes of practice
 
-In lesson 01 you saw what happens when there are no requests to count. Now the payments dashboard has a different problem. It hasn’t reported any figures. If we fill in a zero, the next shift might assume that every payment succeeded.
+![The monitoring team prepares a handover with a 4.2% checkout error rate and no reading for payments.](header.webp)
 
-The assistant needs to distinguish “zero errors” from “no measurement” before it drafts a handover.
+## The next shift needs a report on two services
+
+Your Checkout Reliability team monitors the online store. In lesson 01 you calculated that 4.2% of checkout requests failed. The incident lead now wants the shift handover to cover **payments** too. The payments dashboard is blank.
+
+If the next engineer reads “0% payment errors”, they may stop checking payments. If they read “No payment data available”, they know there’s still a gap to investigate.
+
+**How can our monitoring assistant preserve that distinction when it writes the report?** First you’ll check the numbers in code. Then you’ll decide exactly what information and instructions to give a language model.
 
 ## Learning goal
 
-Write a function that checks whether a calculation is possible before it returns a number.
+Learn to distinguish a measured zero from a missing reading and keep that distinction clear when turning monitoring data into a written report.
 
 ## What you will learn
 
-- Trace a JSON record through a function and its return value.
-- Preserve a valid zero while rejecting missing or impossible readings.
-- Write a prompt that asks for sources and uncertainty.
-
-> [!TIP]
-> Follow the payments record first. Stop at the first line that rejects it and explain why the same line should let a real zero through.
+- Read a file containing measurements for several services.
+- Write a reusable function that returns a percentage only when the counts make sense.
+- Tell a language model what to write, which facts to use and what to leave unknown.
+- Check every claim in a draft against the information you supplied.
 
 ## Exercise outcome
 
-Run the same check for checkout and payments. Write a prompt using those results, then correct the sample handover.
+You’ll finish with a working script, a message for a language model and a corrected handover for the incoming engineer. Use the Python or TypeScript environment from lesson 01. **Everything runs locally.** You’ll write the message in your notes and review a sample reply. We’ll send a request to a model in [lesson 05](../05-bedrock/README.md).
 
-## Read the data
+```mermaid
+flowchart TD
+    A["Monitoring data for checkout and payments"] --> B["Your program checks the counts"]
+    B --> C["Checkout 4.2% · Payments unknown"]
+    C --> D["You write the message for the model"]
+    R["Team rule · Investigate above 2%"] --> D
+    D -. "Lesson 05" .-> E["A model drafts the handover"]
+```
 
-Open [metrics.json](metrics.json). JSON is a text format for sharing structured data. Square brackets contain a list. Each pair of braces holds a record with named fields. The value `null` means a reading is missing in this dataset. Zero errors in 1,000 requests would be a measurement.
+## Read the monitoring data
 
-## Follow one record through the program
+Open [metrics.json](metrics.json). The monitoring system exports one entry per service. Here is the entire file.
 
-Open [Python](check.py) or [TypeScript](check.ts). The program imports a file reader, loads the records and repeats the same steps for each service.
+```json
+[
+  {"service":"checkout","errors":42,"requests":1000,"source":"M1"},
+  {"service":"payments","errors":null,"requests":null,"source":null}
+]
+```
 
-1. A **function** groups reusable instructions. Find the definition of `rate` and the two inputs it expects.
-2. An **if** condition checks the inputs. An early return ends the function when a value is unusable. Python uses `None` and TypeScript uses `null` here.
-3. For valid inputs the function returns a number. The display code checks for a source and rounds the number only for the reader.
+**JSON** is a text format for exchanging data. The square brackets enclose a list, called an **array**. Each pair of braces contains one **object**. Each named value inside it is a **field**.
 
-From the course root run one command.
+| Field | What the team needs to know |
+|---|---|
+| `service` | Which service did we measure? |
+| `errors` | How many requests failed? |
+| `requests` | How many requests did the service receive, including the failures? |
+| `source` | Where can we verify the reading? Here `M1` identifies the checkout metrics. |
+
+For payments, `null` means the monitoring system supplied no value. A measured zero would appear as `0`.
+
+## Reuse the calculation from lesson 01
+
+A **function** gives a group of instructions a name. We’ll call ours `rate`. Its two inputs, called **parameters**, are the number of errors and the total number of requests. The same function can check either service.
+
+| Step | Python | TypeScript |
+|---|---|---|
+| Give the function two counts | `rate(42, 1000)` | `rate(42, 1000)` |
+| Return the percentage | `return 100 * errors / requests` | `return 100 * errors / requests` |
+| Signal that no rate can be calculated | `return None` | `return null` |
+
+`return` ends the function and hands a value back to the code that called it. That code can decide whether to display a percentage or report missing data. Printing a number only displays it in the terminal.
+
+An **if statement** lets the function stop before it divides. For example, when the total is zero, Python can use `if requests == 0: return None`. TypeScript can use `if (requests === 0) return null` once it has checked the input type.
+
+## Exercise A · Check both services
+
+Open [starter.py](starter.py) or [starter.ts](starter.ts) in `02-evidence`. Save a copy as `practice.py` or `practice.ts` beside `metrics.json`. Find these three steps in the starter.
+
+1. **Load the file.** Python reads the text with `read_text()` and converts it to data with `json.loads`. TypeScript uses `readFileSync` and `JSON.parse`.
+2. **Visit each service.** A loop repeats the same instructions for each entry. Look for `for row in records` in Python or `for (const row of records)` in TypeScript.
+3. **Report the result.** The loop calls `rate` for each service. It prints a percentage only if it has both a valid rate and a source.
+
+Run your copy from the repository root. Choose one command.
 
 | Environment | Command |
 |---|---|
-| Python on Windows | `.\.venv\Scripts\python.exe 02-evidence\check.py` |
-| Python on macOS or Linux | `.venv/bin/python 02-evidence/check.py` |
-| Node.js 24 | `node 02-evidence/check.ts` |
+| Python with uv | `uv run --no-project python 02-evidence/practice.py` |
+| Python on Windows | `.\.venv\Scripts\python.exe 02-evidence\practice.py` |
+| Python on macOS or Linux | `.venv/bin/python 02-evidence/practice.py` |
+| Node.js 24 | `node 02-evidence/practice.ts` |
 
-**Follow your language track.** In [Python’s JSON conversion table](https://docs.python.org/3.12/library/json.html#json.JSONDecoder), find the Python value produced by JSON `null`. In [TypeScript’s narrowing guide](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards), look up `typeof` guards and explain why the calculation runs only after both values pass the checks.
+Both services initially show `unknown`. The starter always returns a missing value. **Replace the body of `rate` in your copy.** Check these conditions in order.
 
-**Rebuild the check.** In your own copy, remove the body of `rate`. Rewrite it to reject missing counts, non-integers, negative errors, zero or negative requests and more errors than requests. Keep zero errors valid. Return a percentage for valid input.
+1. Both counts must be integers. Reject missing values, text and fractional counts.
+2. There must be at least one request. Errors can be zero, but cannot be negative or exceed the total.
+3. Return the percentage using the formula from lesson 01. Let the loop handle rounding and display.
+
+> [!TIP]
+> Compare `rate(0, 1000)` with `rate(0, 0)`. Which input makes division impossible? In pairs, one person predicts each result and the other runs the program. Working alone, write your predictions before each run.
+
+### Look up the checks for your language
+
+Which loop visits each service once? See [Python for statements](https://docs.python.org/3.12/tutorial/controlflow.html#for-statements) or [TypeScript for..of](https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html#forof-statements).
+
+In [Python’s JSON conversion table](https://docs.python.org/3.12/library/json.html#json.JSONDecoder), find the value produced by JSON `null`. In [TypeScript’s narrowing guide](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards), find how to check for a number before using arithmetic.
 
 - Python: review [function definitions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions), [dict.get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) for missing fields and [json.loads](https://docs.python.org/3.12/library/json.html#json.loads) for parsing text.
 - TypeScript: review [parameter types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#parameter-type-annotations), [truthiness checks](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#truthiness-narrowing) and [JSON.parse examples](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse#using_json.parse). Why would a truthiness check lose a valid zero?
 
-## Workshop · Try to break the report
+### Test your changes
 
-Keep the checkout metrics label (`M1`) in the sample file. Try 42 and then 0 errors in 1,000 requests. Then try 11 errors in 10 requests. Next try zero requests with zero errors. Finally restore the original counts and remove the errors field. Rerun after each edit. Predict each result before revealing the table below. Restore the original file when finished.
-
-Keep the original JSON file for the next task.
+Make a backup of `metrics.json`. In the file beside your practice script, change only the checkout entry. Run your program after each edit. Try 42, then 0 errors in 1,000 requests. Try 0 errors in 0 requests, then 11 errors in 10 requests. Finally remove the `errors` field. Restore the original file before exercise B.
 
 <details>
 <summary>Working solution · Python</summary>
@@ -130,39 +185,91 @@ Payments remains unknown throughout. Checking whether a value is missing explici
 
 </details>
 
-## Turn the output into a prompt
+## Exercise B · Ask for a handover
 
-Write your own prompt first. Include the two program results, a request to cite sources and an instruction for handling unknown values. Compare it with the example below.
+With the original data restored, your program should print two lines.
 
-The **context window** limits the amount of information a model can consider in a request and its response. A short set of labeled facts makes a handover easier to check. A sampling setting called **temperature** can influence how much the wording varies. Read [randomness and diversity](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html#inference-randomness) and identify which tokens become more likely as temperature drops. Lowering it cannot supply a missing fact.
+```text
+checkout 4.2% | M1
+payments unknown | missing or invalid evidence
+```
 
-Use [Amazon Bedrock’s prompt engineering concepts](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html#components-of-a-prompt) to identify the task and the context in your prompt.
+The incident lead wants to know **what the next shift should do**. Those two lines give us the measurements. The instruction to investigate comes from a different source, the checkout runbook (R1). It says to investigate when more than 2% of checkout requests fail.
 
-Try this exercise on paper. One person plays the model and another checks the draft. Working alone, review the sample below.
+A **prompt** is the message you give a language model. Imagine sending only “Write an incident report.” The model would have no access to your terminal, the monitoring file or the team’s rule. You need to include the relevant facts in the message.
 
-**Sample to review.** “Checkout is above threshold. Payments has recovered.”
+### Write the message
 
-Rewrite the sample before opening the solution.
+Open a blank note. Write the message in plain English. You don’t need to change your program or open a chatbot.
+
+| Part of the prompt | What to include |
+|---|---|
+| Task | Who will read the report and what decision do they face? |
+| Context | Copy both lines from the program. Explain what the checkout metrics label means. |
+| Team rule | Give the investigation threshold and name its source. |
+| Instructions | Ask for sources. Tell the model to flag missing readings and avoid guessing the cause. |
+| Format | Ask for two sentences that the next shift can act on. |
+
+Use [the components of a prompt in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html#components-of-a-prompt) to check your message. Which words describe the task? Which give the model the information it needs?
 
 <details>
-<summary>Worked example · prompt and corrected handover</summary>
+<summary>Worked example · Complete prompt</summary>
 
-> Write two sentences for the incident lead. Cite the source of each measurement. Label missing readings as unknown. Do not infer a cause.
->
-> Checkout metrics (M1) show 4.2% errors. Payments unknown. The runbook (R1) calls for investigation above 2%.
+```text
+Write a two-sentence handover for the engineer taking over monitoring
+of our online store. Say what needs investigation and what is unknown.
 
-The first claim lacks the number and citations. Recovery would require evidence about payments over time. A stronger draft reads “Checkout recorded 4.2% errors (M1), above the 2% investigation threshold (R1). Payments health is unknown.”
+Monitoring results
+checkout 4.2% | M1
+payments unknown | missing or invalid evidence
+
+M1 identifies the checkout metrics. The percentage is the share of
+requests that failed. The payments dashboard supplied no reading.
+
+The checkout runbook (R1) says to investigate when more than 2%
+of checkout requests fail.
+
+Cite the measurement and the rule by name and identifier.
+Use only these facts. Do not guess the cause of the failures or
+assume that payments is healthy.
+```
 
 </details>
 
-**Exit check.** The application supplied every fact in this exercise. What should happen if the incident lead asks when checkout was last deployed? The answer is absent from the prompt.
+### Review the reply
+
+Here is a deliberately flawed draft for practice.
+
+> Checkout is above threshold. Payments has recovered.
+
+Underline the claim that would require past and current payment readings. Rewrite both sentences so the next engineer can verify the decision. In pairs, give your partner only your prompt and ask them to draft the reply. Compare it with your own.
+
+<details>
+<summary>Worked example · Corrected handover</summary>
+
+> The checkout metrics (M1) show that 4.2% of requests failed, so investigate checkout under the runbook’s 2% rule (R1). The payments dashboard supplied no reading, so we cannot tell whether payments is healthy.
+
+The first sentence gives the next shift a measurement, a rule and an action. The second keeps the gap visible. To claim recovery, we’d need evidence of an earlier problem and a later improvement.
+
+</details>
+
+<details>
+<summary>Troubleshooting · What went wrong?</summary>
+
+- **Both services still show unknown.** Check that you edited and ran the same file. Confirm that the checkout entry still contains its source.
+- **Zero errors show as unknown.** A check such as `if not value` or `if (!value)` also matches zero. Test explicitly for `None` or `null`.
+- **The script cannot find the data.** Put `metrics.json` beside your script and check the filename.
+- **The draft claims the release caused the errors.** Point to the line of the prompt that would establish the cause. There is none. Remove the claim.
+
+</details>
 
 ## Completion checklist
 
-- [ ] I can point to the inputs, the calculation and the output in my chosen language.
-- [ ] My tests distinguish zero errors in 1,000 requests from zero requests and a missing field.
-- [ ] My revised handover cites the checkout metrics (M1) and runbook (R1) and leaves payments health unknown.
+- [ ] I can explain how the loop checks both services using one function.
+- [ ] I can show why zero failures in 1,000 requests gives 0% while a missing reading gives unknown.
+- [ ] I can point to the instructions, monitoring results and team rule in my prompt.
+- [ ] I can explain why “Payments has recovered” is unsupported and write a more accurate handover.
 
-Keep your corrected handover and one question the supplied records cannot answer. In lesson 03 you will trace how an agent requests the missing evidence.
+## What if the next shift asks another question?
 
-[Next · Who chooses the next lookup?](../03-agent-loop/README.md)
+The incident lead asks, **“When did we last deploy checkout?”** Your prompt contains no deployment history. Keep your prompt and handover. In [lesson 03](../03-agent-loop/README.md), you’ll see how an agent can ask for the deployment log (D1) when it needs that information.

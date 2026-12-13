@@ -2,7 +2,9 @@
 
 [Previous lesson] · [Estimated time] · [Prerequisites, accounts and costs]
 
-[Open with a concrete moment from the preceding exercise. Show what the user sees, why that creates a problem and which decision is blocked. Let learners predict the outcome before introducing technical terms.]
+![Describe what the learner should notice in the illustration.](header.webp)
+
+[Open with the fictional team’s next decision. In Project 1, connect the previous result to the Checkout Reliability team’s monitoring work. Explain what the team sees, why it matters to the next shift and what the learner will do about it. Introduce each source by name before using its identifier.]
 
 ## Learning goal
 
