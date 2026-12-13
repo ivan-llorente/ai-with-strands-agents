@@ -15,6 +15,10 @@ test("Guest can return to a completed lesson with their track and notes", async 
 }) => {
   await page.goto("/#page/1");
   await expect(page).toHaveURL(/lessons\/01$/);
+  const illustration = page.locator('img[src="/checkout-rate.webp"]');
+  await expect(illustration).toBeVisible();
+  await illustration.evaluate((image: HTMLImageElement) => image.decode());
+  await page.getByText("Compare both outcomes of the 2% rule").click();
   await expect(page.locator(".mermaid svg").first()).toBeVisible();
   await page.locator(".tools select").selectOption("TypeScript");
   const first = page
@@ -66,4 +70,35 @@ test("Mobile pages fit the viewport", async ({ page }) => {
       url,
     ).toBeLessThanOrEqual(390);
   }
+});
+
+test("Self-checks align with the first line and stay separate from progress", async ({
+  page,
+}) => {
+  await page.goto("/projects/incident-assistant/lessons/01");
+  const check = page.getByRole("checkbox", { name: /reopen the terminal/ });
+  await expect(check).toBeEnabled();
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect(page.locator(".contains-task-list")).toHaveCSS(
+      "list-style-type",
+      "none",
+    );
+    const aligned = await page
+      .locator(".task-list-item label")
+      .evaluateAll((labels) =>
+        labels.every((label) => {
+          const input = label.querySelector("input")!.getBoundingClientRect();
+          const text = label.querySelector("span")!.getBoundingClientRect();
+          return input.right < text.left && Math.abs(input.top - text.top) < 10;
+        }),
+      );
+    expect(aligned).toBe(true);
+  }
+  await page.getByText(/I can reopen the terminal/).click();
+  await expect(check).toBeChecked();
+  await page.reload();
+  await expect(check).toBeChecked();
+  await expect(page.locator("#mark")).toHaveAttribute("aria-pressed", "false");
+  await check.uncheck();
 });

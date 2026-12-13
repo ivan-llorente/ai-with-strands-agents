@@ -23,6 +23,11 @@ Learn to read, modify and run a small program independently. Use the relationshi
 
 Run the supplied script to produce a one-line checkout report. Use the rate to decide whether the next shift should investigate under rule R1. You can complete this exercise without AWS credentials or a model. Later, the assistant will use a tool to retrieve this measurement.
 
+![M1 records 42 errors in 1,000 requests. The program calculates 4.2%. Under R1, a rate above 2% calls for investigation.](checkout-rate.webp)
+
+<details>
+<summary>Compare both outcomes of the 2% rule</summary>
+
 ```mermaid
 flowchart TD
     M["M1 · 42 errors in 1,000 requests"] --> C["Calculate 100 × errors / requests"]
@@ -31,6 +36,8 @@ flowchart TD
     Q -->|Yes| I["Investigate"]
     Q -->|No| N["R1 does not require investigation"]
 ```
+
+</details>
 
 The script calculates and displays the percentage. You apply the rule. Only the original counts belong to M1. Treat changes to those counts as experiments.
 

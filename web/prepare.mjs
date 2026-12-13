@@ -16,6 +16,7 @@ import { z } from "zod";
 for (const dir of ["public", "generated"])
   fs.mkdirSync(dir, { recursive: true });
 for (const file of [
+  "../01-first-program/checkout-rate.webp",
   "../46-multimodal/dashboard.svg",
   "node_modules/mermaid/dist/mermaid.min.js",
   "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -84,8 +85,34 @@ for (const page of pages) {
             node.properties = { className: ["mermaid"] };
             node.children = [{ type: "text", value: toString(node) }];
           }
-          if (node.tagName === "img" && props.src === "dashboard.svg")
-            props.src = "/dashboard.svg";
+          if (
+            node.tagName === "img" &&
+            ["dashboard.svg", "checkout-rate.webp"].includes(props.src)
+          )
+            props.src = "/" + props.src;
+          if (
+            node.tagName === "li" &&
+            props.className?.includes("task-list-item")
+          ) {
+            const [checkbox, ...content] = node.children;
+            if (checkbox.tagName !== "input") return;
+            node.children = [
+              {
+                type: "element",
+                tagName: "label",
+                properties: {},
+                children: [
+                  checkbox,
+                  {
+                    type: "element",
+                    tagName: "span",
+                    properties: {},
+                    children: content,
+                  },
+                ],
+              },
+            ];
+          }
           if (
             node.tagName !== "a" ||
             !props.href ||

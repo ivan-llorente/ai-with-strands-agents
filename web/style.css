@@ -328,7 +328,7 @@ dialog {
 dialog::backdrop {
   background: #10182a88;
 }
-input {
+dialog input {
   width: 100%;
   padding: 14px;
   border: 1px solid #ccc;
@@ -980,4 +980,33 @@ summary:focus-visible {
 }
 .tools details[open] {
   width: 100%;
+}
+
+.reading .contains-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1.25rem;
+}
+.reading .task-list-item label {
+  display: grid;
+  grid-template-columns: 1.125em minmax(0, 1fr);
+  gap: 0.75em;
+  padding: 0.5em 0;
+  cursor: pointer;
+}
+.reading .task-list-item input {
+  width: 1.125em;
+  height: 1.125em;
+  margin: 0.3125em 0 0;
+  accent-color: #00796a;
+  cursor: inherit;
+}
+.reading .task-list-item input:focus-visible {
+  outline: 2px solid #00796a;
+  outline-offset: 3px;
+}
+.reading img[src$=".webp"] {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
 }
