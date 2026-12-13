@@ -34,9 +34,19 @@ The script calculates and displays the percentage. You apply the rule. Only the 
 
 A source file holds instructions. A runtime executes them. An editor lets you change the file, and a terminal lets you run it. The terminal has a current folder, so a correct command can fail if you run it from the wrong place.
 
-## Get the course files
+## Clone the course repository
 
-[Download the course ZIP](https://github.com/ivan-llorente/ai-with-strands-agents/archive/refs/heads/main.zip) and extract it. Open the extracted folder containing README.md and syllabus.md in an editor such as [VS Code](https://code.visualstudio.com/). Follow [Run your first command in the terminal](https://code.visualstudio.com/docs/terminal/getting-started#_run-your-first-command-in-the-terminal). Choose **Terminal → New Terminal**. Run `dir` on Windows or `ls` on macOS and Linux. Look for the numbered folders.
+We assume you have a GitHub account. We will use Git to make a local working copy of the course. Open a terminal in the folder where you keep your projects. Run `git --version`. If the command is missing, [install Git](https://git-scm.com/downloads) and reopen your terminal.
+
+Read [what git clone creates](https://git-scm.com/docs/git-clone#_description). Which directory will contain your local copy? Run these commands once. If you already cloned [the course repository](https://github.com/ivan-llorente/ai-with-strands-agents), open that copy instead.
+
+```bash
+git clone https://github.com/ivan-llorente/ai-with-strands-agents.git
+cd ai-with-strands-agents
+git status
+```
+
+Open this folder in your editor. In VS Code, choose **Terminal → New Terminal** and follow [Run your first command in the terminal](https://code.visualstudio.com/docs/terminal/getting-started#_run-your-first-command-in-the-terminal). Type `dir` on Windows or `ls` on macOS and Linux. You should see `README.md`, `syllabus.md` and `01-first-program` together. If you only see the scripts, move up one level with `cd ..`.
 
 Run the commands below from this top-level folder. Choose one track.
 
