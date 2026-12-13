@@ -1,6 +1,11 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components";
+@source "./app";
 @font-face {
   font-family: Inter;
-  src: url(inter-latin-wght-normal.woff2);
+  src: url(/inter-latin-wght-normal.woff2);
 }
 * {
   box-sizing: border-box;
@@ -667,7 +672,7 @@ a.card:hover {
   background: #442b28;
   color: #ffb281;
 }
-.graphic > svg {
+.graphic > img {
   position: absolute;
   bottom: -23%;
   width: 100%;
@@ -838,7 +843,7 @@ textarea {
   .cards {
     grid-template-columns: 1fr;
   }
-  .graphic > svg {
+  .graphic > img {
     bottom: -45%;
   }
   #path h2 {
@@ -946,4 +951,33 @@ textarea {
   .timeline b {
     font-size: 12px;
   }
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #129b8d;
+  outline-offset: 3px;
+}
+.reading pre code {
+  font-family: ui-monospace, monospace;
+}
+.reading pre {
+  white-space: pre;
+  overflow-x: auto;
+}
+.reading .mermaid {
+  overflow: auto;
+}
+.reading pre button {
+  margin-left: 10px;
+}
+#notice[hidden] {
+  display: none;
+}
+.tools details[open] {
+  width: 100%;
 }

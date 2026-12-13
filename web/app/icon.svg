@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="36"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="#0a9989"
+          stroke-width="3.3"
+          stroke-linecap="round"
+        >
+          <path
+            d="M3 19Q3 14 9 11L24 3M4 26Q4 21 10 18L32 6M4 34L26 22Q32 19 32 14M13 36L28 28Q34 25 34 21"
+            transform="translate(0 -1)"
+          /></svg>

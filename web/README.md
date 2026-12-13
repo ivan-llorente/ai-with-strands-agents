@@ -4,14 +4,22 @@ The [home page](http://localhost:3000) introduces the four projects. Only the in
 
 ## Browse as a guest
 
-From the repository root with Node.js 24 and Python 3 installed, run
+From the repository root with Node.js 24 installed, run
 
 ```bash
 npm --prefix web ci
-npm --prefix web start
+npm --prefix web run dev
 ```
 
 Open port 3000. Search with Ctrl+K or Cmd+K. **My learning** lists bookmarks and lessons with notes. The track selector puts your preferred working solution first. Guest data stays in this browser on this origin. The old `incident-v1` completion list is read automatically. A new hostname or port cannot read the old browser storage.
+
+## How the site works
+
+Next.js App Router prerenders the home page, the project map, lessons and resources. Share a direct link such as [/projects/incident-assistant/lessons/01](http://localhost:3000/projects/incident-assistant/lessons/01). Old links such as `/#page/1` still resolve. Interactive React components manage progress, search and diagrams. The UI uses TypeScript, Tailwind CSS, a shadcn button and Lucide icons.
+
+Edit the original Markdown and restart the dev server to refresh course content. [prepare.mjs](prepare.mjs) reads the [course file list](lib/files.mjs), processes trusted repository Markdown with remark and rehype, highlights code with Shiki and generates a search index. Mermaid runs in the browser. Review embedded HTML before publishing. Both `generated/` and `public/` contain build artifacts.
+
+For a production build on your machine, run `npm --prefix web run build` followed by `npm --prefix web start`. Guest mode is the default when Amplify settings are absent.
 
 ## Try account sync locally
 
@@ -34,11 +42,20 @@ Cloud state loads at page initialization. Reload to see edits from a different d
 
 The [migration](../migrations/20261213000100_learning_state.sql) gives each account independent fields for completion, bookmark, note, most recent lesson and language per project. The primary key starts with the authenticated owner. [Row-level security](https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html#backend-rls-enable) checks the identity at the database. Deleting the account also removes its progress.
 
-Run `npm --prefix web test` for the migration, conflict and PostgreSQL policy tests. With the local stack on its default ports, Python Playwright and Chromium installed, run `python web/test_amplify_local.py` for a two-browser integration test. It creates two disposable local users.
+Run `npm --prefix web test` for the migration, conflict and PostgreSQL policy tests. To test the actual Amplify package, run these commands from the repository root.
+
+```bash
+npm --prefix web run amplify
+npm --prefix web run e2e
+```
+
+Playwright starts the hosting emulator on port 3114. It uses Chromium from `CHROMIUM` or `/usr/bin/chromium` when available. Otherwise install the bundled browser with `npx playwright install chromium` inside `web/`. Tests check prerendered pages, legacy links, search, guest progress, solution order and mobile layout.
+
+With the local stack on its default ports, Python Playwright and Chromium installed, run `python web/test_amplify_local.py` for a two-browser integration test. It creates two disposable local users.
 
 ## Deploy a preview and enable GitHub
 
-Deployment creates AWS resources. Confirm the intended account and [plan allowances](https://aws.amazon.com/amplify/pricing/) first. The [root configuration](../amplify.jsonc) builds only the web client and serves `web/dist`. Keep `.secrets/`, `amplify.local.json` and credentials out of Git. The browser build receives the backend URL and publishable key only.
+Deployment creates AWS resources. Confirm the intended account and [plan allowances](https://aws.amazon.com/amplify/pricing/) first. The [root configuration](../amplify.jsonc) runs the [Next.js adapter](package.json) and publishes the deployment manifest and assets from `web/.amplify`. Supply both `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` at build time for account sync. Keep `.secrets/`, `amplify.local.json` and credentials out of Git. The browser build receives the backend URL and publishable key only.
 
 1. From the repository root, [deploy to preview](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html#quickstart-deploy) with `aws amplifygen3 deploy --env preview`. Record the web origin and the backend URL from `aws amplifygen3 backend info --env preview`. Deployed email accounts require verification.
 2. Register a [GitHub OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) for that environment. Set the homepage to the web origin and the callback to `<backend URL>/auth/callback/github`. Follow [Amplify social sign-in](https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-social.html#backend-auth-social-configure).

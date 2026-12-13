@@ -2,20 +2,49 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.js",
-    "start": "npm run build && python3 -m http.server 3000 --directory dist",
-    "dev": "ACADEMY_LOCAL=1 npm run build && python3 -m http.server ${PORT:-3002} --bind 127.0.0.1 --directory local-dist",
-    "test": "node --test state.test.js"
+    "dev": "node prepare.mjs && next dev --webpack -H 127.0.0.1",
+    "build": "node prepare.mjs && next build",
+    "start": "next start",
+    "amplify": "adapter-nextjs build",
+    "test": "vitest run state.test.js",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "^1.0.0",
     "@fontsource-variable/inter": "^5.3.2",
-    "esbuild": "^0.28.2",
-    "lucide": "^1.91.0",
-    "marked": "^18.4.1",
-    "mermaid": "^12.4.1"
+    "@radix-ui/react-slot": "^1.5.3",
+    "@shikijs/rehype": "^4.6.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "hast-util-to-string": "^3.0.1",
+    "lucide-react": "^1.91.0",
+    "mermaid": "^12.4.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-slug": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^3.7.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3"
+    "@aws-amplifygen3/adapter-nextjs": "^1.1.0",
+    "@aws-amplifygen3/deployment-manifest": "^1.0.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

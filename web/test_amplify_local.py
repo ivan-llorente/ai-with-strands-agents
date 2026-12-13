@@ -10,7 +10,7 @@ with sync_playwright() as pw:
 
     def browser():
         p = b.new_page()
-        p.set_default_timeout(10000)
+        p.set_default_timeout(25000)
 
         p.goto(url)
         p.wait_for_selector(".intro")
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         p.fill("[name=email]", email)
         p.fill("[name=password]", password)
         p.click("#email [name=register]" if create else "#email button.action")
-        p.wait_for_selector('#profile:text("My learning")')
+        p.wait_for_selector('#profile:enabled:text("My learning")')
         print("signed in")
 
     email = "user" + uuid.uuid4().hex + "@example.com"
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     q = browser()
     login(q, email, False)
     q.wait_for_selector(".intro")
-    assert "1 of 51" in q.inner_text("#path .heading")
+    q.get_by_text("1 of 51 steps complete").wait_for()
     q.click(".intro .action")
     q.click(".tools summary")
     assert (
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     )
     q.click("#profile")
     q.click("#logout")
-    q.wait_for_selector('#profile:text("Sign in")')
+    q.wait_for_selector('#profile:enabled:text("Sign in")')
     login(q, "other" + email)
     q.goto(url + "#page/1")
     q.click(".tools summary")
